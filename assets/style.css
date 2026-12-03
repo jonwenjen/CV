@@ -161,11 +161,12 @@ a:hover { color: var(--primary-700); }
 .site-nav ul {
   display: flex;
   list-style: none;
-  gap: 4px;
+  gap: 2px;
 }
 .site-nav ul a {
   display: block;
-  padding: 6px 10px;
+  white-space: nowrap;
+  padding: 6px 8px;
   border-radius: 6px;
   color: var(--muted);
   font-size: 0.92rem;
@@ -198,7 +199,7 @@ a:hover { color: var(--primary-700); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) { transform: translateY(-10px) rotate(-45deg); }
 
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .nav-toggle { display: inline-flex; }
   .brand { margin-right: auto; }
   .site-nav {
@@ -831,4 +832,26 @@ mark { background: #FBE3BC; color: inherit; padding: 0 2px; border-radius: 3px; 
   .edu-icon { display: none; }
   .edu-card { display: block; }
   .edu-card p { color: #000; }
+}
+
+/* ---------- What sets me apart ---------- */
+.edge-card { display: flex; flex-direction: column; border-top: 3px solid var(--accent, #E9A23B); }
+.edge-card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.edge-short { margin: 0 0 14px; color: var(--text); font-weight: 500; }
+.edge-compare { display: grid; gap: 10px; margin: 0; }
+.edge-row dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
+.edge-row dd { margin: 0; font-size: 0.92rem; }
+.edge-row.common dt { color: #7B8794; }
+.edge-row.common dd { color: var(--muted, #52606D); }
+.edge-row.mine dt { color: #0F4C5C; }
+.edge-row.evidence { background: #FDF6EA; border-radius: 8px; padding: 8px 10px; }
+.edge-row.evidence dt { color: #8A5A10; }
+.edge-row.evidence dd { font-weight: 600; }
+@media print {
+  #edge .grid-3 { display: block; }
+  #edge .edge-card { border: 0; box-shadow: none; padding: 0; margin: 0 0 4pt; break-inside: avoid; }
+  #edge .edge-card h3 { display: inline; font-size: 10.5pt; }
+  #edge .edge-card h3::after { content: ": "; }
+  #edge .edge-short { display: inline; font-weight: 400; }
+  #edge .edge-compare { display: none; }
 }

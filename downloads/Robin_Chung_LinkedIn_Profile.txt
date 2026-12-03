@@ -15,7 +15,7 @@ HEADLINE  (169/220 chars)
 Product / Test Engineer | Automotive Semiconductor Test, Yield & Engineering Automation | 15+ yrs | Test-Time Reduction · Safe Launch · Qualification · Power BI / R / O+
 
 ========================================================================
-ABOUT  (1854/2600 chars)
+ABOUT  (2292/2600 chars)
 ========================================================================
 I'm a Product / Test Engineer with 15+ years in semiconductors, focused on automotive products at NXP Semiconductors in Kaohsiung, Taiwan. My work sits where test, yield, quality and data meet: lowering test cost, recovering yield, and getting products through qualification and Safe Launch without giving up quality coverage.
 
@@ -25,12 +25,13 @@ I also like building the tools that make good engineering repeatable. I work wit
 
 Before NXP I worked in process integration at Macronix (Flash yield, WAT and analysis tools), which still shapes how I connect test data to process and device behavior. Day to day I coordinate with business lines, Quality, Operations, design teams, test factories, suppliers and engineering sites in Taiwan, the Netherlands and Germany.
 
-What I bring:
-• Combines deep test and product engineering with automation and data analytics.
-• Translates parameter-level evidence into production and quality decisions.
-• Improves engineering workflows, not only individual analyses.
-• Experienced in urgent production recovery, customer containment, and controlled releases.
-• Builds reusable methods, dashboards, and analysis tools that scale beyond one product.
+What sets me apart:
+• Proof-based test removal: Removes tests by proving redundancy with parameter-level coverage evidence, not by ranking test time.
+• Fab-to-test root-cause reach: Five years of process integration make it possible to trace test-floor yield loss back to fab and mask causes.
+• Builds the engineering tools: Writes the analysis software (fail-log analyzer, readpoint tool, monitoring) instead of waiting for IT tools.
+• Monitoring that finds issues first: Automated rule-based monitoring that detects production shifts weeks before routine reviews would.
+• Die-level traceability and ECID containment: Uses ECID die-level traceability to contain risk precisely instead of scrapping or re-testing whole lots.
+• Statistical risk gates for releases: Releases test changes through data-quantity gates, CPK/delta review and fallback controls.
 
 Happy to connect about semiconductor test, yield, qualification and engineering automation.
 

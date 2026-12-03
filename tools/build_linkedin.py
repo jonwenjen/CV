@@ -164,7 +164,12 @@ def build_about(data: dict) -> str:
         "Quality, Operations, design teams, test factories, suppliers and engineering sites "
         "in Taiwan, the Netherlands and Germany."
     )
-    bring = "What I bring:\n" + "\n".join(f"{BULLET} {line}" for line in data["positioning"])
+    diffs = data.get("differentiators") or []
+    if diffs:
+        bring = "What sets me apart:\n" + "\n".join(
+            f"{BULLET} {d['title']}: {d['short']}" for d in diffs)
+    else:
+        bring = "What I bring:\n" + "\n".join(f"{BULLET} {line}" for line in data["positioning"])
     closing = "Happy to connect about semiconductor test, yield, qualification and engineering automation."
     return "\n\n".join([para1, para2, para3, para4, bring, closing])
 

@@ -402,6 +402,21 @@ def build_summary(doc, data):
     set_run_font(p.add_run(data["summary"]["full"]), size=BODY_PT)
 
 
+def build_differentiators(doc, data):
+    """'What Sets Me Apart': bold title + one-line short description."""
+    items = data.get("differentiators", [])
+    if not items:
+        return
+    add_heading(doc, "What Sets Me Apart")
+    paras = []
+    for d in items:
+        p = doc.add_paragraph(style="List Bullet")
+        set_run_font(p.add_run(d["title"] + ": "), size=BODY_PT, bold=True)
+        set_run_font(p.add_run(d["short"]), size=BODY_PT)
+        paras.append(p)
+    keep_tail_together(paras)
+
+
 def build_competencies(doc, data):
     add_heading(doc, "Core Competencies")
     for group in data.get("competencies", []):
@@ -508,6 +523,7 @@ def build_variant(data, variant, out_path):
     doc = new_document()
     build_header(doc, data["profile"])
     build_summary(doc, data)
+    build_differentiators(doc, data)
     build_competencies(doc, data)
     shown = build_experience(doc, data, variant)
     build_achievements(doc, data, variant, shown)

@@ -38,6 +38,7 @@ FONT = "Calibri"
 
 TEAL = "0F4C5C"
 AMBER = "E9A23B"
+AMBER_DARK = "8A5A10"
 BG = "F7F9FA"
 TEXT = "1F2933"
 MUTED = "52606D"
@@ -686,6 +687,43 @@ def value_prop_slide(deck, sd):
     return slide
 
 
+def edge_slide(deck):
+    """'What Sets Me Apart': 6 cards (title, how it differs, evidence)."""
+    items = deck.data.get("differentiators", [])[:6]
+    if not items:
+        return None
+    slide = deck.content_slide("What Sets Me Apart")
+    add_text(slide, MARGIN_X + 5.5, 0.38, CONTENT_W - 5.5, 0.75,
+             [Para("Beyond the usual product-engineer toolkit", 14, GREY,
+                   align=PP_ALIGN.RIGHT)], anchor=MSO_ANCHOR.BOTTOM, inset=0)
+    cols, rows, gap = 3, 2, 0.3
+    cw = (CONTENT_W - gap * (cols - 1)) / cols
+    ch = (BODY_BOTTOM - BODY_TOP - gap * (rows - 1)) / rows
+
+    def build(s, it):
+        return [Para(nbsp_units(it["title"]), round(19 * s), TEAL, bold=True, space_after=4),
+                Para(nbsp_units(it["short"]), round(14 * s), TEXT, space_after=6),
+                Para(nbsp_units(it["evidence"]), round(12 * s), AMBER_DARK, bold=True)]
+
+    scale = None
+    for sc in (1.0, 0.95, 0.9, 0.85, 0.8, 0.75):
+        if all(paras_height_in(build(sc, it), cw - 0.5) <= ch - 0.4 for it in items):
+            scale = sc
+            break
+    if scale is None:
+        scale = 0.75
+        WARNINGS.append("differentiator cards may be tight")
+    for i, it in enumerate(items):
+        r, c = divmod(i, cols)
+        x = MARGIN_X + c * (cw + gap)
+        y = BODY_TOP + r * (ch + gap)
+        add_rect(slide, x, y, cw, ch, WHITE, line=BORDER)
+        add_rect(slide, x, y, 0.08, ch, TEAL)
+        add_text(slide, x + 0.25, y + 0.2, cw - 0.45, ch - 0.35, build(scale, it))
+    set_notes(slide, " ".join(f"{it['title']}: {it['mine']}" for it in items[:3]))
+    return slide
+
+
 def stories_slides(deck, stories, per_slide=3):
     if not stories:
         return
@@ -765,6 +803,7 @@ def build(data):
             title_slide(deck, sd)
         elif title == "Impact at a Glance" and data.get("impact"):
             impact_slide(deck, sd)
+            edge_slide(deck)
         elif title == "Career Timeline":
             timeline_slide(deck, sd)
         elif title == "Technical Value Proposition":

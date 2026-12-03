@@ -190,6 +190,30 @@
     });
   }
 
+  /* ---------------- differentiators ---------------- */
+
+  function renderEdge() {
+    var grid = $("#edge-grid");
+    if (!grid) return;
+    var items = R.differentiators || [];
+    if (!items.length) { $("#edge").hidden = true; return; }
+    items.forEach(function (d) {
+      function row(label, text, cls) {
+        if (!isNonEmpty(text)) return null;
+        return el("div", { class: "edge-row " + cls }, [el("dt", { text: label }), el("dd", { text: text })]);
+      }
+      grid.appendChild(el("article", { class: "card edge-card reveal" }, [
+        el("h3", { text: d.title }),
+        isNonEmpty(d.short) ? el("p", { class: "edge-short", text: d.short }) : null,
+        el("dl", { class: "edge-compare" }, [
+          row("Common practice", d.common, "common"),
+          row("My approach", d.mine, "mine"),
+          row("Evidence", d.evidence, "evidence")
+        ])
+      ]));
+    });
+  }
+
   /* ---------------- about ---------------- */
 
   function renderAbout() {
@@ -732,7 +756,7 @@
   }
 
   renderBindings();
-  [renderHero, renderImpact, renderAbout, renderCompetencies, renderExperience, renderAchievementChips,
+  [renderHero, renderImpact, renderEdge, renderAbout, renderCompetencies, renderExperience, renderAchievementChips,
     renderAchievementList, renderVersions, renderStories, renderSkills, renderEducation, renderDownloads,
     renderLinkedIn, renderFooter, setupNav, setupReveal].forEach(safe);
 })();

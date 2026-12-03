@@ -98,6 +98,50 @@ window.RESUME = {
       "detail": "Safe Launch analysis and closure for two automotive radar products."
     }
   ],
+  "differentiators": [
+    {
+      "title": "Proof-based test removal",
+      "short": "Removes tests by proving redundancy with parameter-level coverage evidence, not by ranking test time.",
+      "common": "Cut the longest tests or transfer them to wafer test, accepting the coverage risk.",
+      "mine": "Parameter- and record-level reject analysis, alternative-coverage mapping and correlation evidence that prove each test is redundant before it is removed.",
+      "evidence": "5,404 tests removed and final-test time cut 43.2% with no cited quality escape; redundancy proven instead of moving long tests to wafer test."
+    },
+    {
+      "title": "Fab-to-test root-cause reach",
+      "short": "Five years of process integration make it possible to trace test-floor yield loss back to fab and mask causes.",
+      "common": "Product engineering often stops at test-side causes and hands fab issues over to others.",
+      "mine": "Process-integration and WAT background applied to test data, so root cause can be followed across fab, mask, assembly and test.",
+      "evidence": "Traced an approximately 50% single-bin yield loss to a new mask before high-volume exposure; earlier, +40% new-product yield via WAT key factors and NT$6M recovered from a mask supplier."
+    },
+    {
+      "title": "Builds the engineering tools",
+      "short": "Writes the analysis software (fail-log analyzer, readpoint tool, monitoring) instead of waiting for IT tools.",
+      "common": "Analysis done manually in spreadsheets or limited to what standard yield tools provide.",
+      "mine": "Designs and builds reusable tools with R, Power BI, O+, Excel VBA, HTML reporting and GenAI-assisted development.",
+      "evidence": "Fail-log analyzer for ~90,000 files (two weeks to two or three days); Qualification Readpoint Tool with Delta Sigma, CPKn, DSA, drift and one-click reporting."
+    },
+    {
+      "title": "Monitoring that finds issues first",
+      "short": "Automated rule-based monitoring that detects production shifts weeks before routine reviews would.",
+      "common": "Weekly manual data pulls and reviews that find problems after the fact.",
+      "mine": "O+ rules, R and Power BI pipelines that flag yield, bin, PCM and temperature shifts automatically.",
+      "evidence": "Routine review cut from about four hours to five minutes; a final-test bin issue detected two to four weeks earlier; an estimated 624 engineering hours saved per year."
+    },
+    {
+      "title": "Die-level traceability and ECID containment",
+      "short": "Uses ECID die-level traceability to contain risk precisely instead of scrapping or re-testing whole lots.",
+      "common": "Lot-level holds, full re-test, or STR paperwork for every affected lot.",
+      "mine": "ECID-to-assembly coordinate mapping across wafer test, final test and assembly, enabling targeted rescreens, pre-screens and kill maps.",
+      "evidence": "Production-based rescreen flow avoided more than 185 STRs; kill-map containment cut risk dies from 27 per wafer to zero; more than 10K dies protected."
+    },
+    {
+      "title": "Statistical risk gates for releases",
+      "short": "Releases test changes through data-quantity gates, CPK/delta review and fallback controls.",
+      "common": "Release reviews based on yield alone, or long manual comparisons of every parameter.",
+      "mine": "Risk-based CPK and delta review with explicit data-quantity gates, fallback controls and fast structured review formats.",
+      "evidence": "2,121 changed or new parameters reviewed with defined gates; three-temperature release review cut from about 2.5 days to under six hours; delta test replaced eight-hour calibration."
+    }
+  ],
   "experience": [
     {
       "company": "NXP Semiconductors",
