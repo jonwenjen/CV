@@ -127,51 +127,16 @@ def build_headline(data: dict) -> str:
 
 
 def build_about(data: dict) -> str:
-    p = data["profile"]
-    nxp = job_by_company(data, "NXP")
-    mx = job_by_company(data, "Macronix")
-    ft = impact(data, "43.2%")
-    tests = impact(data, "5,404")
-    logs = impact(data, "90K")
-    years = p.get("yearsExperience")
-
-    para1 = (
-        f"I'm a Product / Test Engineer"
-        + (f" with {years} years in semiconductors" if years else "")
-        + f", focused on automotive products at {nxp['company']} in {nxp['location']}. "
-        "My work sits where test, yield, quality and data meet: lowering test cost, "
-        "recovering yield, and getting products through qualification and Safe Launch "
-        "without giving up quality coverage."
-    )
-    para2 = (
-        "A few results I'm proud of: cutting final-test time on an automotive radar SoC "
-        f"by {ft['metric']} (to 45.86 s) and removing {tests['metric']} tests, each removal "
-        "backed by coverage evidence; recovering up to +10% yield through limit hotfixes "
-        "during a production ramp; and closing Safe Launch for two automotive radar "
-        "products, eliminating the extra UDI stages."
-    )
-    para3 = (
-        "I also like building the tools that make good engineering repeatable. I work with "
-        "Power BI, R, O+, Excel/VBA and GenAI-assisted workflows. A fail-log analyzer I "
-        f"co-developed handles about {logs['metric']} files and cut analysis from roughly "
-        "two weeks to two or three days, and automated monitoring turned a four-hour "
-        "routine review into five minutes."
-    )
-    para4 = (
-        f"Before NXP I worked in process integration at {mx['company'].split(' International')[0]} "
-        "(Flash yield, WAT and analysis tools), which still shapes how I connect test data "
-        "to process and device behavior. Day to day I coordinate with business lines, "
-        "Quality, Operations, design teams, test factories, suppliers and engineering sites "
-        "in Taiwan, the Netherlands and Germany."
-    )
+    """About = raw text only: full summary, positioning, and differentiators."""
+    parts = [data["summary"]["full"]]
     diffs = data.get("differentiators") or []
     if diffs:
-        bring = "What sets me apart:\n" + "\n".join(
-            f"{BULLET} {d['title']}: {d['short']}" for d in diffs)
-    else:
-        bring = "What I bring:\n" + "\n".join(f"{BULLET} {line}" for line in data["positioning"])
-    closing = "Happy to connect about semiconductor test, yield, qualification and engineering automation."
-    return "\n\n".join([para1, para2, para3, para4, bring, closing])
+        parts.append("What sets me apart:\n" + "\n".join(
+            f"{BULLET} {d['title']}: {d['approach']}" for d in diffs))
+    if data.get("positioning"):
+        parts.append("Professional positioning:\n" + "\n".join(
+            f"{BULLET} {line}" for line in data["positioning"]))
+    return "\n\n".join(parts)
 
 
 def dates(job: dict) -> str:

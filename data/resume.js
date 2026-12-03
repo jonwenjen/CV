@@ -93,53 +93,41 @@ window.RESUME = {
       "detail": ">1 GB of logs; analysis cycle cut from ~2 weeks to 2-3 days."
     },
     {
-      "metric": "2 → 0",
-      "label": "Extra UDI stages eliminated",
-      "detail": "Safe Launch analysis and closure for two automotive radar products."
+      "metric": "2",
+      "label": "Safe Launches closed",
+      "detail": "Owned UDI analysis and closure for two automotive radar products, eliminating the extra UDI stage."
     }
   ],
   "differentiators": [
     {
       "title": "Proof-based test removal",
-      "short": "Removes tests by proving redundancy with parameter-level coverage evidence, not by ranking test time.",
-      "common": "Cut the longest tests or transfer them to wafer test, accepting the coverage risk.",
-      "mine": "Parameter- and record-level reject analysis, alternative-coverage mapping and correlation evidence that prove each test is redundant before it is removed.",
-      "evidence": "5,404 tests removed and final-test time cut 43.2% with no cited quality escape; redundancy proven instead of moving long tests to wafer test."
+      "approach": "Parameter- and record-level reject analysis, alternative-coverage mapping, correlation evidence, and documented release justification; proving redundancy instead of transferring long tests to wafer test.",
+      "evidence": "Final-test time reduced by 43.2% to 45.86 seconds, with 5,404 tests removed and no cited quality escape."
     },
     {
       "title": "Fab-to-test root-cause reach",
-      "short": "Five years of process integration make it possible to trace test-floor yield loss back to fab and mask causes.",
-      "common": "Product engineering often stops at test-side causes and hands fab issues over to others.",
-      "mine": "Process-integration and WAT background applied to test data, so root cause can be followed across fab, mask, assembly and test.",
-      "evidence": "Traced an approximately 50% single-bin yield loss to a new mask before high-volume exposure; earlier, +40% new-product yield via WAT key factors and NT$6M recovered from a mask supplier."
+      "approach": "Over 4 years of process integration (yield enhancement, WAT, yield improvement, technology development) before product/test engineering.",
+      "evidence": "Investigated an approximately 50% single-bin yield loss, ruled out process and test causes, and traced the signature to a new mask before high-volume exposure. Earlier: +40% yield of a new tape-out product by WAT key factor; NT$6M compensation from a mask supplier for a dummy-pattern issue."
     },
     {
       "title": "Builds the engineering tools",
-      "short": "Writes the analysis software (fail-log analyzer, readpoint tool, monitoring) instead of waiting for IT tools.",
-      "common": "Analysis done manually in spreadsheets or limited to what standard yield tools provide.",
-      "mine": "Designs and builds reusable tools with R, Power BI, O+, Excel VBA, HTML reporting and GenAI-assisted development.",
-      "evidence": "Fail-log analyzer for ~90,000 files (two weeks to two or three days); Qualification Readpoint Tool with Delta Sigma, CPKn, DSA, drift and one-click reporting."
+      "approach": "Builds reusable engineering solutions using Power BI, R, O+, Excel automation, and GenAI-assisted workflows.",
+      "evidence": "Co-developed a fail-log analyzer for more than 1 GB / approximately 90,000 files, reducing analysis cycle time from about two weeks to two or three days; developed a Qualification Readpoint Tool with Delta Sigma, CPKn, DSA class, drift, wafer-map, dashboard, and multi-format reporting."
     },
     {
       "title": "Monitoring that finds issues first",
-      "short": "Automated rule-based monitoring that detects production shifts weeks before routine reviews would.",
-      "common": "Weekly manual data pulls and reviews that find problems after the fact.",
-      "mine": "O+ rules, R and Power BI pipelines that flag yield, bin, PCM and temperature shifts automatically.",
-      "evidence": "Routine review cut from about four hours to five minutes; a final-test bin issue detected two to four weeks earlier; an estimated 624 engineering hours saved per year."
+      "approach": "R and O+ rules for monitoring, alerting, calculation, and automated data pipelines, with Power BI dashboards.",
+      "evidence": "Weekly monitoring reduced routine review from approximately four hours to five minutes and detected a final-test bin issue two to four weeks earlier; automated WT/FT monitoring saved an estimated 624 engineering hours per year."
     },
     {
       "title": "Die-level traceability and ECID containment",
-      "short": "Uses ECID die-level traceability to contain risk precisely instead of scrapping or re-testing whole lots.",
-      "common": "Lot-level holds, full re-test, or STR paperwork for every affected lot.",
-      "mine": "ECID-to-assembly coordinate mapping across wafer test, final test and assembly, enabling targeted rescreens, pre-screens and kill maps.",
-      "evidence": "Production-based rescreen flow avoided more than 185 STRs; kill-map containment cut risk dies from 27 per wafer to zero; more than 10K dies protected."
+      "approach": "ECID-to-assembly coordinate formulas enabling correct die traceability across wafer test, final test, and assembly data; ECID-based screening and kill-map containment.",
+      "evidence": "Production-based special-flow rescreen reduced more than 185 STRs; kill-map containment reduced cited risk dies from 27 per wafer to 16 and then to zero; more than 10K dies protected."
     },
     {
       "title": "Statistical risk gates for releases",
-      "short": "Releases test changes through data-quantity gates, CPK/delta review and fallback controls.",
-      "common": "Release reviews based on yield alone, or long manual comparisons of every parameter.",
-      "mine": "Risk-based CPK and delta review with explicit data-quantity gates, fallback controls and fast structured review formats.",
-      "evidence": "2,121 changed or new parameters reviewed with defined gates; three-temperature release review cut from about 2.5 days to under six hours; delta test replaced eight-hour calibration."
+      "approach": "Risk-based CPK and delta review with data-quantity gates and fallback controls.",
+      "evidence": "2,121 changed or new parameters identified across three product revisions; three-temperature release review reduced from about 2.5 days to under six hours; delta-test approach replaced approximately eight hours of calibration per hardware change."
     }
   ],
   "experience": [
@@ -156,7 +144,7 @@ window.RESUME = {
         "Owned UDI analysis, consolidation, reporting, and technical closure for two automotive radar Safe Launches, eliminating the extra UDI stage and reducing test cost and cycle time.",
         "Co-developed a fail-log analyzer for more than 1 GB / ~90,000 files, reducing analysis cycle time from about two weeks to two or three days.",
         "Built Power BI, O+ and R monitoring for yield, bins, PCM, temperature and integrated yield, cutting routine review from about four hours to five minutes.",
-        "Transferred automotive products from the Netherlands to Taiwan and moved assembly and test from internal to external factories (first automotive product at an external Kaohsiung test house).",
+        "Transferred automotive products from the Netherlands to Taiwan and transferred assembly and test houses from internal to external (1st automotive product to ASE-KH).",
         "Coordinated design, application, test-architecture and test-development engineers on customer-quality (CQC/RMA) cases and containment."
       ]
     },
@@ -323,7 +311,7 @@ window.RESUME = {
             "Investigated final-test crack behavior using marking and partial ECID traceability, supporting release decisions and protecting more than 10K dies.",
             "Created reusable yield and O+ templates for yield, bin, test-time, utilization, and Safe Launch monitoring.",
             "Supported release of at least nine probe cards and two loadboards to increase production capacity.",
-            "Shared ROA implementation experience with peer and IT teams, enabling wider adoption attempts across more than two products."
+            "Shared Right Oriented Analysis (ROA) implementation experience with peer and IT teams, enabling wider adoption attempts across more than two products."
           ]
         }
       ]
@@ -335,8 +323,8 @@ window.RESUME = {
           "title": "Foundation years (from 2021 CV)",
           "items": [
             "Transferred an automotive product from the Netherlands to Taiwan.",
-            "Transferred assembly and test from internal to external factories, including the first automotive product at an external Kaohsiung test house.",
-            "Co-worked with test engineering on test-time reduction projects, including ROA.",
+            "Transferred assembly and test houses from internal to external (1st automotive product to ASE-KH).",
+            "Co-worked with test engineering on test-time reduction, e.g. Right Oriented Analysis (ROA).",
             "Improved test efficiency with test factories: +10% via new pogo pins, +6% via QA-rule changes, +2% via a new probe path (with +6% yield), and multi-site introduction.",
             "Drove zero-defect (ZD) quality rules using O+ and coordinated with wafer fabs on quality and yield.",
             "Co-worked with IT to generate a weekly yield report for faster review and engineer-time savings.",
@@ -479,8 +467,8 @@ window.RESUME = {
     {
       "title": "Career Timeline",
       "body": [
-        "2010-2015: Process integration at Macronix (Flash yield, WAT, analysis tools).",
-        "2015-2020: Automotive product transfer, external test-house ramp, test efficiency.",
+        "2010-2015: Process integration at Macronix (yield enhancement, WAT, yield improvement, technology development).",
+        "2015-2020: Product transfer from the Netherlands to Taiwan, 1st automotive product to ASE-KH, test-time reduction (ROA), test efficiency.",
         "2021: Containment automation, capacity qualification, rescreen innovation.",
         "2022: Monitoring automation, MRB/knowledge systems, product-transfer improvements.",
         "2023: UDI analytics, traceability, 8X DOE, urgent rescreen delivery.",

@@ -701,9 +701,8 @@ def edge_slide(deck):
     ch = (BODY_BOTTOM - BODY_TOP - gap * (rows - 1)) / rows
 
     def build(s, it):
-        return [Para(nbsp_units(it["title"]), round(19 * s), TEAL, bold=True, space_after=4),
-                Para(nbsp_units(it["short"]), round(14 * s), TEXT, space_after=6),
-                Para(nbsp_units(it["evidence"]), round(12 * s), AMBER_DARK, bold=True)]
+        return [Para(nbsp_units(it["title"]), round(19 * s), TEAL, bold=True, space_after=6),
+                Para(nbsp_units(it["evidence"]), round(14 * s), TEXT)]
 
     scale = None
     for sc in (1.0, 0.95, 0.9, 0.85, 0.8, 0.75):
@@ -720,7 +719,7 @@ def edge_slide(deck):
         add_rect(slide, x, y, cw, ch, WHITE, line=BORDER)
         add_rect(slide, x, y, 0.08, ch, TEAL)
         add_text(slide, x + 0.25, y + 0.2, cw - 0.45, ch - 0.35, build(scale, it))
-    set_notes(slide, " ".join(f"{it['title']}: {it['mine']}" for it in items[:3]))
+    set_notes(slide, " ".join(f"{it['title']}: {it['approach']}" for it in items))
     return slide
 
 

@@ -412,7 +412,7 @@ def build_differentiators(doc, data):
     for d in items:
         p = doc.add_paragraph(style="List Bullet")
         set_run_font(p.add_run(d["title"] + ": "), size=BODY_PT, bold=True)
-        set_run_font(p.add_run(d["short"]), size=BODY_PT)
+        set_run_font(p.add_run(d["approach"]), size=BODY_PT)
         paras.append(p)
     keep_tail_together(paras)
 

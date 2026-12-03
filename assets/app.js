@@ -204,10 +204,8 @@
       }
       grid.appendChild(el("article", { class: "card edge-card reveal" }, [
         el("h3", { text: d.title }),
-        isNonEmpty(d.short) ? el("p", { class: "edge-short", text: d.short }) : null,
         el("dl", { class: "edge-compare" }, [
-          row("Common practice", d.common, "common"),
-          row("My approach", d.mine, "mine"),
+          row("Approach", d.approach, "mine"),
           row("Evidence", d.evidence, "evidence")
         ])
       ]));
