@@ -323,7 +323,7 @@
             "Investigated final-test crack behavior using marking and partial ECID traceability, supporting release decisions and protecting more than 10K dies.",
             "Created reusable yield and O+ templates for yield, bin, test-time, utilization, and Safe Launch monitoring.",
             "Supported release of at least nine probe cards and two loadboards to increase production capacity.",
-            "Shared return-on-asset implementation experience with peer and IT teams, enabling wider adoption across more than two products."
+            "Shared ROA implementation experience with peer and IT teams, enabling wider adoption attempts across more than two products."
           ]
         }
       ]
@@ -336,7 +336,7 @@
           "items": [
             "Transferred an automotive product from the Netherlands to Taiwan.",
             "Transferred assembly and test from internal to external factories, including the first automotive product at an external Kaohsiung test house.",
-            "Co-worked with test engineering on test-time reduction projects with documented return on assets.",
+            "Co-worked with test engineering on test-time reduction projects, including ROA.",
             "Improved test efficiency with test factories: +10% via new pogo pins, +6% via QA-rule changes, +2% via a new probe path (with +6% yield), and multi-site introduction.",
             "Drove zero-defect (ZD) quality rules using O+ and coordinated with wafer fabs on quality and yield.",
             "Co-worked with IT to generate a weekly yield report for faster review and engineer-time savings.",
