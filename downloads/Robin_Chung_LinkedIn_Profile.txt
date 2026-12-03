@@ -7,6 +7,7 @@ PROFILE BASICS
 Name: Robin Chung
 Location: Kaohsiung, Taiwan
 Industry: Automotive semiconductors
+Email: jonwenjen@gmail.com
 
 ========================================================================
 HEADLINE  (169/220 chars)

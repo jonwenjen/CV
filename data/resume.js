@@ -5,7 +5,7 @@ window.RESUME = {
     "headline": "Product / Test Engineer | Automotive Semiconductor Test, Yield & Engineering Automation",
     "titleLong": "Automotive Semiconductor Test, Yield, Qualification & Engineering Automation",
     "location": "Kaohsiung, Taiwan",
-    "email": "",
+    "email": "jonwenjen@gmail.com",
     "phone": "",
     "linkedin": "",
     "industry": "Automotive semiconductors",

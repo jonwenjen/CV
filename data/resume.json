@@ -5,7 +5,7 @@
     "headline": "Product / Test Engineer | Automotive Semiconductor Test, Yield & Engineering Automation",
     "titleLong": "Automotive Semiconductor Test, Yield, Qualification & Engineering Automation",
     "location": "Kaohsiung, Taiwan",
-    "email": "",
+    "email": "jonwenjen@gmail.com",
     "phone": "",
     "linkedin": "",
     "industry": "Automotive semiconductors",
@@ -67,12 +67,36 @@
     }
   ],
   "impact": [
-    { "metric": "43.2%", "label": "Final-test time reduction (to 45.86 s)", "detail": "Parameter- and record-level coverage analysis on an automotive radar SoC." },
-    { "metric": "5,404", "label": "Tests removed with coverage evidence", "detail": "Each removal backed by alternative-coverage mapping and correlation data." },
-    { "metric": "+10%", "label": "Yield recovered through limit hotfixes", "detail": "Approx. +4% / +4% / +10% across three final-test insertions during ramp." },
-    { "metric": "98.36%", "label": "Yield after fixing an incorrect limit", "detail": "Up from 94.58% by identifying a wrong limit and supporting a corrected release." },
-    { "metric": "90K", "label": "Fail-log files processed automatically", "detail": ">1 GB of logs; analysis cycle cut from ~2 weeks to 2-3 days." },
-    { "metric": "2 → 0", "label": "Extra UDI stages eliminated", "detail": "Safe Launch analysis and closure for two automotive radar products." }
+    {
+      "metric": "43.2%",
+      "label": "Final-test time reduction (to 45.86 s)",
+      "detail": "Parameter- and record-level coverage analysis on an automotive radar SoC."
+    },
+    {
+      "metric": "5,404",
+      "label": "Tests removed with coverage evidence",
+      "detail": "Each removal backed by alternative-coverage mapping and correlation data."
+    },
+    {
+      "metric": "+10%",
+      "label": "Yield recovered through limit hotfixes",
+      "detail": "Approx. +4% / +4% / +10% across three final-test insertions during ramp."
+    },
+    {
+      "metric": "98.36%",
+      "label": "Yield after fixing an incorrect limit",
+      "detail": "Up from 94.58% by identifying a wrong limit and supporting a corrected release."
+    },
+    {
+      "metric": "90K",
+      "label": "Fail-log files processed automatically",
+      "detail": ">1 GB of logs; analysis cycle cut from ~2 weeks to 2-3 days."
+    },
+    {
+      "metric": "2 → 0",
+      "label": "Extra UDI stages eliminated",
+      "detail": "Safe Launch analysis and closure for two automotive radar products."
+    }
   ],
   "experience": [
     {
@@ -343,81 +367,174 @@
     }
   ],
   "slides": [
-    { "title": "Robin Chung", "subtitle": "Product / Test Engineer", "body": ["Automotive Semiconductor Test, Yield, Qualification & Engineering Automation"] },
-    { "title": "Professional Profile", "body": [
-      "Product/Test Engineer with cross-stage semiconductor experience.",
-      "Focus: lower test cost, higher yield, faster qualification, safer launches.",
-      "Strength: turn complex production data into defensible engineering decisions.",
-      "Coverage: WT, FT, assembly, product qualification, launch, sustaining, and containment."
-    ]},
-    { "title": "Impact at a Glance", "body": [
-      "43.2% final-test time reduction.",
-      "5,404 tests removed with coverage evidence.",
-      "Up to +10% yield recovery through limit hotfixes.",
-      "90K files processed by automated fail-log analysis.",
-      "Safe Launches closed for two automotive radar products.",
-      "Multiple reusable tools for qualification, yield, and reporting."
-    ]},
-    { "title": "Test Cost & Yield Engineering", "body": [
-      "Test-stage and test-suite elimination.",
-      "Parameter-level reject and coverage mapping.",
-      "Limit, retest, DSA, CPK, drift, and correlation analysis.",
-      "Hardware/tester optimization and capacity planning.",
-      "Result: lower test time and cost without sacrificing quality coverage."
-    ]},
-    { "title": "Quality, Launch & Production Ownership", "body": [
-      "Safe Launch and UDI closure.",
-      "Acceptance matrix and qualification planning.",
-      "CQC/PQC containment, ECID traceability, OCAP, MRB, STR, and RMA.",
-      "End-to-end product ownership.",
-      "Result: faster launch and delivery with controlled production risk."
-    ]},
-    { "title": "Engineering Automation", "body": [
-      "Power BI, R, O+, Excel/VBA, HTML reporting.",
-      "Large-scale fail-log analyzer.",
-      "Qualification Readpoint Tool.",
-      "Automated weekly WT/FT yield reporting and PowerPoint export.",
-      "Result: analysis cycles reduced from weeks/days to days/hours/minutes."
-    ]},
-    { "title": "Cross-Functional Leadership", "body": [
-      "Business line, product/test engineering, Quality, Operations, design, assembly, test factories, suppliers, IT, and external engineers.",
-      "Cross-site collaboration across Taiwan, the Netherlands, Germany, and global test factories.",
-      "Data-led escalation, explicit priority setting, and reusable standards."
-    ]},
-    { "title": "Career Timeline", "body": [
-      "2010-2015: Process integration at Macronix (Flash yield, WAT, analysis tools).",
-      "2015-2020: Automotive product transfer, external test-house ramp, test efficiency.",
-      "2021: Containment automation, capacity qualification, rescreen innovation.",
-      "2022: Monitoring automation, MRB/knowledge systems, product-transfer improvements.",
-      "2023: UDI analytics, traceability, 8X DOE, urgent rescreen delivery.",
-      "2024: 8X productivity, integrated-yield Power BI, rapid coverage review.",
-      "2025: Test-program releases, yield analytics, retest/limit optimization.",
-      "2026: Major test-time results, yield recovery, Safe Launch closure, reusable analysis tools."
-    ]},
-    { "title": "Technical Value Proposition", "subtitle": "I combine semiconductor test depth, product ownership, quality evidence, and automation to:", "body": [
-      "Reduce test cost and cycle time.",
-      "Recover yield and production output.",
-      "Accelerate qualification and launch decisions.",
-      "Build reusable engineering methods and tools.",
-      "Coordinate execution across global stakeholders."
-    ]},
-    { "title": "Next Focus", "body": [
-      "Scale reusable analysis tools across products and teams.",
-      "Standardize coverage-proof and delta-test methods.",
-      "Expand fab/process and qualification depth.",
-      "Continue radar-family test-cost optimization.",
-      "Coach engineers to execute methods independently."
-    ]}
+    {
+      "title": "Robin Chung",
+      "subtitle": "Product / Test Engineer",
+      "body": [
+        "Automotive Semiconductor Test, Yield, Qualification & Engineering Automation"
+      ]
+    },
+    {
+      "title": "Professional Profile",
+      "body": [
+        "Product/Test Engineer with cross-stage semiconductor experience.",
+        "Focus: lower test cost, higher yield, faster qualification, safer launches.",
+        "Strength: turn complex production data into defensible engineering decisions.",
+        "Coverage: WT, FT, assembly, product qualification, launch, sustaining, and containment."
+      ]
+    },
+    {
+      "title": "Impact at a Glance",
+      "body": [
+        "43.2% final-test time reduction.",
+        "5,404 tests removed with coverage evidence.",
+        "Up to +10% yield recovery through limit hotfixes.",
+        "90K files processed by automated fail-log analysis.",
+        "Safe Launches closed for two automotive radar products.",
+        "Multiple reusable tools for qualification, yield, and reporting."
+      ]
+    },
+    {
+      "title": "Test Cost & Yield Engineering",
+      "body": [
+        "Test-stage and test-suite elimination.",
+        "Parameter-level reject and coverage mapping.",
+        "Limit, retest, DSA, CPK, drift, and correlation analysis.",
+        "Hardware/tester optimization and capacity planning.",
+        "Result: lower test time and cost without sacrificing quality coverage."
+      ]
+    },
+    {
+      "title": "Quality, Launch & Production Ownership",
+      "body": [
+        "Safe Launch and UDI closure.",
+        "Acceptance matrix and qualification planning.",
+        "CQC/PQC containment, ECID traceability, OCAP, MRB, STR, and RMA.",
+        "End-to-end product ownership.",
+        "Result: faster launch and delivery with controlled production risk."
+      ]
+    },
+    {
+      "title": "Engineering Automation",
+      "body": [
+        "Power BI, R, O+, Excel/VBA, HTML reporting.",
+        "Large-scale fail-log analyzer.",
+        "Qualification Readpoint Tool.",
+        "Automated weekly WT/FT yield reporting and PowerPoint export.",
+        "Result: analysis cycles reduced from weeks/days to days/hours/minutes."
+      ]
+    },
+    {
+      "title": "Cross-Functional Leadership",
+      "body": [
+        "Business line, product/test engineering, Quality, Operations, design, assembly, test factories, suppliers, IT, and external engineers.",
+        "Cross-site collaboration across Taiwan, the Netherlands, Germany, and global test factories.",
+        "Data-led escalation, explicit priority setting, and reusable standards."
+      ]
+    },
+    {
+      "title": "Career Timeline",
+      "body": [
+        "2010-2015: Process integration at Macronix (Flash yield, WAT, analysis tools).",
+        "2015-2020: Automotive product transfer, external test-house ramp, test efficiency.",
+        "2021: Containment automation, capacity qualification, rescreen innovation.",
+        "2022: Monitoring automation, MRB/knowledge systems, product-transfer improvements.",
+        "2023: UDI analytics, traceability, 8X DOE, urgent rescreen delivery.",
+        "2024: 8X productivity, integrated-yield Power BI, rapid coverage review.",
+        "2025: Test-program releases, yield analytics, retest/limit optimization.",
+        "2026: Major test-time results, yield recovery, Safe Launch closure, reusable analysis tools."
+      ]
+    },
+    {
+      "title": "Technical Value Proposition",
+      "subtitle": "I combine semiconductor test depth, product ownership, quality evidence, and automation to:",
+      "body": [
+        "Reduce test cost and cycle time.",
+        "Recover yield and production output.",
+        "Accelerate qualification and launch decisions.",
+        "Build reusable engineering methods and tools.",
+        "Coordinate execution across global stakeholders."
+      ]
+    },
+    {
+      "title": "Next Focus",
+      "body": [
+        "Scale reusable analysis tools across products and teams.",
+        "Standardize coverage-proof and delta-test methods.",
+        "Expand fab/process and qualification depth.",
+        "Continue radar-family test-cost optimization.",
+        "Coach engineers to execute methods independently."
+      ]
+    }
   ],
   "skills": {
-    "Product Engineering": ["product ramp", "product qualification", "yield improvement", "sustaining engineering", "failure analysis", "production release", "risk assessment", "customer containment"],
-    "Test Engineering": ["wafer test", "final test", "test program", "test coverage", "test-time reduction", "DSA", "CPK", "CPKn", "correlation", "limit optimization", "retest optimization"],
-    "Quality": ["Safe Launch", "UDI", "automotive quality", "OCAP", "MRB", "STR", "CQC", "RMA", "traceability", "containment", "qualification matrix"],
-    "Automation & Data": ["Power BI", "R", "Python", "SQL", "Excel VBA", "O+", "Exensio-Yield", "dashboards", "reporting automation", "data visualization", "GenAI"],
-    "Leadership": ["cross-functional", "cross-site", "stakeholder alignment", "technical ownership", "resource planning", "supplier collaboration", "knowledge transfer", "mentoring"]
+    "Product Engineering": [
+      "product ramp",
+      "product qualification",
+      "yield improvement",
+      "sustaining engineering",
+      "failure analysis",
+      "production release",
+      "risk assessment",
+      "customer containment"
+    ],
+    "Test Engineering": [
+      "wafer test",
+      "final test",
+      "test program",
+      "test coverage",
+      "test-time reduction",
+      "DSA",
+      "CPK",
+      "CPKn",
+      "correlation",
+      "limit optimization",
+      "retest optimization"
+    ],
+    "Quality": [
+      "Safe Launch",
+      "UDI",
+      "automotive quality",
+      "OCAP",
+      "MRB",
+      "STR",
+      "CQC",
+      "RMA",
+      "traceability",
+      "containment",
+      "qualification matrix"
+    ],
+    "Automation & Data": [
+      "Power BI",
+      "R",
+      "Python",
+      "SQL",
+      "Excel VBA",
+      "O+",
+      "Exensio-Yield",
+      "dashboards",
+      "reporting automation",
+      "data visualization",
+      "GenAI"
+    ],
+    "Leadership": [
+      "cross-functional",
+      "cross-site",
+      "stakeholder alignment",
+      "technical ownership",
+      "resource planning",
+      "supplier collaboration",
+      "knowledge transfer",
+      "mentoring"
+    ]
   },
   "education": [
-    { "school": "National Cheng Kung University", "program": "Institute of Electronics (graduate studies)", "start": "2008", "end": "2010" }
+    {
+      "school": "National Cheng Kung University",
+      "program": "Institute of Electronics (graduate studies)",
+      "start": "2008",
+      "end": "2010"
+    }
   ],
   "confidentialityRule": [
     "Use \"automotive radar SoC\" instead of internal product codes.",
