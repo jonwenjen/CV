@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robin Chung | Product / Test Engineer</title>
+  <meta name="description" content="Career introduction and resume: automotive semiconductor product and test engineering, yield, qualification and engineering automation.">
+  <meta name="theme-color" content="#0F4C5C">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="brand-mark" aria-hidden="true">RC</span>
+        <span class="brand-name" data-bind="name"></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#impact">Impact</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#versions">Resume versions</a></li>
+          <li><a href="#stories">Stories</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#linkedin">LinkedIn kit</a></li>
+        </ul>
+        <a class="btn btn-accent nav-download" href="#downloads">Downloads</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="container hero-inner">
+        <p class="hero-eyebrow" data-bind="industry"></p>
+        <h1 id="hero-name" data-bind="name"></h1>
+        <p class="hero-headline" data-bind="headline"></p>
+        <p class="hero-summary" data-bind="summaryShort"></p>
+        <ul class="hero-contact" id="hero-contact" aria-label="Contact details"></ul>
+        <div class="hero-cta">
+          <a class="btn btn-accent btn-lg" id="cta-resume" href="downloads/Robin_Chung_Resume_Senior_PE_TE.docx" download>Download resume</a>
+          <a class="btn btn-ghost btn-lg" id="cta-deck" href="downloads/Robin_Chung_Career_Introduction.pptx" download>Career deck</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact -->
+    <section class="section section-band" id="impact" aria-labelledby="impact-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Measured results</p>
+          <h2 id="impact-title">Impact at a glance</h2>
+        </div>
+        <div class="impact-grid" id="impact-grid"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div>
+          <div class="section-head">
+            <p class="eyebrow">Profile</p>
+            <h2 id="about-title">About</h2>
+          </div>
+          <p class="lead" data-bind="summaryFull"></p>
+          <ul class="domain-list" id="domain-list" aria-label="Core domains"></ul>
+        </div>
+        <aside class="card positioning-card" aria-labelledby="positioning-title">
+          <h3 id="positioning-title">What I bring</h3>
+          <ul class="check-list" id="positioning-list"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Competencies -->
+    <section class="section section-alt" id="competencies" aria-labelledby="competencies-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Capabilities</p>
+          <h2 id="competencies-title">Core competencies</h2>
+        </div>
+        <div class="grid-3" id="competency-grid"></div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Career</p>
+          <h2 id="experience-title">Experience</h2>
+        </div>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section class="section section-alt" id="achievements" aria-labelledby="achievements-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Year by year</p>
+          <h2 id="achievements-title">Achievement library</h2>
+        </div>
+        <div class="filter-bar">
+          <div class="chip-group" id="year-chips" role="group" aria-label="Filter achievements by year"></div>
+          <div class="search-field">
+            <label for="achievement-search" class="visually-hidden">Search achievements</label>
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="search" id="achievement-search" placeholder="Search, e.g. yield, Power BI, ECID" autocomplete="off">
+          </div>
+        </div>
+        <p class="result-count" id="achievement-count" role="status" aria-live="polite"></p>
+        <div id="achievement-list" class="achievement-list"></div>
+      </div>
+    </section>
+
+    <!-- Resume versions -->
+    <section class="section" id="versions" aria-labelledby="versions-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Targeted resumes</p>
+          <h2 id="versions-title">Resume versions</h2>
+          <p class="section-intro">Three focused bullet sets for different roles. Each has a matching Word download.</p>
+        </div>
+        <div class="tabs" id="version-tabs">
+          <div class="tab-list" role="tablist" aria-label="Resume versions" id="version-tablist"></div>
+          <div id="version-panels"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stories -->
+    <section class="section section-alt" id="stories" aria-labelledby="stories-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">STAR format</p>
+          <h2 id="stories-title">Interview stories</h2>
+        </div>
+        <div class="grid-2" id="story-grid"></div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Toolbox</p>
+          <h2 id="skills-title">Skills</h2>
+        </div>
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section section-alt" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Background</p>
+          <h2 id="education-title">Education</h2>
+        </div>
+        <div class="grid-2" id="education-list"></div>
+      </div>
+    </section>
+
+    <!-- Downloads -->
+    <section class="section" id="downloads" aria-labelledby="downloads-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Files</p>
+          <h2 id="downloads-title">Downloads</h2>
+          <p class="section-intro">Resume variants in Word format, the career-introduction deck, and LinkedIn profile text.</p>
+        </div>
+        <div class="grid-3" id="download-grid"></div>
+        <div class="print-row">
+          <button type="button" class="btn btn-primary" id="print-btn">Print / Save as PDF</button>
+          <span class="muted">Prints a clean one-column resume of this page.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LinkedIn kit -->
+    <section class="section section-alt" id="linkedin" aria-labelledby="linkedin-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Copy &amp; paste</p>
+          <h2 id="linkedin-title">LinkedIn kit</h2>
+          <p class="section-intro">Ready-to-paste profile text with character counts against LinkedIn limits.</p>
+        </div>
+        <div id="linkedin-kit" class="linkedin-kit"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong data-bind="name"></strong> <span class="footer-sep" aria-hidden="true">&middot;</span> Last updated <span id="footer-year"></span></p>
+      <p class="footer-note">Content curated for external use; internal identifiers generalized.</p>
+      <p><a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+
+  <script src="data/resume.js"></script>
+  <script src="data/linkedin.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

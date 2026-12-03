@@ -1,0 +1,15 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Office lock / temp files
+~$*.docx
+~$*.pptx
+~$*.xlsx
+
+# OS cruft
+.DS_Store
+Thumbs.db
