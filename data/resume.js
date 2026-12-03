@@ -140,6 +140,13 @@ window.RESUME = {
       "common": "Release reviews based on yield alone, or long manual comparisons of every parameter.",
       "mine": "Risk-based CPK and delta review with explicit data-quantity gates, fallback controls and fast structured review formats.",
       "evidence": "2,121 changed or new parameters reviewed with defined gates; three-temperature release review cut from about 2.5 days to under six hours; delta test replaced eight-hour calibration."
+    },
+    {
+      "title": "First-of-kind execution",
+      "short": "Repeatedly the first to make something work, then turns it into a reusable method for the next product.",
+      "common": "Follow flows that another product or site has already proven.",
+      "mine": "Takes on first-time implementations and converts them into checklists, frameworks and templates others can reuse.",
+      "evidence": "Released NXP's first automotive product at ASE Kaohsiung (ASE-KH); first ROA implementation on an automotive product; first product-transfer checklist; first analysis framework for final-test insertion elimination."
     }
   ],
   "experience": [
@@ -156,7 +163,8 @@ window.RESUME = {
         "Owned UDI analysis, consolidation, reporting, and technical closure for two automotive radar Safe Launches, eliminating the extra UDI stage and reducing test cost and cycle time.",
         "Co-developed a fail-log analyzer for more than 1 GB / ~90,000 files, reducing analysis cycle time from about two weeks to two or three days.",
         "Built Power BI, O+ and R monitoring for yield, bins, PCM, temperature and integrated yield, cutting routine review from about four hours to five minutes.",
-        "Transferred automotive products from the Netherlands to Taiwan and moved assembly and test from internal to external factories (first automotive product at an external Kaohsiung test house).",
+        "Transferred automotive products from the Netherlands to Taiwan and released NXP's first automotive product at ASE Kaohsiung (ASE-KH), moving assembly and test from internal to external factories.",
+        "First to implement ROA on an automotive product, working with test engineering on test-time reduction, then shared the implementation with peer and IT teams to extend adoption to more than two products.",
         "Coordinated design, application, test-architecture and test-development engineers on customer-quality (CQC/RMA) cases and containment."
       ]
     },
@@ -323,7 +331,7 @@ window.RESUME = {
             "Investigated final-test crack behavior using marking and partial ECID traceability, supporting release decisions and protecting more than 10K dies.",
             "Created reusable yield and O+ templates for yield, bin, test-time, utilization, and Safe Launch monitoring.",
             "Supported release of at least nine probe cards and two loadboards to increase production capacity.",
-            "Shared return-on-asset implementation experience with peer and IT teams, enabling wider adoption across more than two products."
+            "Shared ROA implementation experience, first established on an automotive product, with peer and IT teams, enabling wider adoption across more than two products."
           ]
         }
       ]
@@ -335,8 +343,8 @@ window.RESUME = {
           "title": "Foundation years (from 2021 CV)",
           "items": [
             "Transferred an automotive product from the Netherlands to Taiwan.",
-            "Transferred assembly and test from internal to external factories, including the first automotive product at an external Kaohsiung test house.",
-            "Co-worked with test engineering on test-time reduction projects with documented return on assets.",
+            "Transferred assembly and test from internal to external factories, releasing NXP's first automotive product at ASE Kaohsiung (ASE-KH).",
+            "First to implement ROA on an automotive product, co-working with test engineering on test-time reduction.",
             "Improved test efficiency with test factories: +10% via new pogo pins, +6% via QA-rule changes, +2% via a new probe path (with +6% yield), and multi-site introduction.",
             "Drove zero-defect (ZD) quality rules using O+ and coordinated with wafer fabs on quality and yield.",
             "Co-worked with IT to generate a weekly yield report for faster review and engineer-time savings.",
@@ -480,7 +488,7 @@ window.RESUME = {
       "title": "Career Timeline",
       "body": [
         "2010-2015: Process integration at Macronix (Flash yield, WAT, analysis tools).",
-        "2015-2020: Automotive product transfer, external test-house ramp, test efficiency.",
+        "2015-2020: Product transfer to Taiwan, NXP's first automotive product at ASE-KH, first automotive ROA implementation.",
         "2021: Containment automation, capacity qualification, rescreen innovation.",
         "2022: Monitoring automation, MRB/knowledge systems, product-transfer improvements.",
         "2023: UDI analytics, traceability, 8X DOE, urgent rescreen delivery.",

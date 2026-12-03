@@ -688,38 +688,49 @@ def value_prop_slide(deck, sd):
 
 
 def edge_slide(deck):
-    """'What Sets Me Apart': 6 cards (title, how it differs, evidence)."""
-    items = deck.data.get("differentiators", [])[:6]
+    """'What Sets Me Apart': cards (title, how it differs, evidence) in two rows.
+
+    Up to 6 items: a 3x2 grid. 7-8 items: the first row holds ceil(n/2)
+    cards and the second row the rest, each row filling the full width and
+    sized independently so wider cards get larger type.
+    """
+    items = deck.data.get("differentiators", [])[:8]
     if not items:
         return None
     slide = deck.content_slide("What Sets Me Apart")
     add_text(slide, MARGIN_X + 5.5, 0.38, CONTENT_W - 5.5, 0.75,
              [Para("Beyond the usual product-engineer toolkit", 14, GREY,
                    align=PP_ALIGN.RIGHT)], anchor=MSO_ANCHOR.BOTTOM, inset=0)
-    cols, rows, gap = 3, 2, 0.3
-    cw = (CONTENT_W - gap * (cols - 1)) / cols
-    ch = (BODY_BOTTOM - BODY_TOP - gap * (rows - 1)) / rows
+    gap = 0.3
+    first = 3 if len(items) <= 6 else (len(items) + 1) // 2
+    row_items = [items[:first], items[first:]]
+    ch = (BODY_BOTTOM - BODY_TOP - gap) / 2
 
     def build(s, it):
         return [Para(nbsp_units(it["title"]), round(19 * s), TEAL, bold=True, space_after=4),
                 Para(nbsp_units(it["short"]), round(14 * s), TEXT, space_after=6),
                 Para(nbsp_units(it["evidence"]), round(12 * s), AMBER_DARK, bold=True)]
 
-    scale = None
-    for sc in (1.0, 0.95, 0.9, 0.85, 0.8, 0.75):
-        if all(paras_height_in(build(sc, it), cw - 0.5) <= ch - 0.4 for it in items):
-            scale = sc
-            break
-    if scale is None:
-        scale = 0.75
-        WARNINGS.append("differentiator cards may be tight")
-    for i, it in enumerate(items):
-        r, c = divmod(i, cols)
-        x = MARGIN_X + c * (cw + gap)
+    notes = []
+    for r, row in enumerate(row_items):
+        if not row:
+            continue
+        cols = len(row) if len(items) > 6 else 3
+        cw = (CONTENT_W - gap * (cols - 1)) / cols
+        scale = None
+        for sc in (1.0, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7):
+            if all(paras_height_in(build(sc, it), cw - 0.45) <= ch - 0.35 for it in row):
+                scale = sc
+                break
+        if scale is None:
+            scale = 0.7
+            WARNINGS.append("differentiator cards may be tight")
         y = BODY_TOP + r * (ch + gap)
-        add_rect(slide, x, y, cw, ch, WHITE, line=BORDER)
-        add_rect(slide, x, y, 0.08, ch, TEAL)
-        add_text(slide, x + 0.25, y + 0.2, cw - 0.45, ch - 0.35, build(scale, it))
+        for c, it in enumerate(row):
+            x = MARGIN_X + c * (cw + gap)
+            add_rect(slide, x, y, cw, ch, WHITE, line=BORDER)
+            add_rect(slide, x, y, 0.08, ch, TEAL)
+            add_text(slide, x + 0.25, y + 0.15, cw - 0.4, ch - 0.25, build(scale, it))
     set_notes(slide, " ".join(f"{it['title']}: {it['mine']}" for it in items[:3]))
     return slide
 
