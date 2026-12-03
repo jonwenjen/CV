@@ -15,7 +15,7 @@ HEADLINE  (169/220 chars)
 Product / Test Engineer | Automotive Semiconductor Test, Yield & Engineering Automation | 15+ yrs | Test-Time Reduction · Safe Launch · Qualification · Power BI / R / O+
 
 ========================================================================
-ABOUT  (2423/2600 chars)
+ABOUT  (2292/2600 chars)
 ========================================================================
 I'm a Product / Test Engineer with 15+ years in semiconductors, focused on automotive products at NXP Semiconductors in Kaohsiung, Taiwan. My work sits where test, yield, quality and data meet: lowering test cost, recovering yield, and getting products through qualification and Safe Launch without giving up quality coverage.
 
@@ -32,7 +32,6 @@ What sets me apart:
 • Monitoring that finds issues first: Automated rule-based monitoring that detects production shifts weeks before routine reviews would.
 • Die-level traceability and ECID containment: Uses ECID die-level traceability to contain risk precisely instead of scrapping or re-testing whole lots.
 • Statistical risk gates for releases: Releases test changes through data-quantity gates, CPK/delta review and fallback controls.
-• First-of-kind execution: Repeatedly the first to make something work, then turns it into a reusable method for the next product.
 
 Happy to connect about semiconductor test, yield, qualification and engineering automation.
 
@@ -44,7 +43,7 @@ Title:    Product / Test Engineer (Product & Test Engineering)
 Company:  NXP Semiconductors
 Location: Kaohsiung, Taiwan
 Dates:    Aug 2015 – Present
-Description (1503/2000 chars):
+Description (1293/2000 chars):
 Product and test engineering for automotive semiconductor products (car DSP, ADAS and radar SoCs): ramp-up, yield improvement, test-time and cost reduction, Safe Launch, qualification, customer-return handling, and engineering automation.
 
 • Led parameter- and record-level coverage analysis for final-test reduction, cutting test time by 43.2% to 45.86 seconds and removing 5,404 tests while maintaining quality coverage.
@@ -52,8 +51,7 @@ Product and test engineering for automotive semiconductor products (car DSP, ADA
 • Owned UDI analysis, consolidation, reporting, and technical closure for two automotive radar Safe Launches, eliminating the extra UDI stage and reducing test cost and cycle time.
 • Co-developed a fail-log analyzer for more than 1 GB / ~90,000 files, reducing analysis cycle time from about two weeks to two or three days.
 • Built Power BI, O+ and R monitoring for yield, bins, PCM, temperature and integrated yield, cutting routine review from about four hours to five minutes.
-• Transferred automotive products from the Netherlands to Taiwan and released NXP's first automotive product at ASE Kaohsiung (ASE-KH), moving assembly and test from internal to external factories.
-• First to implement ROA on an automotive product, working with test engineering on test-time reduction, then shared the implementation with peer and IT teams to extend adoption to more than two products.
+• Transferred automotive products from the Netherlands to Taiwan and moved assembly and test from internal to external factories (first automotive product at an external Kaohsiung test house).
 
 --- Position 2 ---
 Title:    Principal Process Integration Engineer
