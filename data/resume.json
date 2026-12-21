@@ -88,7 +88,7 @@
       "detail": "Up from 94.58% by identifying a wrong limit and supporting a corrected release."
     },
     {
-      "metric": "90K",
+      "metric": "9K",
       "label": "Fail-log files processed automatically",
       "detail": ">1 GB of logs; analysis cycle cut from ~2 weeks to 2-3 days."
     },
@@ -112,7 +112,7 @@
     {
       "title": "Builds the engineering tools",
       "approach": "Builds reusable engineering solutions using Power BI, R, O+, Excel automation, and GenAI-assisted workflows.",
-      "evidence": "Co-developed a fail-log analyzer for more than 1 GB / approximately 90,000 files, reducing analysis cycle time from about two weeks to two or three days; developed a Qualification Readpoint Tool with Delta Sigma, CPKn, DSA class, drift, wafer-map, dashboard, and multi-format reporting."
+      "evidence": "Co-developed a fail-log analyzer for more than 1 GB / approximately 9,000 files, reducing analysis cycle time from about two weeks to two or three days; developed a Qualification Readpoint Tool with Delta Sigma, CPKn, DSA class, drift, wafer-map, dashboard, and multi-format reporting."
     },
     {
       "title": "Monitoring that finds issues first",
@@ -142,7 +142,7 @@
         "Led parameter- and record-level coverage analysis for final-test reduction, cutting test time by 43.2% to 45.86 seconds and removing 5,404 tests while maintaining quality coverage.",
         "Recovered production yield by approximately +4%, +4%, and +10% across three final-test insertions through rapid limit-hotfix definition, root-cause isolation, and controlled test-program release.",
         "Owned UDI analysis, consolidation, reporting, and technical closure for two automotive radar Safe Launches, eliminating the extra UDI stage and reducing test cost and cycle time.",
-        "Co-developed a fail-log analyzer for more than 1 GB / ~90,000 files, reducing analysis cycle time from about two weeks to two or three days.",
+        "Co-developed a fail-log analyzer for more than 1 GB / ~9,000 files, reducing analysis cycle time from about two weeks to two or three days.",
         "Built Power BI, O+ and R monitoring for yield, bins, PCM, temperature and integrated yield, cutting routine review from about four hours to five minutes.",
         "Transferred automotive products from the Netherlands to Taiwan and transferred assembly and test houses from internal to external (1st automotive product to ASE-KH).",
         "Coordinated design, application, test-architecture and test-development engineers on customer-quality (CQC/RMA) cases and containment."
@@ -202,7 +202,7 @@
         {
           "title": "Engineering Tools & Automation",
           "items": [
-            "Co-developed a fail-log analyzer for more than 1 GB / approximately 90,000 files, reducing analysis cycle time from about two weeks to two or three days and identifying five high-probability dies for further investigation.",
+            "Co-developed a fail-log analyzer for more than 1 GB / approximately 9,000 files, reducing analysis cycle time from about two weeks to two or three days and identifying five high-probability dies for further investigation.",
             "Developed a Qualification Readpoint Tool correlating T0 and stress readpoints with Delta Sigma, CPKn, DSA class, drift, wafer-map, dashboard, and multi-format reporting.",
             "Built a weekly WT+FT yield-report generator from raw Excel/CSV data with charts and PowerPoint export, then rapidly incorporated trend and Pareto requirements.",
             "Led risk-based CPK and delta review across three product revisions, identifying 2,121 changed or new parameters and defining data-quantity gates and fallback controls."
@@ -311,7 +311,7 @@
             "Investigated final-test crack behavior using marking and partial ECID traceability, supporting release decisions and protecting more than 10K dies.",
             "Created reusable yield and O+ templates for yield, bin, test-time, utilization, and Safe Launch monitoring.",
             "Supported release of at least nine probe cards and two loadboards to increase production capacity.",
-            "Shared Right Oriented Analysis (ROA) implementation experience with peer and IT teams, enabling wider adoption attempts across more than two products."
+            "Shared Right Oriented Analysis (ROA) implementation experience with RFP and IT teams, enabling wider adoption attempts across more than two products."
           ]
         }
       ]
@@ -349,7 +349,7 @@
       "label": "Data/Automation-Focused Engineer",
       "bullets": [
         "Built automated semiconductor analysis and reporting solutions using Power BI, R, O+, Excel, and GenAI-assisted workflows.",
-        "Developed a large-scale fail-log analyzer for approximately 90,000 files, reducing analysis cycle time from about two weeks to two or three days.",
+        "Developed a large-scale fail-log analyzer for approximately 9,000 files, reducing analysis cycle time from about two weeks to two or three days.",
         "Created a Qualification Readpoint Tool supporting ECID matching, Delta Sigma, CPKn, DSA, drift, wafer maps, dashboards, and one-click HTML/PowerPoint/Excel reporting.",
         "Automated yield, bin, PCM, temperature, and integrated-yield monitoring, enabling earlier issue detection and reducing recurring manual reporting.",
         "Converted engineering methods into reusable templates, dashboards, and controlled workflows for production, qualification, and quality teams."
@@ -381,7 +381,7 @@
     },
     {
       "title": "Converting a Two-Week Analysis Into Days",
-      "situation": "More than 1 GB and approximately 90K fail-log files made manual analysis too slow for yield learning.",
+      "situation": "More than 1 GB and approximately 9K fail-log files made manual analysis too slow for yield learning.",
       "action": "Co-developed an automated analyzer to filter noise, identify high-potential dies, correlate quality data, and support failure-analysis decisions.",
       "result": "Reduced analysis cycle time from approximately two weeks to two or three days."
     },
@@ -421,7 +421,7 @@
         "43.2% final-test time reduction.",
         "5,404 tests removed with coverage evidence.",
         "Up to +10% yield recovery through limit hotfixes.",
-        "90K files processed by automated fail-log analysis.",
+        "9K files processed by automated fail-log analysis.",
         "Safe Launches closed for two automotive radar products.",
         "Multiple reusable tools for qualification, yield, and reporting."
       ]
