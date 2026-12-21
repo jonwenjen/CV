@@ -127,15 +127,17 @@ def build_headline(data: dict) -> str:
 
 
 def build_about(data: dict) -> str:
-    """About = raw text only: full summary, positioning, and differentiators."""
+    """About = raw text only: full summary, real leadership cases, and differentiators."""
     parts = [data["summary"]["full"]]
+    lead = data.get("leadership") or []
+    if lead:
+        parts.append("Leadership in practice (real cases):\n" + "\n".join(
+            f"{BULLET} {p['pillar']}: {p['cases'][0]['title']} {DASH} {p['cases'][0]['result']}"
+            for p in lead if p.get("cases")))
     diffs = data.get("differentiators") or []
     if diffs:
         parts.append("What sets me apart:\n" + "\n".join(
             f"{BULLET} {d['title']}: {d['approach']}" for d in diffs))
-    if data.get("positioning"):
-        parts.append("Professional positioning:\n" + "\n".join(
-            f"{BULLET} {line}" for line in data["positioning"]))
     return "\n\n".join(parts)
 
 

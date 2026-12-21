@@ -199,7 +199,7 @@ a:hover { color: var(--primary-700); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) { transform: translateY(-10px) rotate(-45deg); }
 
-@media (max-width: 1180px) {
+@media (max-width: 1300px) {
   .nav-toggle { display: inline-flex; }
   .brand { margin-right: auto; }
   .site-nav {
@@ -855,3 +855,23 @@ mark { background: #FBE3BC; color: inherit; padding: 0 2px; border-radius: 3px; 
   #edge .edge-short { display: inline; font-weight: 400; }
   #edge .edge-compare { display: none; }
 }
+
+/* ---------- Leadership in practice ---------- */
+.lead-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.lead-tab {
+  font: inherit; font-weight: 600; font-size: 0.95rem; cursor: pointer;
+  padding: 8px 16px; border-radius: 999px; border: 1px solid #C5D3D9;
+  background: #fff; color: #0F4C5C;
+}
+.lead-tab:hover { background: #E7F0F2; }
+.lead-tab.is-active { background: #0F4C5C; border-color: #0F4C5C; color: #fff; }
+.lead-tab:focus-visible { outline: 3px solid #E9A23B; outline-offset: 2px; }
+.case-card { display: flex; flex-direction: column; border-left: 4px solid #0F4C5C; }
+.case-card h3 { font-size: 1.05rem; margin-bottom: 12px; }
+.case-rows { display: grid; gap: 10px; margin: 0; }
+.case-row dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #0F4C5C; margin-bottom: 2px; }
+.case-row dd { margin: 0; font-size: 0.94rem; }
+.case-row.result { background: #FDF6EA; border-radius: 8px; padding: 8px 10px; }
+.case-row.result dt { color: #8A5A10; }
+.case-row.result dd { font-weight: 600; }
+@media print { #leadership { display: none !important; } }

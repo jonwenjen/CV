@@ -98,6 +98,108 @@
       "detail": "Owned UDI analysis and closure for two automotive radar products, eliminating the extra UDI stage."
     }
   ],
+  "leadership": [
+    {
+      "pillar": "Leadership",
+      "cases": [
+        {
+          "title": "Removing thousands of tests across Quality and test owners",
+          "action": "Led parameter- and record-level reject analysis, mapped alternative coverage, documented justification, and aligned Quality and test owners.",
+          "result": "Final-test time cut by 43.2% to 45.86 seconds with 5,404 tests removed and no cited quality escape."
+        },
+        {
+          "title": "Assembly capacity for the demand ramp",
+          "action": "Coordinated qualification of seven assembly tool groups to address significant capacity growth.",
+          "result": "Supported the following year's demand ramp."
+        },
+        {
+          "title": "Tester and hardware conflicts",
+          "action": "Aligned priorities with program management and supply-chain partners on urgent tester and hardware resource conflicts.",
+          "result": "Multiple releases and qualification activities remained on schedule."
+        }
+      ]
+    },
+    {
+      "pillar": "Ownership",
+      "cases": [
+        {
+          "title": "Closing Safe Launch",
+          "action": "Owned analysis, consolidation, retest, status reporting, conclusion writing, and stakeholder alignment.",
+          "result": "Closed Safe Launch for two automotive radar products and eliminated the extra UDI stages."
+        },
+        {
+          "title": "Beyond the original goal scope",
+          "action": "Optimized wafer-test online retest settings outside the original goal scope.",
+          "result": "Recovered approximately 5-10% of retest output."
+        },
+        {
+          "title": "Protecting customer deliveries",
+          "action": "Consolidated tester usage and rebuilt resource requests around explicit priorities.",
+          "result": "Secured extended engineering hours to protect customer deliveries and test-program releases."
+        }
+      ]
+    },
+    {
+      "pillar": "Development",
+      "cases": [
+        {
+          "title": "Product-transfer readiness",
+          "action": "Introduced earlier product-transfer involvement from the quality gate and helped create the first transfer checklist.",
+          "result": "Improved transfer readiness and reduced post-gate knowledge gaps."
+        },
+        {
+          "title": "Building an external partner's capability",
+          "action": "Guided an external engineering partner and transferred test knowledge.",
+          "result": "Improved execution readiness."
+        },
+        {
+          "title": "Spreading a method beyond one product",
+          "action": "Shared Right Oriented Analysis (ROA) implementation experience with RFP and IT teams.",
+          "result": "Enabled wider adoption attempts across more than two products."
+        }
+      ]
+    },
+    {
+      "pillar": "Judgement",
+      "cases": [
+        {
+          "title": "Mask, not process",
+          "action": "Investigated an approximately 50% single-bin yield loss and ruled out process and test causes.",
+          "result": "Traced the signature to a new mask before high-volume exposure."
+        },
+        {
+          "title": "Prove redundancy instead of moving tests",
+          "action": "Proved redundancy instead of transferring long tests to wafer test.",
+          "result": "Delivered 16.4 seconds of hot-insertion reduction and identified at least 15 seconds of additional cold-insertion opportunity."
+        },
+        {
+          "title": "A controlled extra-loss decision",
+          "action": "Supported loadboard qualification and alignment on a controlled extra-loss decision.",
+          "result": "Enabled approximately 0.5K additional units per day."
+        }
+      ]
+    },
+    {
+      "pillar": "AI & Automation",
+      "cases": [
+        {
+          "title": "Automated fail-log analysis",
+          "action": "Co-developed an automated analyzer to filter noise, identify high-potential dies, correlate quality data, and support failure-analysis decisions.",
+          "result": "Analysis of more than 1 GB / approximately 9,000 files cut from about two weeks to two or three days; five high-probability dies identified."
+        },
+        {
+          "title": "Automated yield monitoring",
+          "action": "Automated WT/FT and integrated-yield monitoring using O+ rules and Power BI.",
+          "result": "An estimated 624 engineering hours saved per year."
+        },
+        {
+          "title": "Faster release reviews",
+          "action": "Created a three-temperature release-review format covering sanity checks, missing/added parameters, fail rate, CPK, yield, Pareto, and DSA.",
+          "result": "Review cycle reduced from about 2.5 days to under six hours."
+        }
+      ]
+    }
+  ],
   "differentiators": [
     {
       "title": "Proof-based test removal",

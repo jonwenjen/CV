@@ -723,6 +723,51 @@ def edge_slide(deck):
     return slide
 
 
+def leadership_slide(deck):
+    """'Leadership in Practice': one real case per capability, 5 columns."""
+    pillars = deck.data.get("leadership", [])[:5]
+    if not pillars:
+        return None
+    slide = deck.content_slide("Leadership in Practice")
+    add_text(slide, MARGIN_X + 5.5, 0.38, CONTENT_W - 5.5, 0.75,
+             [Para("Real cases: what I did \u2192 result", 14, GREY,
+                   align=PP_ALIGN.RIGHT)], anchor=MSO_ANCHOR.BOTTOM, inset=0)
+    n, gap = len(pillars), 0.25
+    cw = (CONTENT_W - gap * (n - 1)) / n
+    ch = BODY_BOTTOM - BODY_TOP
+    head_h = 0.6
+
+    def build(s, c):
+        return [Para(nbsp_units(c["title"]), round(16 * s), TEAL, bold=True, space_after=6),
+                Para(nbsp_units(c["action"]), round(13 * s), TEXT, space_after=8),
+                Para([("RESULT  ", {"color": AMBER_DARK, "bold": True, "size": round(11 * s)}),
+                      (nbsp_units(c["result"]), {"bold": True})], round(13 * s), TEAL)]
+
+    cases = [p["cases"][0] for p in pillars]
+    body_h = ch - head_h - 0.35
+    scale = None
+    for sc in (1.0, 0.95, 0.9, 0.85, 0.8, 0.75):
+        if all(paras_height_in(build(sc, c), cw - 0.4) <= body_h for c in cases):
+            scale = sc
+            break
+    if scale is None:
+        scale = 0.75
+        WARNINGS.append("leadership cards may be tight")
+    for i, (p, c) in enumerate(zip(pillars, cases)):
+        x = MARGIN_X + i * (cw + gap)
+        add_rect(slide, x, BODY_TOP, cw, ch, WHITE, line=BORDER)
+        add_rect(slide, x, BODY_TOP, cw, head_h, TEAL)
+        add_text(slide, x + 0.2, BODY_TOP, cw - 0.4, head_h,
+                 [Para(p["pillar"], 17, WHITE, bold=True)], anchor=MSO_ANCHOR.MIDDLE)
+        add_text(slide, x + 0.2, BODY_TOP + head_h + 0.2, cw - 0.4, body_h, build(scale, c))
+    more = []
+    for p in pillars:
+        for c in p["cases"][1:]:
+            more.append(f"{p['pillar']} - {c['title']}: {c['result']}")
+    set_notes(slide, "More cases: " + " ".join(more))
+    return slide
+
+
 def stories_slides(deck, stories, per_slide=3):
     if not stories:
         return
@@ -811,6 +856,8 @@ def build(data):
             bullet_slide(deck, sd, sidebar=profile_sidebar(deck))
         else:
             bullet_slide(deck, sd)
+        if title == "Cross-Functional Leadership":
+            leadership_slide(deck)
     stories_slides(deck, data.get("stories", []))
     thank_you_slide(deck)
 

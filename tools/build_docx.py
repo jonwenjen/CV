@@ -345,7 +345,7 @@ def select_achievements(data, variant, shown):
         if match is None:
             print(f"  warning: achievement pick not found for '{variant}': {key!r}", file=sys.stderr)
             continue
-        if match not in chosen:
+        if match not in chosen and not overlaps(match[1], shown):
             chosen.append(match)
     # Fill any gaps by theme keyword score, skipping repeats of shown content.
     if len(chosen) < MAX_ACHIEVEMENTS:
@@ -519,14 +519,46 @@ def set_properties(doc, data, variant):
     cp.category = "Resume"
 
 
+def select_leadership_cases(data, variant):
+    """One real case per capability, skipping cases that repeat Experience bullets."""
+    exp_lines = data["bulletSets"][variant]["bullets"] + select_extra_highlights(data, variant)
+    picked = []
+    for pillar in data.get("leadership", []):
+        cases = pillar.get("cases", [])
+        fresh = [c for c in cases if not overlaps(c["action"] + " " + c["result"], exp_lines)]
+        case = (fresh or cases or [None])[0]
+        if case:
+            picked.append((pillar["pillar"], case))
+    return picked
+
+
+def build_leadership(doc, data, variant):
+    picks = select_leadership_cases(data, variant)
+    if not picks:
+        return []
+    add_heading(doc, "Leadership & Ownership in Practice")
+    paras, lines = [], []
+    for pillar, c in picks:
+        p = doc.add_paragraph(style="List Bullet")
+        set_run_font(p.add_run(pillar + ": "), size=BODY_PT, bold=True)
+        text = c["action"].rstrip(".") + " \u2013 " + c["result"]
+        set_run_font(p.add_run(text), size=BODY_PT)
+        paras.append(p)
+        lines.append(c["action"] + " " + c["result"])
+    keep_tail_together(paras)
+    return lines
+
+
 def build_variant(data, variant, out_path):
     doc = new_document()
     build_header(doc, data["profile"])
     build_summary(doc, data)
-    build_differentiators(doc, data)
+    lead_lines = build_leadership(doc, data, variant)
+    # 'What Sets Me Apart' is left to the website, deck and LinkedIn: on a
+    # 2-page CV the real-case leadership section carries the same message.
     build_competencies(doc, data)
     shown = build_experience(doc, data, variant)
-    build_achievements(doc, data, variant, shown)
+    build_achievements(doc, data, variant, shown + lead_lines)
     build_skills(doc, data)
     build_education(doc, data)
     set_properties(doc, data, variant)

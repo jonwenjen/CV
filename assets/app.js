@@ -190,6 +190,50 @@
     });
   }
 
+  /* ---------------- leadership in practice ---------------- */
+
+  function renderLeadership() {
+    var tabs = $("#lead-tabs"), panel = $("#lead-panel");
+    if (!tabs || !panel) return;
+    var pillars = R.leadership || [];
+    if (!pillars.length) { $("#leadership").hidden = true; return; }
+    var buttons = [];
+    function show(i) {
+      buttons.forEach(function (b, j) {
+        b.setAttribute("aria-selected", j === i ? "true" : "false");
+        b.tabIndex = j === i ? 0 : -1;
+        b.classList.toggle("is-active", j === i);
+      });
+      panel.textContent = "";
+      panel.setAttribute("aria-labelledby", buttons[i].id);
+      var grid = el("div", { class: "grid-3" });
+      (pillars[i].cases || []).forEach(function (c) {
+        grid.appendChild(el("article", { class: "card case-card" }, [
+          el("h3", { text: c.title }),
+          el("dl", { class: "case-rows" }, [
+            el("div", { class: "case-row" }, [el("dt", { text: "What I did" }), el("dd", { text: c.action })]),
+            el("div", { class: "case-row result" }, [el("dt", { text: "Result" }), el("dd", { text: c.result })])
+          ])
+        ]));
+      });
+      panel.appendChild(grid);
+    }
+    pillars.forEach(function (p, i) {
+      var b = el("button", { type: "button", role: "tab", id: "lead-tab-" + i, class: "lead-tab", text: p.pillar });
+      b.setAttribute("aria-controls", "lead-panel");
+      b.addEventListener("click", function () { show(i); });
+      b.addEventListener("keydown", function (e) {
+        var n = null;
+        if (e.key === "ArrowRight") n = (i + 1) % pillars.length;
+        if (e.key === "ArrowLeft") n = (i - 1 + pillars.length) % pillars.length;
+        if (n !== null) { e.preventDefault(); show(n); buttons[n].focus(); }
+      });
+      buttons.push(b);
+      tabs.appendChild(b);
+    });
+    show(0);
+  }
+
   /* ---------------- differentiators ---------------- */
 
   function renderEdge() {
@@ -754,7 +798,7 @@
   }
 
   renderBindings();
-  [renderHero, renderImpact, renderEdge, renderAbout, renderCompetencies, renderExperience, renderAchievementChips,
+  [renderHero, renderImpact, renderLeadership, renderEdge, renderAbout, renderCompetencies, renderExperience, renderAchievementChips,
     renderAchievementList, renderVersions, renderStories, renderSkills, renderEducation, renderDownloads,
     renderLinkedIn, renderFooter, setupNav, setupReveal].forEach(safe);
 })();

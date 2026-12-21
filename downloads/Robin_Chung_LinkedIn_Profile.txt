@@ -15,9 +15,16 @@ HEADLINE  (169/220 chars)
 Product / Test Engineer | Automotive Semiconductor Test, Yield & Engineering Automation | 15+ yrs | Test-Time Reduction · Safe Launch · Qualification · Power BI / R / O+
 
 ========================================================================
-ABOUT  (2223/2600 chars)
+ABOUT  (2528/2600 chars)
 ========================================================================
 Product and Test Engineer with experience improving semiconductor test cost, yield, capacity, launch readiness, and production quality across wafer test, final test, assembly, and qualification flows. Proven record of leading test-time reduction, yield recovery, Safe Launch closure, test-program validation, production containment, and data-driven qualification reviews for automotive semiconductor products. Builds reusable engineering solutions using Power BI, R, O+, Excel automation, and GenAI-assisted workflows. Effective at converting complex test and production data into defensible risk decisions and coordinating execution across business lines, Quality, Operations, design teams, test factories, suppliers, and global engineering sites.
+
+Leadership in practice (real cases):
+• Leadership: Removing thousands of tests across Quality and test owners – Final-test time cut by 43.2% to 45.86 seconds with 5,404 tests removed and no cited quality escape.
+• Ownership: Closing Safe Launch – Closed Safe Launch for two automotive radar products and eliminated the extra UDI stages.
+• Development: Product-transfer readiness – Improved transfer readiness and reduced post-gate knowledge gaps.
+• Judgement: Mask, not process – Traced the signature to a new mask before high-volume exposure.
+• AI & Automation: Automated fail-log analysis – Analysis of more than 1 GB / approximately 9,000 files cut from about two weeks to two or three days; five high-probability dies identified.
 
 What sets me apart:
 • Proof-based test removal: Parameter- and record-level reject analysis, alternative-coverage mapping, correlation evidence, and documented release justification; proving redundancy instead of transferring long tests to wafer test.
@@ -26,13 +33,6 @@ What sets me apart:
 • Monitoring that finds issues first: R and O+ rules for monitoring, alerting, calculation, and automated data pipelines, with Power BI dashboards.
 • Die-level traceability and ECID containment: ECID-to-assembly coordinate formulas enabling correct die traceability across wafer test, final test, and assembly data; ECID-based screening and kill-map containment.
 • Statistical risk gates for releases: Risk-based CPK and delta review with data-quantity gates and fallback controls.
-
-Professional positioning:
-• Combines deep test and product engineering with automation and data analytics.
-• Translates parameter-level evidence into production and quality decisions.
-• Improves engineering workflows, not only individual analyses.
-• Experienced in urgent production recovery, customer containment, and controlled releases.
-• Builds reusable methods, dashboards, and analysis tools that scale beyond one product.
 
 ========================================================================
 EXPERIENCE
