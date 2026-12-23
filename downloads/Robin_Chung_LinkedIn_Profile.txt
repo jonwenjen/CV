@@ -15,7 +15,7 @@ HEADLINE  (134/220 chars)
 Product Engineer / Test Engineer, Automotive Semiconductors | Test-Time Reduction, Yield, Safe Launch, Qualification | Power BI, R, O+
 
 ========================================================================
-ABOUT  (1379/2600 chars)
+ABOUT  (1410/2600 chars)
 ========================================================================
 I am a product and test engineer for automotive chips. My focus is lower test cost, higher yield, faster qualification and safer launches. In 2026 I led the analysis that cut test time at one final-test step by 43.2% and removed 5,404 tests while maintaining quality coverage.
 
@@ -25,7 +25,7 @@ SELECTED RESULTS
 • Yield: Defined test-limit fixes that recovered about 4%, 4% and 10% yield at three final-test steps.
 • Root cause: Ruled out process and test causes of a large yield loss and traced it to a new mask, before high-volume exposure.
 • Safe Launch: Owned the analysis and closure for two automotive radar products, which removed an extra test stage.
-• Faster analysis: Co-developed a tool that processes about 9,000 fail-log files. Analysis time went from about two weeks to two or three days.
+• Faster analysis: Used the company's internal AI tool to co-develop an analyzer for about 9,000 fail-log files. Analysis time went from about two weeks to two or three days.
 • Monitoring: Built weekly yield monitoring that cut routine review from about four hours to five minutes.
 
 HOW I WORK
@@ -43,13 +43,13 @@ Title:    Product / Test Engineer
 Company:  NXP Semiconductors
 Location: Kaohsiung, Taiwan
 Dates:    Aug 2015 – Present
-Description (1106/2000 chars):
+Description (1143/2000 chars):
 Product and test engineering for automotive semiconductor products (car DSP, ADAS and radar SoCs): ramp-up, yield improvement, test-time and cost reduction, Safe Launch, qualification, customer-return handling, and engineering automation.
 
 • Led coverage analysis that cut test time at one final-test step by 43.2% to 45.86 seconds and removed 5,404 tests while maintaining quality coverage.
 • Defined limit hotfixes and supported their release, recovering yield by about +4%, +4% and +10% at three final-test steps.
 • Owned UDI analysis, reporting and technical closure for two automotive radar Safe Launches, removing the extra UDI test stage and reducing test cost and cycle time.
-• Co-developed a fail-log analyzer for about 9,000 files (more than 1 GB), cutting analysis from about two weeks to two or three days.
+• Used the company's internal AI tool to co-develop a fail-log analyzer for about 9,000 files (more than 1 GB), cutting analysis from about two weeks to two or three days.
 • Built weekly O+ monitoring for yield, bins and PCM shifts, cutting routine review from about four hours to five minutes.
 • Transferred an automotive product from the Netherlands to Taiwan, and moved assembly and test houses from internal to external (1st automotive product to ASE-KH).
 
@@ -58,13 +58,13 @@ Title:    Principal Process Integration Engineer
 Company:  Macronix International Co., Ltd.
 Location: Taiwan
 Dates:    Oct 2010 – Aug 2015
-Description (765/2000 chars):
+Description (767/2000 chars):
 Process integration across yield-enhancement, wafer-acceptance-test (WAT), yield-improvement and technology-development teams, driving process/device development and optimization for scaling, performance, and manufacturability.
 
 • Improved 75 nm Flash yield by 10% by identifying three key process factors.
 • Improved yield of a new tape-out product by 40% through WAT key-factor analysis.
 • Reduced WAT retest time by 80% with a new retest function.
-• Claimed NT$6M compensation from a mask supplier for a dummy-pattern issue that caused low yield.
+• Recovered NT$6M compensation from a mask supplier for a dummy-pattern issue that caused low yield.
 • Automated WAT recipe coding with Excel macros, reducing setup time and human coding errors.
 • Developed analysis tools based on SQL, Excel, and R.
 • Recognized as Excellent Staff of 2015 in Technology Development.

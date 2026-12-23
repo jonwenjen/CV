@@ -59,7 +59,7 @@ window.RESUME = {
     {
       "metric": "~2 weeks → 2-3 days",
       "label": "Fail-log analysis time",
-      "detail": "I co-developed a tool that processes about 9,000 log files (more than 1 GB)."
+      "detail": "Using the company's internal AI tool, I co-developed an analyzer for about 9,000 log files (more than 1 GB)."
     },
     {
       "metric": "~4 hours → 5 min",
@@ -163,12 +163,12 @@ window.RESUME = {
     },
     {
       "pillar": "Automation & AI",
-      "note": "I also use GenAI-assisted workflows to develop engineering tools.",
+      "note": "I use GenAI-assisted workflows to develop engineering tools. The fail-log analyzer is one example.",
       "cases": [
         {
-          "title": "Fail-log analyzer",
+          "title": "Fail-log analyzer built with an AI tool",
           "situation": "About 9,000 fail-log files (more than 1 GB) made manual analysis too slow.",
-          "action": "Co-developed a tool that filters noise and finds the dies most worth investigating.",
+          "action": "Used the company's internal AI tool to co-develop an analyzer that filters noise and finds the dies most worth investigating.",
           "result": "Analysis cut from about two weeks to two or three days. Five high-probability dies identified for further investigation."
         },
         {
@@ -228,7 +228,7 @@ window.RESUME = {
         "Led coverage analysis that cut test time at one final-test step by 43.2% to 45.86 seconds and removed 5,404 tests while maintaining quality coverage.",
         "Defined limit hotfixes and supported their release, recovering yield by about +4%, +4% and +10% at three final-test steps.",
         "Owned UDI analysis, reporting and technical closure for two automotive radar Safe Launches, removing the extra UDI test stage and reducing test cost and cycle time.",
-        "Co-developed a fail-log analyzer for about 9,000 files (more than 1 GB), cutting analysis from about two weeks to two or three days.",
+        "Used the company's internal AI tool to co-develop a fail-log analyzer for about 9,000 files (more than 1 GB), cutting analysis from about two weeks to two or three days.",
         "Built weekly O+ monitoring for yield, bins and PCM shifts, cutting routine review from about four hours to five minutes.",
         "Transferred an automotive product from the Netherlands to Taiwan, and moved assembly and test houses from internal to external (1st automotive product to ASE-KH).",
         "Coordinated design, application, test-architecture and test-development engineers on customer-return (CQC/RMA) cases."
@@ -245,7 +245,7 @@ window.RESUME = {
         "Improved 75 nm Flash yield by 10% by identifying three key process factors.",
         "Improved yield of a new tape-out product by 40% through WAT key-factor analysis.",
         "Reduced WAT retest time by 80% with a new retest function.",
-        "Claimed NT$6M compensation from a mask supplier for a dummy-pattern issue that caused low yield.",
+        "Recovered NT$6M compensation from a mask supplier for a dummy-pattern issue that caused low yield.",
         "Automated WAT recipe coding with Excel macros, reducing setup time and human coding errors.",
         "Developed analysis tools based on SQL, Excel, and R.",
         "Recognized as Excellent Staff of 2015 in Technology Development."
@@ -289,7 +289,7 @@ window.RESUME = {
         {
           "title": "Engineering Tools & Automation",
           "items": [
-            "Co-developed a fail-log analyzer for more than 1 GB / approximately 9,000 files, reducing analysis cycle time from about two weeks to two or three days and identifying five high-probability dies for further investigation.",
+            "Used the company's internal AI tool to co-develop a fail-log analyzer for more than 1 GB / approximately 9,000 files, reducing analysis cycle time from about two weeks to two or three days and identifying five high-probability dies for further investigation.",
             "Developed a Qualification Readpoint Tool correlating T0 and stress readpoints with Delta Sigma, CPKn, DSA class, drift, wafer-map, dashboard, and multi-format reporting.",
             "Built a weekly WT+FT yield-report generator from raw Excel/CSV data with charts and PowerPoint export, then rapidly incorporated trend and Pareto requirements.",
             "Led risk-based CPK and delta review across several product versions, identifying 2,121 changed or new parameters and defining data-quantity gates and fallback controls."
@@ -562,6 +562,14 @@ window.RESUME = {
       "A bad part that passes all tests and leaves the factory."
     ],
     [
+      "UDI",
+      "Universal device interface, used for mmWave transmit/receive (TX/RX) test."
+    ],
+    [
+      "STR",
+      "Special test request: paid extra work to run a non-production test program."
+    ],
+    [
       "Safe Launch",
       "Extra checks at the start of mass production, removed once data show the product is stable."
     ],
@@ -610,7 +618,7 @@ window.RESUME = {
       "label": "Data & Automation Engineer",
       "focus": "Data analysis, monitoring and engineering tools.",
       "results": [
-        "Co-developed a fail-log analyzer for about 9,000 files (more than 1 GB), cutting analysis from about two weeks to two or three days. (2026)",
+        "Used the company's internal AI tool to co-develop a fail-log analyzer for about 9,000 files (more than 1 GB), cutting analysis from about two weeks to two or three days. (2026)",
         "Created a three-temperature release-review format, cutting the review cycle from about 2.5 days to under six hours. (2025)",
         "Automated wafer-test, final-test and integrated-yield monitoring with O+ and Power BI, saving an estimated 624 engineering hours per year. (2024)",
         "Created a coverage-comparison template that cut multi-run review to about five minutes. (2024)",
