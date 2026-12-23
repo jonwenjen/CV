@@ -26,7 +26,7 @@ window.RESUME = {
   "hero": {
     "eyebrow": "Automotive semiconductors",
     "headline": "Product / Test Engineer · 15+ years in semiconductors, automotive since 2015",
-    "text": "I cut chip test time and cost, recover yield (the share of chips that pass), and help new products launch safely. I lead test-coverage analysis, align quality and test teams, and build data tools, one of them co-developed using the company's internal AI tool.",
+    "text": "I cut chip test time and cost, recover yield (the share of chips that pass), and help new products launch safely. I lead test-coverage analysis, align quality and test teams, and build data and AI tools, including a product knowledge agent.",
     "employers": "NXP Semiconductors, 2015 to now · Macronix, 2010 to 2015"
   },
   "summary": {
@@ -269,7 +269,7 @@ window.RESUME = {
     },
     {
       "pillar": "AI & automation",
-      "intro": "AI to co-develop an analysis tool, then O+, R, Power BI and Excel to automate routine work.",
+      "intro": "AI for analysis and product knowledge, then O+, R, Power BI and Excel to automate routine work.",
       "cases": [
         {
           "title": "AI-assisted fail-log analysis: weeks to days",
@@ -278,6 +278,13 @@ window.RESUME = {
           "situation": "More than 1 GB of fail logs, about 9,000 files, made manual analysis too slow for yield learning.",
           "action": "Used the company's internal AI tool to co-develop an analyzer that filters noise, finds high-potential dies (single chips), correlates quality data and supports failure-analysis decisions.",
           "result": "Analysis time went from about two weeks to two or three days. It identified five high-probability dies for further investigation."
+        },
+        {
+          "title": "Product knowledge agent with access control",
+          "year": "NXP",
+          "tag": "AI",
+          "action": "Built a knowledge base for one automotive radar product, with support from another internal team. It uses RAG (the AI searches the documents first, then answers from them) and covers IP, the test program, the data sheet and other product documents. Then created an AI agent on top of it with the company's internal AI tool.",
+          "result": "A product knowledge agent for one radar product. Access is controlled by each person's account."
         },
         {
           "title": "Weekly yield monitoring: four hours to five minutes",
@@ -626,12 +633,16 @@ window.RESUME = {
       ]
     },
     {
-      "title": "I build tools for large test data",
+      "title": "I build data and AI tools",
       "approach": "I turn repeated analysis into tools. For fail logs, the tool filters noise and points to the dies most worth checking.",
       "evidence": [
         {
           "year": "2026",
           "text": "Co-developed a fail-log analyzer using the company's internal AI tool, for about 9,000 files (more than 1 GB). Analysis went from about two weeks to two or three days and pointed to five high-probability dies."
+        },
+        {
+          "year": "NXP",
+          "text": "Built a RAG knowledge base for one radar product and an AI agent that answers from it, with support from another internal team. Access is controlled by user account."
         },
         {
           "year": "2026",
@@ -774,6 +785,12 @@ window.RESUME = {
       "year": "2026"
     },
     {
+      "tool": "Product knowledge agent (built with the company's internal AI tool)",
+      "output": "Answers from IP, test-program, data-sheet and other product documents (RAG)",
+      "effect": "One agent for product knowledge, with access by user account",
+      "year": "NXP"
+    },
+    {
       "tool": "Qualification Readpoint Tool",
       "output": "Shift, capability, drift, wafer maps, dashboard; HTML, PowerPoint and Excel reports",
       "effect": "One-click reporting",
@@ -878,6 +895,7 @@ window.RESUME = {
         "Moved assembly and test from internal factories to an external one: the 1st automotive product to ASE-KH.",
         "Owned UDI analysis, reporting and technical closure for two automotive radar Safe Launches, removing the extra UDI test stage and reducing test cost and cycle time.",
         "Used the company's internal AI tool to co-develop a fail-log analyzer for about 9,000 files (more than 1 GB), cutting analysis from about two weeks to two or three days.",
+        "Built a product knowledge agent for one radar product, using RAG over its product documents and access control by user account.",
         "Co-worked with test engineers on test-time reduction, for example Right Oriented Analysis (ROA): USD 330K.",
         "Built weekly O+ monitoring for yield, bins and PCM shifts, cutting routine review from about four hours to five minutes.",
         "Transferred an automotive product from the Netherlands to Taiwan.",
@@ -1158,7 +1176,9 @@ window.RESUME = {
       "dashboards",
       "reporting automation",
       "data visualization",
-      "GenAI"
+      "GenAI",
+      "RAG",
+      "AI agents"
     ],
     "Leadership": [
       "cross-functional collaboration",
@@ -1251,6 +1271,10 @@ window.RESUME = {
     [
       "MRB / OCAP / RMA",
       "Material review board; out-of-control action plan; return material authorization (customer returns)."
+    ],
+    [
+      "RAG",
+      "Retrieval-augmented generation: the AI searches a set of documents first, then answers from them."
     ]
   ],
   "resumes": {

@@ -692,7 +692,7 @@ mark { background: #FBE3BC; color: inherit; padding: 0 2px; border-radius: 3px; 
 /* ---------- Print: a plain resume (results, experience, skills) ---------- */
 @media print {
   @page { margin: 12mm 13mm; }
-  body { background: #fff; color: #000; font-size: 10pt; line-height: 1.35; }
+  body { background: #fff; color: #000; font-size: 10pt; line-height: 1.28; }
   a { color: #000; text-decoration: none; }
   .skip-link, .site-header, .hero-cta, .btn, #leadership, #edge, #evidence, #achievements, #downloads,
   #skill-folds, .site-footer, .timeline-dot, .edu-icon, .fold > summary { display: none !important; }
@@ -713,7 +713,7 @@ mark { background: #FBE3BC; color: inherit; padding: 0 2px; border-radius: 3px; 
   .impact-metric { font-size: 13pt; }
   .impact-label, .impact-detail { margin: 0; font-size: 9.5pt; color: #000; }
   .timeline, .fold-inline > .fold-body { padding: 0; }
-  .timeline-item { margin-bottom: 10pt; }
+  .timeline-item { margin-bottom: 7pt; }
   .timeline-dates { padding: 0; background: none; color: #000; }
   .timeline-company, .timeline-summary { margin-bottom: 4pt; }
   .dot-list { gap: 2pt; max-width: none; }
@@ -731,4 +731,6 @@ mark { background: #FBE3BC; color: inherit; padding: 0 2px; border-radius: 3px; 
   .impact-themes { gap: 7pt; }
   .impact-theme > h3 { margin: 0 0 2pt; }
   .dot-list li { break-inside: avoid; }
+  #experience, #skills { font-size: 9.5pt; }
+  .dot-list li, .timeline-summary, .timeline-company, .skill-card h3, .tag { font-size: 9.5pt !important; }
 }

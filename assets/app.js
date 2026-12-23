@@ -327,7 +327,7 @@
       ], fold("Preview " + r.results.length + " key results", list(r.results), { class: "fold fold-inline" })));
     });
     var more = $("#more-files");
-    more.appendChild(fileCard("pptx", "Career introduction slides", "Twelve slides with real cases and data, plus four backup slides and speaker notes.", [
+    more.appendChild(fileCard("pptx", "Career introduction slides", "Thirteen slides with real cases and data, plus four backup slides and speaker notes.", [
       el("a", { class: "btn btn-outline", href: FILES.deck, download: true, "aria-label": "Download PowerPoint: career introduction slides" }, [icon("download"), "Download PowerPoint"])
     ]));
     more.appendChild(fileCard("txt", "LinkedIn text", "Headline, About, experience and skills, ready to copy.", [

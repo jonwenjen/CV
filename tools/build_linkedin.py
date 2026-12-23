@@ -26,7 +26,7 @@ HEADLINE_MAX = 220
 ABOUT_MAX = 2600
 EXPERIENCE_DESC_MAX = 2000
 SKILLS_MAX = 50
-NXP_HIGHLIGHTS = 6
+NXP_HIGHLIGHTS = 7
 
 BULLET = "•"
 DASH = "–"  # en dash for date ranges
@@ -37,7 +37,7 @@ PRIORITY_SKILLS = [
     "yield improvement", "test-time reduction", "wafer test", "final test", "Power BI", "R",
     "Python", "SQL", "Excel VBA", "O+", "Safe Launch", "product qualification", "test coverage",
     "test program", "failure analysis", "automotive quality", "product ramp", "data visualization",
-    "reporting automation", "GenAI",
+    "reporting automation", "GenAI", "RAG", "AI agents",
 ]
 
 # Internal or overlapping terms that do not work as LinkedIn skills.

@@ -11,12 +11,12 @@ Email: jonwenjen@gmail.com
 LinkedIn: https://www.linkedin.com/in/robin-chung-1a7065149
 
 ========================================================================
-HEADLINE  (169/220 chars)
+HEADLINE  (174/220 chars)
 ========================================================================
-Product Engineer / Test Engineer, Automotive Semiconductors | Test-Time Reduction, ROA, Yield, Safe Launch, New Test Factory Release | Power BI, R, O+, AI-assisted tools
+Product Engineer / Test Engineer, Automotive Semiconductors | Test-Time Reduction, ROA, Yield, Safe Launch, New Test Factory Release | Power BI, R, O+, AI-assisted tools, RAG
 
 ========================================================================
-ABOUT  (2139/2600 chars)
+ABOUT  (2304/2600 chars)
 ========================================================================
 I am a product and test engineer for automotive chips. I reduce test cost, recover yield, and move products into production with clear evidence. I have worked in semiconductors since 2010: first over 4 years in process integration at Macronix, then at NXP since 2015.
 
@@ -28,7 +28,7 @@ SELECTED CASES
 
 • Judgement: One failure type caused about 50% yield loss. I compared PCM and wafer-test data, grouped it by mask version, and traced it to a new mask before high-volume exposure.
 
-• AI: I used the company's internal AI tool to co-develop an analyzer for about 9,000 fail-log files. Analysis time went from about two weeks to two or three days.
+• AI: I used the company's internal AI tool to co-develop an analyzer for about 9,000 fail-log files. Analysis time went from about two weeks to two or three days. I also built a product knowledge agent for one radar product, using RAG (the AI searches the documents first, then answers), with access controlled by user account.
 
 PRODUCT TRANSFER AND ROA
 
@@ -58,7 +58,7 @@ Title:    Product / Test Engineer
 Company:  NXP Semiconductors
 Location: Kaohsiung, Taiwan
 Dates:    Aug 2015 – Present
-Description (1072/2000 chars):
+Description (1202/2000 chars):
 Product and test engineering for automotive semiconductor products (car DSP, ADAS and radar SoCs): ramp-up, yield improvement, test-time and cost reduction, Safe Launch, qualification, customer-return handling, and engineering automation.
 
 • Led coverage analysis that cut test time at one final-test step by 43.2% to 45.86 seconds and removed 5,404 tests while maintaining quality coverage.
@@ -66,6 +66,7 @@ Product and test engineering for automotive semiconductor products (car DSP, ADA
 • Moved assembly and test from internal factories to an external one: the 1st automotive product to ASE-KH.
 • Owned UDI analysis, reporting and technical closure for two automotive radar Safe Launches, removing the extra UDI test stage and reducing test cost and cycle time.
 • Used the company's internal AI tool to co-develop a fail-log analyzer for about 9,000 files (more than 1 GB), cutting analysis from about two weeks to two or three days.
+• Built a product knowledge agent for one radar product, using RAG over its product documents and access control by user account.
 • Co-worked with test engineers on test-time reduction, for example Right Oriented Analysis (ROA): USD 330K.
 
 --- Position 2 ---
@@ -90,7 +91,7 @@ EDUCATION
 National Cheng Kung University - Institute of Electronics (2008 – 2010)
 
 ========================================================================
-SKILLS  (38/50, best first; pin the top 3)
+SKILLS  (40/50, best first; pin the top 3)
 ========================================================================
  1. Yield Improvement
  2. Test-Time Reduction
@@ -112,24 +113,26 @@ SKILLS  (38/50, best first; pin the top 3)
 18. Data Visualization
 19. Reporting Automation
 20. GenAI
-21. Sustaining Engineering
-22. Production Release
-23. Risk Assessment
-24. Customer Containment
-25. CPK
-26. Limit Optimization
-27. Retest Optimization
-28. RMA
-29. Traceability
-30. Exensio-Yield
-31. Cross-Functional Collaboration
-32. Cross-Site Collaboration
-33. Stakeholder Alignment
-34. Technical Ownership
-35. Resource Planning
-36. Supplier Collaboration
-37. Knowledge Transfer
-38. Mentoring
+21. RAG
+22. AI Agents
+23. Sustaining Engineering
+24. Production Release
+25. Risk Assessment
+26. Customer Containment
+27. CPK
+28. Limit Optimization
+29. Retest Optimization
+30. RMA
+31. Traceability
+32. Exensio-Yield
+33. Cross-Functional Collaboration
+34. Cross-Site Collaboration
+35. Stakeholder Alignment
+36. Technical Ownership
+37. Resource Planning
+38. Supplier Collaboration
+39. Knowledge Transfer
+40. Mentoring
 
 ========================================================================
 FEATURED AND HONORS
