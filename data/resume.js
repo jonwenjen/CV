@@ -74,7 +74,7 @@ window.RESUME = {
     {
       "metric": "~50% loss traced",
       "label": "Large yield loss traced to new mask",
-      "detail": "I investigated the loss, ruled out process and test causes, and found the source before high-volume exposure (2026).",
+      "detail": "I compared process monitor (PCM) and wafer-test data, then grouped it by mask version. The source was found before high-volume exposure (2026).",
       "theme": "Yield"
     },
     {
@@ -211,8 +211,8 @@ window.RESUME = {
           "title": "Tracing a large yield loss to its source",
           "year": "2026",
           "situation": "One failure type caused about 50% yield loss.",
-          "action": "Investigated the loss, ruled out process and test causes, and traced it to a new mask (the pattern plate used to make the chip).",
-          "result": "Traced to a new mask before high-volume exposure."
+          "action": "Checked process monitor (PCM) data and saw a shift that was off the normal correlation line. Wafer-test data showed the same behavior. I then grouped the data by mask version (a mask is the pattern plate used to make the chip).",
+          "result": "The source was a new mask, not the process or the test. It was found before high-volume exposure."
         },
         {
           "title": "Removing long tests instead of moving them",
@@ -519,7 +519,7 @@ window.RESUME = {
         },
         {
           "year": "2026",
-          "text": "Investigated a yield loss of about 50%, ruled out process and test causes, and traced it to a new mask before high-volume exposure."
+          "text": "Traced a yield loss of about 50% to a new mask. Process monitor (PCM) data was off the normal correlation line, wafer-test data behaved the same way, and grouping by mask version showed the source."
         },
         {
           "year": "2024",
@@ -921,7 +921,7 @@ window.RESUME = {
           "items": [
             "Defined and supported release of limit hotfixes that improved the yield of one product version by approximately +4%, +4%, and +10% across three final-test insertions.",
             "Identified an incorrect UDI limit and supported the corrected test-program release, improving UDI yield from 94.58% to 98.36%.",
-            "Investigated an approximately 50% single-bin yield loss, ruled out process and test causes, and traced the signature to a new mask before high-volume exposure.",
+            "Investigated an approximately 50% single-bin yield loss: found a PCM shift off the normal correlation line, confirmed the same behavior in wafer-test data, and grouped by mask version. Ruled out process and test causes and traced the signature to a new mask before high-volume exposure.",
             "Pulled a critical final-test limit release forward so booked test capacity could be used before a shutdown.",
             "Optimized wafer-test online retest settings outside the original goal scope, recovering approximately 5-10% of retest output."
           ]
@@ -1282,7 +1282,7 @@ window.RESUME = {
       "label": "Yield & Quality Engineer",
       "focus": "Root cause, containment and controlled releases.",
       "results": [
-        "Investigated a yield loss of about 50% in a single bin, ruled out process and test causes, and traced it to a new mask before high-volume exposure. (2026)",
+        "Traced a yield loss of about 50% in a single bin to a new mask before high-volume exposure, using PCM correlation, wafer-test data and grouping by mask version. (2026)",
         "Found an incorrect UDI (universal device interface) limit and supported the corrected test program, improving UDI yield from 94.58% to 98.36%. (2026)",
         "Helped resolve a severe contact issue: the yield gap fell from more than 25% to below 6%, and site-to-site loss from more than 30% to below 8%. (2025)",
         "Introduced a rescreen flow for urgent customer containment, saving more than two weeks of delivery time and avoiding seven special test requests (STRs). (2023)",

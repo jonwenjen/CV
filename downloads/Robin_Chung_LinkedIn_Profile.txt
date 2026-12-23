@@ -16,7 +16,7 @@ HEADLINE  (169/220 chars)
 Product Engineer / Test Engineer, Automotive Semiconductors | Test-Time Reduction, ROA, Yield, Safe Launch, New Test Factory Release | Power BI, R, O+, AI-assisted tools
 
 ========================================================================
-ABOUT  (2112/2600 chars)
+ABOUT  (2139/2600 chars)
 ========================================================================
 I am a product and test engineer for automotive chips. I reduce test cost, recover yield, and move products into production with clear evidence. I have worked in semiconductors since 2010: first over 4 years in process integration at Macronix, then at NXP since 2015.
 
@@ -26,7 +26,7 @@ SELECTED CASES
 
 • Ownership: For one product, each hardware change needed about eight hours of calibration. I designed and validated a shorter method, and production accepted it. It saves six to eight hours per change.
 
-• Judgement: One failure type caused about 50% yield loss. I ruled out process and test causes and traced it to a new mask, before high-volume exposure.
+• Judgement: One failure type caused about 50% yield loss. I compared PCM and wafer-test data, grouped it by mask version, and traced it to a new mask before high-volume exposure.
 
 • AI: I used the company's internal AI tool to co-develop an analyzer for about 9,000 fail-log files. Analysis time went from about two weeks to two or three days.
 
