@@ -3,13 +3,9 @@
 
 Usage (from the repo root):  python3 tools/build_pptx.py
 
-resume.json is the single source of truth: every word on the slides and in the
-speaker notes comes from it. The deck follows resume.json["slides"] in order,
-with these visual treatments:
-  * slide "Impact at a Glance" is rendered as 6 metric cards from `impact`
-  * slide "Career Timeline" is rendered as a horizontal timeline graphic
-  * "Interview Stories" (STAR format, from `stories`) and a closing
-    "Thank you" slide are appended at the end.
+Every word on the slides and in the speaker notes comes from resume.json. The deck
+follows resume.json["slides"]; each entry names its layout (title, timeline,
+impact, case or points).
 
 Text sizes are computed conservatively by measuring the wrapped text with a
 Calibri-metric font (Carlito) when available, so nothing overflows its box.
@@ -19,6 +15,7 @@ import json
 import os
 import re
 import sys
+from datetime import datetime
 
 from lxml import etree
 from pptx import Presentation
@@ -323,65 +320,6 @@ class Deck:
         return slide
 
 
-# ------------------------------------------------------- speaker notes ---
-def _first(*getters):
-    """Return text from the first getter that works (keeps notes data-driven)."""
-    parts = []
-    for g in getters:
-        try:
-            v = g()
-        except (KeyError, IndexError, TypeError):
-            continue
-        if v:
-            parts.append(v.strip())
-    return " ".join(parts)
-
-
-def notes_for(title, data, body):
-    exp = data.get("experience", [])
-    pos = data.get("positioning", [])
-    comp = data.get("competencies", [])
-    impact = data.get("impact", [])
-    slides = data.get("slides", [])
-
-    def ach(year, group_title, idx):
-        for a in data.get("achievements", []):
-            if a["year"] == year:
-                for g in a["groups"]:
-                    if g["title"] == group_title:
-                        return g["items"][idx]
-        raise KeyError(group_title)
-
-    table = {
-        "Professional Profile": lambda: _first(lambda: pos[0], lambda: pos[1], lambda: pos[2]),
-        "Impact at a Glance": lambda: _first(
-            lambda: exp[0]["highlights"][0],
-            lambda: f"{impact[4]['metric']} {impact[4]['label'].lower()}: {impact[4]['detail']}",
-            lambda: slides[2]["body"][5]),
-        "Test Cost & Yield Engineering": lambda: _first(
-            lambda: ach("2026", "Test-Time Reduction & Cost Optimization", 3),
-            lambda: ach("2026", "Test-Time Reduction & Cost Optimization", 1)),
-        "Quality, Launch & Production Ownership": lambda: _first(
-            lambda: exp[0]["highlights"][2], lambda: pos[3]),
-        "Engineering Automation": lambda: _first(
-            lambda: exp[0]["highlights"][3], lambda: exp[0]["highlights"][4]),
-        "Cross-Functional Leadership": lambda: _first(
-            lambda: comp[2]["items"][0], lambda: comp[2]["items"][1]),
-        "Career Timeline": lambda: _first(
-            lambda: (f"{exp[1]['role']} at {exp[1]['company']} ({exp[1]['start']} - "
-                     f"{exp[1]['end']}), then {exp[0]['role']} at {exp[0]['company']} "
-                     f"since {exp[0]['start']}."),
-            lambda: exp[0]["summary"]),
-        "Technical Value Proposition": lambda: _first(
-            lambda: pos[4], lambda: data["bulletSets"]["senior"]["bullets"][4]),
-        "Next Focus": lambda: _first(lambda: pos[2], lambda: comp[2]["items"][3]),
-    }
-    text = table[title]() if title in table else ""
-    if not text:
-        text = " ".join(body[:3])
-    return text
-
-
 # ----------------------------------------------------------- the slides ---
 def title_slide(deck, sd):
     data = deck.data
@@ -401,141 +339,22 @@ def title_slide(deck, sd):
         paras.append(Para(line, 20, ON_TEAL, space_after=6))
     add_text(slide, 0.85, 3.55, 8.6, 2.0, paras, inset=0)
 
-    facts = [f"{prof['yearsExperience']} years" if prof.get("yearsExperience") else "",
-             prof.get("industry", ""), prof.get("location", "")]
+    facts = ["15+ years in semiconductors", "Automotive since 2015", prof["location"]]
     facts = "   \u2022   ".join(f for f in facts if f)
     add_text(slide, 0.85, SLIDE_H - 0.55, 10, 0.55, [Para(facts, 14, ON_TEAL)],
              anchor=MSO_ANCHOR.MIDDLE, inset=0)
-    set_notes(slide, data["summary"]["short"])
-    return slide
-
-
-_PREFIX = re.compile(r"^([A-Z][A-Za-z /&-]{1,18}):\s+(.*)$")
-
-
-def _bullet_runs(text):
-    m = _PREFIX.match(text)
-    if m:
-        return [(m.group(1) + ": ", {"bold": True, "color": TEAL}), (m.group(2), {})]
-    return [(text, {})]
-
-
-SIDE_X = 8.9                      # left edge of the right-hand side panel
-SIDE_W = SLIDE_W - MARGIN_X - SIDE_X
-LEFT_W = SIDE_X - 0.45 - MARGIN_X
-
-
-def bullet_slide(deck, sd, sidebar=None):
-    """Bullets on the left; a 'Result:' bullet becomes a teal panel on the right."""
-    slide = deck.content_slide(sd["title"])
-    body = sd.get("body", [])
-    result = [b for b in body if b.startswith("Result:")]
-    bullets = [b for b in body if not b.startswith("Result:")]
-    has_side = sidebar is not None or bool(result)
-    width = LEFT_W if has_side else CONTENT_W
-    avail = BODY_BOTTOM - BODY_TOP
-
-    if not has_side and 0 < len(bullets) <= 3:
-        # short lists read better as full-width statement cards
-        gap = 0.3
-        card_h = min(1.45, (avail - gap * (len(bullets) - 1)) / len(bullets))
-        for i, b in enumerate(bullets):
-            y = BODY_TOP + i * (card_h + gap)
-            add_rect(slide, MARGIN_X, y, CONTENT_W, card_h, WHITE, line=BORDER)
-            add_rect(slide, MARGIN_X, y, 0.1, card_h, AMBER)
-            paras, _ = fit(lambda s, b=b: [Para(_bullet_runs(b), s, TEXT)],
-                           CONTENT_W - 0.8, card_h - 0.2, (22, 21, 20, 19, 18),
-                           f"{sd['title']} card {i + 1}")
-            add_text(slide, MARGIN_X + 0.45, y + 0.1, CONTENT_W - 0.8, card_h - 0.2, paras,
-                     anchor=MSO_ANCHOR.MIDDLE)
-        set_notes(slide, notes_for(sd["title"], deck.data, body))
-        return slide
-
-    def build_bullets(s, gap):
-        return [Para(_bullet_runs(b), s, TEXT, bullet="\u2022", indent=0.38,
-                     space_after=gap) for b in bullets]
-
-    size = None
-    for s in (20, 19, 18, 17, 16):
-        if paras_height_in(build_bullets(s, round(s * 0.7)), width) <= avail:
-            size = s
-            break
-    if size is None:
-        size = 16
-        WARNINGS.append(f"bullets tight on '{sd['title']}'")
-    # spread the bullets a little when there is room (capped, so short lists stay compact)
-    text_h = paras_height_in(build_bullets(size, 0), width)
-    n = max(len(bullets) - 1, 1)
-    gap = (avail * 0.62 - text_h) * 72 / n
-    gap = int(max(round(size * 0.7), min(gap, 30)))
-    bp = build_bullets(size, gap)
-    while paras_height_in(bp, width) > avail and gap > round(size * 0.7):
-        gap -= 2
-        bp = build_bullets(size, gap)
-    add_text(slide, MARGIN_X, BODY_TOP, width, paras_height_in(bp, width) + 0.1, bp)
-
-    if result:
-        txt = result[0][len("Result:"):].strip()
-        txt = txt[:1].upper() + txt[1:]
-        txt = re.sub(r"(?<=[A-Za-z])/(?=[A-Za-z])", "/" + ZWSP, txt)
-        h = avail
-        add_rect(slide, SIDE_X, BODY_TOP, SIDE_W, h, TEAL)
-        add_rect(slide, SIDE_X, BODY_TOP, SIDE_W, 0.08, AMBER)
-
-        def build_result(s):
-            return [Para("RESULT", 14, AMBER, bold=True, space_after=10),
-                    Para(txt, s, WHITE, bold=True)]
-
-        rp, _ = fit(build_result, SIDE_W - 0.8, h - 0.9, (28, 26, 24, 22, 20),
-                    f"result on {sd['title']}")
-        add_text(slide, SIDE_X + 0.4, BODY_TOP + 0.45, SIDE_W - 0.8, h - 0.9, rp,
-                 anchor=MSO_ANCHOR.MIDDLE)
-    elif sidebar is not None:
-        sidebar(slide)
-    set_notes(slide, notes_for(sd["title"], deck.data, body))
-    return slide
-
-
-def profile_sidebar(deck):
-    prof = deck.data["profile"]
-    edu = deck.data.get("education", [])
-
-    def draw(slide):
-        x, y, w = SIDE_X, BODY_TOP, SIDE_W
-        paras = [Para("AT A GLANCE", 12, AMBER, bold=True, space_after=8)]
-        if prof.get("yearsExperience"):
-            paras.append(Para(prof["yearsExperience"], 40, TEAL, bold=True))
-            paras.append(Para("years of experience", 14, MUTED, space_after=12))
-        for label, value in (("INDUSTRY", prof.get("industry")),
-                             ("BASED IN", prof.get("location"))):
-            if value:
-                paras.append(Para(label, 11, GREY, bold=True, space_after=2))
-                paras.append(Para(value, 16, TEXT, bold=True, space_after=12))
-        if edu:
-            e = edu[0]
-            paras.append(Para("EDUCATION", 11, GREY, bold=True, space_after=2))
-            paras.append(Para(e["school"], 16, TEXT, bold=True, space_after=2))
-            paras.append(Para(f"{e['program']}, {e['start']}\u2013{e['end']}", 14, MUTED))
-        inner_w = w - 0.6
-        h = paras_height_in(paras, inner_w) + 0.6
-        h = min(h, BODY_BOTTOM - y)
-        add_rect(slide, x, y, w, h, WHITE, line=BORDER)
-        add_rect(slide, x, y, w, 0.07, TEAL)
-        add_text(slide, x + 0.3, y + 0.3, inner_w, h - 0.5, paras)
-
-    return draw
 
 
 def impact_slide(deck, sd):
     slide = deck.content_slide(sd["title"])
-    items = deck.data["impact"][:6]
-    cols, rows, gap = 3, 2, 0.3
+    items = [deck.data["impact"][i] for i in sd["impact"]]
+    cols, rows, gap = 2, 2, 0.3
     cw = (CONTENT_W - gap * (cols - 1)) / cols
     ch = (BODY_BOTTOM - BODY_TOP - gap * (rows - 1)) / rows
     def build(s, it):
         return [Para(nbsp_units(it["metric"]), round(44 * s), TEAL, bold=True, space_after=2),
-                Para(nbsp_units(it["label"]), round(17 * s), TEXT, bold=True, space_after=6),
-                Para(nbsp_units(it["detail"]), round(14 * s), MUTED)]
+                Para(nbsp_units(it["label"]), round(22 * s), TEXT, bold=True, space_after=6),
+                Para(nbsp_units(it["detail"]), round(18 * s), MUTED)]
 
     # one common scale so every card uses the same type sizes
     scale = None
@@ -553,9 +372,6 @@ def impact_slide(deck, sd):
         add_rect(slide, x, y, cw, ch, WHITE, line=BORDER)
         add_rect(slide, x, y, cw, 0.08, AMBER)
         add_text(slide, x + 0.25, y + 0.25, cw - 0.5, ch - 0.4, build(scale, it))
-    notes = notes_for(sd["title"], deck.data, sd.get("body", []))
-    set_notes(slide, notes)
-    return slide
 
 
 _TL = re.compile(r"^\s*(\d{4}(?:\s*[-\u2013]\s*\d{4})?)\s*:\s*(.*)$")
@@ -593,9 +409,9 @@ def timeline_slide(deck, sd):
         return TEAL if (e is None or e is latest) else EARLY
 
     line_y = 4.0
-    first_c, last_c = 1.55, SLIDE_W - 1.55
+    first_c, last_c = 2.3, SLIDE_W - 2.3
     step = (last_c - first_c) / max(n - 1, 1)
-    box_w = min(2.6, 2 * step - 0.3)
+    box_w = min(3.6, 2 * step - 0.3)
     top_box = (BODY_TOP, line_y - 0.45)       # above-line boxes
     bot_box = (line_y + 0.45, 6.35)           # below-line boxes
 
@@ -610,9 +426,9 @@ def timeline_slide(deck, sd):
 
     def build(s, i):
         label, desc = entries[i]
-        return [Para(label, round(18 * s), colour(owners[i]) if colour(owners[i]) == TEAL else MUTED,
+        return [Para(label, round(22 * s), colour(owners[i]) if colour(owners[i]) == TEAL else MUTED,
                      bold=True, align=PP_ALIGN.CENTER, space_after=3),
-                Para(desc, round(15 * s), TEXT, align=PP_ALIGN.CENTER)]
+                Para(desc, round(18 * s), TEXT, align=PP_ALIGN.CENTER)]
 
     # one common scale for all entries so the graphic looks uniform
     scale = None
@@ -655,216 +471,71 @@ def timeline_slide(deck, sd):
         legend[-1] = (legend[-1][0].rstrip(), legend[-1][1])
         add_text(slide, MARGIN_X, 6.45, CONTENT_W, 0.35,
                  [Para(legend, 13, MUTED, align=PP_ALIGN.CENTER)], anchor=MSO_ANCHOR.MIDDLE)
-    set_notes(slide, notes_for(sd["title"], deck.data, sd.get("body", [])))
-    return slide
 
 
-def value_prop_slide(deck, sd):
+def case_slide(deck, sd):
+    """One real case: a big number on the left, problem / action / result on the right."""
+    pillar, idx = sd["case"]
+    case = next(x for x in deck.data["leadership"] if x["pillar"] == pillar)["cases"][idx]
     slide = deck.content_slide(sd["title"])
-    y = BODY_TOP
-    if sd.get("subtitle"):
-        sub = [Para(sd["subtitle"], 20, TEAL, italic=True)]
-        sh = paras_height_in(sub, CONTENT_W)
-        add_text(slide, MARGIN_X, y, CONTENT_W, sh, sub)
-        y += sh + 0.3
-    items = sd.get("body", [])
-    row_h = min(0.85, (BODY_BOTTOM - y) / max(len(items), 1))
-    for i, b in enumerate(items):
-        ry = y + i * row_h
-        d = min(0.55, row_h - 0.2)
-        add_rect(slide, MARGIN_X, ry + (row_h - d) / 2, d, d, AMBER, shape=MSO_SHAPE.OVAL)
-        add_text(slide, MARGIN_X, ry + (row_h - d) / 2, d, d,
-                 [Para(str(i + 1), 18, WHITE, bold=True, align=PP_ALIGN.CENTER)],
+    left_w, h = 3.9, BODY_BOTTOM - BODY_TOP
+    add_rect(slide, MARGIN_X, BODY_TOP, left_w, h, TEAL)
+    add_rect(slide, MARGIN_X, BODY_TOP, left_w, 0.08, AMBER)
+    paras, _ = fit(lambda s: [Para(nbsp_units(sd["metric"]), s, WHITE, bold=True, space_after=8),
+                              Para(sd["metricLabel"], 22, ON_TEAL)],
+                   left_w - 0.7, h - 0.6, (60, 54, 48, 44, 40, 36), f"metric on {sd['title']}")
+    add_text(slide, MARGIN_X + 0.35, BODY_TOP + 0.3, left_w - 0.7, h - 0.6, paras,
+             anchor=MSO_ANCHOR.MIDDLE)
+    x = MARGIN_X + left_w + 0.5
+    w = SLIDE_W - MARGIN_X - x
+
+    def rows(s):
+        out = []
+        for key, label in (("situation", "Problem"), ("action", "What I did"), ("result", "Result")):
+            if case.get(key):
+                out.append(Para(label, 16, AMBER_DARK, bold=True, space_after=3))
+                out.append(Para(case[key], s, TEXT, bold=key == "result", space_after=20))
+        return out
+
+    paras, _ = fit(rows, w, h, (24, 23, 22, 21, 20, 19, 18), f"case on {sd['title']}")
+    add_text(slide, x, BODY_TOP, w, h, paras, anchor=MSO_ANCHOR.MIDDLE)
+
+
+def points_slide(deck, sd):
+    """Closing slide: numbered points and contact details."""
+    slide = deck.content_slide(sd["title"])
+    row_h = 0.95
+    for i, text in enumerate(sd["body"]):
+        y = BODY_TOP + 0.15 + i * row_h
+        add_rect(slide, MARGIN_X, y + 0.15, 0.6, 0.6, TEAL, shape=MSO_SHAPE.OVAL)
+        add_text(slide, MARGIN_X, y + 0.15, 0.6, 0.6,
+                 [Para(str(i + 1), 20, WHITE, bold=True, align=PP_ALIGN.CENTER)],
                  anchor=MSO_ANCHOR.MIDDLE, inset=0)
-        paras, _ = fit(lambda s: [Para(b, s, TEXT)], CONTENT_W - d - 0.35, row_h - 0.1,
-                       (20, 19, 18), f"{sd['title']} row {i + 1}")
-        add_text(slide, MARGIN_X + d + 0.3, ry, CONTENT_W - d - 0.35, row_h, paras,
+        add_text(slide, MARGIN_X + 0.9, y, CONTENT_W - 0.9, 0.9, [Para(text, 24, TEXT)],
                  anchor=MSO_ANCHOR.MIDDLE)
-        if i < len(items) - 1:
-            add_line(slide, MARGIN_X + d + 0.3, ry + row_h, MARGIN_X + CONTENT_W, ry + row_h,
-                     BORDER, 1)
-    set_notes(slide, notes_for(sd["title"], deck.data, items))
-    return slide
-
-
-def edge_slide(deck):
-    """'What Sets Me Apart': 6 cards (title, how it differs, evidence)."""
-    items = deck.data.get("differentiators", [])[:6]
-    if not items:
-        return None
-    slide = deck.content_slide("What Sets Me Apart")
-    add_text(slide, MARGIN_X + 5.5, 0.38, CONTENT_W - 5.5, 0.75,
-             [Para("Beyond the usual product-engineer toolkit", 14, GREY,
-                   align=PP_ALIGN.RIGHT)], anchor=MSO_ANCHOR.BOTTOM, inset=0)
-    cols, rows, gap = 3, 2, 0.3
-    cw = (CONTENT_W - gap * (cols - 1)) / cols
-    ch = (BODY_BOTTOM - BODY_TOP - gap * (rows - 1)) / rows
-
-    def build(s, it):
-        return [Para(nbsp_units(it["title"]), round(19 * s), TEAL, bold=True, space_after=6),
-                Para(nbsp_units(it["evidence"]), round(14 * s), TEXT)]
-
-    scale = None
-    for sc in (1.0, 0.95, 0.9, 0.85, 0.8, 0.75):
-        if all(paras_height_in(build(sc, it), cw - 0.5) <= ch - 0.4 for it in items):
-            scale = sc
-            break
-    if scale is None:
-        scale = 0.75
-        WARNINGS.append("differentiator cards may be tight")
-    for i, it in enumerate(items):
-        r, c = divmod(i, cols)
-        x = MARGIN_X + c * (cw + gap)
-        y = BODY_TOP + r * (ch + gap)
-        add_rect(slide, x, y, cw, ch, WHITE, line=BORDER)
-        add_rect(slide, x, y, 0.08, ch, TEAL)
-        add_text(slide, x + 0.25, y + 0.2, cw - 0.45, ch - 0.35, build(scale, it))
-    set_notes(slide, " ".join(f"{it['title']}: {it['approach']}" for it in items))
-    return slide
-
-
-def leadership_slide(deck):
-    """'Leadership in Practice': one real case per capability, 5 columns."""
-    pillars = deck.data.get("leadership", [])[:5]
-    if not pillars:
-        return None
-    slide = deck.content_slide("Leadership in Practice")
-    add_text(slide, MARGIN_X + 5.5, 0.38, CONTENT_W - 5.5, 0.75,
-             [Para("Real cases: what I did \u2192 result", 14, GREY,
-                   align=PP_ALIGN.RIGHT)], anchor=MSO_ANCHOR.BOTTOM, inset=0)
-    n, gap = len(pillars), 0.25
-    cw = (CONTENT_W - gap * (n - 1)) / n
-    ch = BODY_BOTTOM - BODY_TOP
-    head_h = 0.6
-
-    def build(s, c):
-        return [Para(nbsp_units(c["title"]), round(16 * s), TEAL, bold=True, space_after=6),
-                Para(nbsp_units(c["action"]), round(13 * s), TEXT, space_after=8),
-                Para([("RESULT  ", {"color": AMBER_DARK, "bold": True, "size": round(11 * s)}),
-                      (nbsp_units(c["result"]), {"bold": True})], round(13 * s), TEAL)]
-
-    cases = [p["cases"][0] for p in pillars]
-    body_h = ch - head_h - 0.35
-    scale = None
-    for sc in (1.0, 0.95, 0.9, 0.85, 0.8, 0.75):
-        if all(paras_height_in(build(sc, c), cw - 0.4) <= body_h for c in cases):
-            scale = sc
-            break
-    if scale is None:
-        scale = 0.75
-        WARNINGS.append("leadership cards may be tight")
-    for i, (p, c) in enumerate(zip(pillars, cases)):
-        x = MARGIN_X + i * (cw + gap)
-        add_rect(slide, x, BODY_TOP, cw, ch, WHITE, line=BORDER)
-        add_rect(slide, x, BODY_TOP, cw, head_h, TEAL)
-        add_text(slide, x + 0.2, BODY_TOP, cw - 0.4, head_h,
-                 [Para(p["pillar"], 17, WHITE, bold=True)], anchor=MSO_ANCHOR.MIDDLE)
-        add_text(slide, x + 0.2, BODY_TOP + head_h + 0.2, cw - 0.4, body_h, build(scale, c))
-    more = []
-    for p in pillars:
-        for c in p["cases"][1:]:
-            more.append(f"{p['pillar']} - {c['title']}: {c['result']}")
-    set_notes(slide, "More cases: " + " ".join(more))
-    return slide
-
-
-def stories_slides(deck, stories, per_slide=3):
-    if not stories:
-        return
-    chunks = [stories[i:i + per_slide] for i in range(0, len(stories), per_slide)][:2]
-    total = len(chunks)
-    for ci, chunk in enumerate(chunks):
-        title = "Interview Stories" + (f" ({ci + 1}/{total})" if total > 1 else "")
-        slide = deck.content_slide(title)
-        add_text(slide, MARGIN_X + 4.5, 0.38, CONTENT_W - 4.5, 0.75,
-                 [Para("STAR format: Situation \u2022 Action \u2022 Result", 14, GREY,
-                       align=PP_ALIGN.RIGHT)], anchor=MSO_ANCHOR.BOTTOM, inset=0)
-        cols, gap = len(chunk), 0.3
-        cw = (CONTENT_W - gap * (cols - 1)) / cols
-        ch = BODY_BOTTOM - BODY_TOP
-        head_h = 0.95
-
-        def build_story(s, st):
-            out = []
-            for key, lab in (("situation", "Situation"), ("action", "Action"),
-                             ("result", "Result")):
-                if st.get(key):
-                    is_res = key == "result"
-                    out.append(Para([(lab.upper() + "  ", {"color": AMBER, "bold": True,
-                                                             "size": round(s * 0.8)}),
-                                     (nbsp_units(st[key]), {"bold": is_res})],
-                                    s, TEAL if is_res else TEXT, space_after=round(s * 0.75)))
-            return out
-
-        body_h = ch - head_h - 0.3
-        size = None
-        for s in (20, 19, 18, 17, 16, 15, 14, 13):
-            if all(paras_height_in(build_story(s, st), cw - 0.5) <= body_h for st in chunk):
-                size = s
-                break
-        if size is None:
-            size = 13
-            WARNINGS.append(f"story text may be tight on '{title}'")
-        for i, st in enumerate(chunk):
-            x = MARGIN_X + i * (cw + gap)
-            add_rect(slide, x, BODY_TOP, cw, ch, WHITE, line=BORDER)
-            add_rect(slide, x, BODY_TOP, cw, head_h, TEAL)
-            hp, _ = fit(lambda s, st=st: [Para(st["title"], s, WHITE, bold=True)],
-                        cw - 0.5, head_h - 0.2, (19, 18, 17, 16, 15), f"story title {st['title']}")
-            add_text(slide, x + 0.25, BODY_TOP + 0.1, cw - 0.5, head_h - 0.2, hp,
-                     anchor=MSO_ANCHOR.MIDDLE)
-
-            add_text(slide, x + 0.25, BODY_TOP + head_h + 0.2, cw - 0.5,
-                     ch - head_h - 0.25, build_story(size, st))
-        set_notes(slide, " ".join(f"{st['title']}: {st['result']}" for st in chunk))
-
-
-def thank_you_slide(deck):
     prof = deck.data["profile"]
-    slide = deck.new_slide(bg=TEAL)
-    add_rect(slide, 0, SLIDE_H - 0.55, SLIDE_W, 0.55, TEAL_DARK)
-    add_rect(slide, 0.9, 2.05, 1.1, 0.09, AMBER)
-    add_text(slide, 0.85, 2.3, 11.5, 1.2, [Para("Thank you", 60, WHITE, bold=True)], inset=0)
-    paras = [Para(prof["name"], 30, AMBER, bold=True, space_after=8),
-             Para(prof.get("headline", ""), 20, ON_TEAL, space_after=18)]
-    contacts = [(k, prof.get(k, "")) for k in ("email", "phone", "linkedin", "location")]
-    contacts = [v for _, v in contacts if v]
-    if contacts:
-        paras.append(Para("   \u2022   ".join(contacts), 18, WHITE))
-    add_text(slide, 0.85, 3.6, 11.5, 2.4, paras, inset=0)
-    n = len(deck.prs.slides)
-    add_text(slide, SLIDE_W - MARGIN_X - 1.5, SLIDE_H - 0.55, 1.5, 0.55,
-             [Para(str(n), 10, ON_TEAL, align=PP_ALIGN.RIGHT)], anchor=MSO_ANCHOR.MIDDLE, inset=0)
-    set_notes(slide, f"{prof['name']}: {prof.get('headline', '')}. {deck.data['summary']['short']}")
+    contact = "   \u2022   ".join(v for v in (prof["email"], prof["linkedin"], prof["location"]) if v)
+    add_rect(slide, MARGIN_X, 5.85, CONTENT_W, 0.8, TEAL)
+    add_text(slide, MARGIN_X, 5.85, CONTENT_W, 0.8,
+             [Para(contact, 20, WHITE, bold=True, align=PP_ALIGN.CENTER)], anchor=MSO_ANCHOR.MIDDLE)
 
 
 # ------------------------------------------------------------------ main ---
+LAYOUTS = {"title": title_slide, "impact": impact_slide, "timeline": timeline_slide,
+           "case": case_slide, "points": points_slide}
+
+
 def build(data):
     deck = Deck(data)
-    for i, sd in enumerate(data["slides"]):
-        title = sd["title"]
-        if i == 0:
-            title_slide(deck, sd)
-        elif title == "Impact at a Glance" and data.get("impact"):
-            impact_slide(deck, sd)
-            edge_slide(deck)
-        elif title == "Career Timeline":
-            timeline_slide(deck, sd)
-        elif title == "Technical Value Proposition":
-            value_prop_slide(deck, sd)
-        elif title == "Professional Profile":
-            bullet_slide(deck, sd, sidebar=profile_sidebar(deck))
-        else:
-            bullet_slide(deck, sd)
-        if title == "Cross-Functional Leadership":
-            leadership_slide(deck)
-    stories_slides(deck, data.get("stories", []))
-    thank_you_slide(deck)
-
+    for sd in data["slides"]:
+        LAYOUTS[sd["layout"]](deck, sd)
+        set_notes(deck.prs.slides[-1], sd["notes"])
     cp = deck.prs.core_properties
     cp.title = f"{data['profile']['name']} - Career Introduction"
-    cp.author = data["profile"]["name"]
-    cp.subject = data["profile"].get("headline", "")
+    cp.author = cp.last_modified_by = data["profile"]["name"]
+    cp.subject = data["profile"]["headline"]
+    cp.comments = ""
+    cp.created = cp.modified = datetime.now()
     return deck.prs
 
 

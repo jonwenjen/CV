@@ -1,5 +1,5 @@
 Robin Chung - LinkedIn profile content
-Generated from data/resume.json by tools/build_linkedin.py. Copy each section into LinkedIn.
+Copy each section into LinkedIn.
 
 ========================================================================
 PROFILE BASICS
@@ -10,60 +10,61 @@ Industry: Automotive semiconductors
 Email: jonwenjen@gmail.com
 
 ========================================================================
-HEADLINE  (169/220 chars)
+HEADLINE  (134/220 chars)
 ========================================================================
-Product / Test Engineer | Automotive Semiconductor Test, Yield & Engineering Automation | 15+ yrs | Test-Time Reduction · Safe Launch · Qualification · Power BI / R / O+
+Product Engineer / Test Engineer, Automotive Semiconductors | Test-Time Reduction, Yield, Safe Launch, Qualification | Power BI, R, O+
 
 ========================================================================
-ABOUT  (2528/2600 chars)
+ABOUT  (1379/2600 chars)
 ========================================================================
-Product and Test Engineer with experience improving semiconductor test cost, yield, capacity, launch readiness, and production quality across wafer test, final test, assembly, and qualification flows. Proven record of leading test-time reduction, yield recovery, Safe Launch closure, test-program validation, production containment, and data-driven qualification reviews for automotive semiconductor products. Builds reusable engineering solutions using Power BI, R, O+, Excel automation, and GenAI-assisted workflows. Effective at converting complex test and production data into defensible risk decisions and coordinating execution across business lines, Quality, Operations, design teams, test factories, suppliers, and global engineering sites.
+I am a product and test engineer for automotive chips. My focus is lower test cost, higher yield, faster qualification and safer launches. In 2026 I led the analysis that cut test time at one final-test step by 43.2% and removed 5,404 tests while maintaining quality coverage.
 
-Leadership in practice (real cases):
-• Leadership: Removing thousands of tests across Quality and test owners – Final-test time cut by 43.2% to 45.86 seconds with 5,404 tests removed and no cited quality escape.
-• Ownership: Closing Safe Launch – Closed Safe Launch for two automotive radar products and eliminated the extra UDI stages.
-• Development: Product-transfer readiness – Improved transfer readiness and reduced post-gate knowledge gaps.
-• Judgement: Mask, not process – Traced the signature to a new mask before high-volume exposure.
-• AI & Automation: Automated fail-log analysis – Analysis of more than 1 GB / approximately 9,000 files cut from about two weeks to two or three days; five high-probability dies identified.
+I have worked in semiconductors since 2010: first over 4 years in process integration at Macronix, then product and test engineering at NXP since 2015.
 
-What sets me apart:
-• Proof-based test removal: Parameter- and record-level reject analysis, alternative-coverage mapping, correlation evidence, and documented release justification; proving redundancy instead of transferring long tests to wafer test.
-• Fab-to-test root-cause reach: Over 4 years of process integration (yield enhancement, WAT, yield improvement, technology development) before product/test engineering.
-• Builds the engineering tools: Builds reusable engineering solutions using Power BI, R, O+, Excel automation, and GenAI-assisted workflows.
-• Monitoring that finds issues first: R and O+ rules for monitoring, alerting, calculation, and automated data pipelines, with Power BI dashboards.
-• Die-level traceability and ECID containment: ECID-to-assembly coordinate formulas enabling correct die traceability across wafer test, final test, and assembly data; ECID-based screening and kill-map containment.
-• Statistical risk gates for releases: Risk-based CPK and delta review with data-quantity gates and fallback controls.
+SELECTED RESULTS
+• Yield: Defined test-limit fixes that recovered about 4%, 4% and 10% yield at three final-test steps.
+• Root cause: Ruled out process and test causes of a large yield loss and traced it to a new mask, before high-volume exposure.
+• Safe Launch: Owned the analysis and closure for two automotive radar products, which removed an extra test stage.
+• Faster analysis: Co-developed a tool that processes about 9,000 fail-log files. Analysis time went from about two weeks to two or three days.
+• Monitoring: Built weekly yield monitoring that cut routine review from about four hours to five minutes.
+
+HOW I WORK
+• Before a test is removed, I use data to show that other tests cover it.
+• I build reusable tools with Power BI, R, O+, Excel VBA and GenAI-assisted workflows.
+• I work with Quality, business line, design, Operations, test factories and suppliers across Taiwan, the Netherlands and Germany.
+
+Contact: jonwenjen@gmail.com
 
 ========================================================================
 EXPERIENCE
 ========================================================================
 --- Position 1 ---
-Title:    Product / Test Engineer (Product & Test Engineering)
+Title:    Product / Test Engineer
 Company:  NXP Semiconductors
 Location: Kaohsiung, Taiwan
 Dates:    Aug 2015 – Present
-Description (1267/2000 chars):
+Description (1106/2000 chars):
 Product and test engineering for automotive semiconductor products (car DSP, ADAS and radar SoCs): ramp-up, yield improvement, test-time and cost reduction, Safe Launch, qualification, customer-return handling, and engineering automation.
 
-• Led parameter- and record-level coverage analysis for final-test reduction, cutting test time by 43.2% to 45.86 seconds and removing 5,404 tests while maintaining quality coverage.
-• Recovered production yield by approximately +4%, +4%, and +10% across three final-test insertions through rapid limit-hotfix definition, root-cause isolation, and controlled test-program release.
-• Owned UDI analysis, consolidation, reporting, and technical closure for two automotive radar Safe Launches, eliminating the extra UDI stage and reducing test cost and cycle time.
-• Co-developed a fail-log analyzer for more than 1 GB / ~9,000 files, reducing analysis cycle time from about two weeks to two or three days.
-• Built Power BI, O+ and R monitoring for yield, bins, PCM, temperature and integrated yield, cutting routine review from about four hours to five minutes.
-• Transferred automotive products from the Netherlands to Taiwan and transferred assembly and test houses from internal to external (1st automotive product to ASE-KH).
+• Led coverage analysis that cut test time at one final-test step by 43.2% to 45.86 seconds and removed 5,404 tests while maintaining quality coverage.
+• Defined limit hotfixes and supported their release, recovering yield by about +4%, +4% and +10% at three final-test steps.
+• Owned UDI analysis, reporting and technical closure for two automotive radar Safe Launches, removing the extra UDI test stage and reducing test cost and cycle time.
+• Co-developed a fail-log analyzer for about 9,000 files (more than 1 GB), cutting analysis from about two weeks to two or three days.
+• Built weekly O+ monitoring for yield, bins and PCM shifts, cutting routine review from about four hours to five minutes.
+• Transferred an automotive product from the Netherlands to Taiwan, and moved assembly and test houses from internal to external (1st automotive product to ASE-KH).
 
 --- Position 2 ---
 Title:    Principal Process Integration Engineer
 Company:  Macronix International Co., Ltd.
 Location: Taiwan
 Dates:    Oct 2010 – Aug 2015
-Description (768/2000 chars):
+Description (765/2000 chars):
 Process integration across yield-enhancement, wafer-acceptance-test (WAT), yield-improvement and technology-development teams, driving process/device development and optimization for scaling, performance, and manufacturability.
 
 • Improved 75 nm Flash yield by 10% by identifying three key process factors.
 • Improved yield of a new tape-out product by 40% through WAT key-factor analysis.
 • Reduced WAT retest time by 80% with a new retest function.
-• Recovered NT$6M compensation from a mask supplier for a dummy-pattern issue that induced low yield.
+• Claimed NT$6M compensation from a mask supplier for a dummy-pattern issue that caused low yield.
 • Automated WAT recipe coding with Excel macros, reducing setup time and human coding errors.
 • Developed analysis tools based on SQL, Excel, and R.
 • Recognized as Excellent Staff of 2015 in Technology Development.
@@ -71,69 +72,53 @@ Process integration across yield-enhancement, wafer-acceptance-test (WAT), yield
 ========================================================================
 EDUCATION
 ========================================================================
-National Cheng Kung University - Institute of Electronics (graduate studies) (2008 – 2010)
+National Cheng Kung University - Institute of Electronics (2008 – 2010)
 
 ========================================================================
-SKILLS  (49/50, best first; pin the top 3)
+SKILLS  (38/50, best first; pin the top 3)
 ========================================================================
  1. Yield Improvement
  2. Test-Time Reduction
  3. Wafer Test
  4. Final Test
- 5. Test Program
- 6. Test Coverage
- 7. Product Qualification
- 8. Safe Launch
- 9. Product Ramp
-10. Automotive Quality
-11. Failure Analysis
-12. Power BI
-13. R
-14. O+
-15. Data Visualization
-16. Reporting Automation
-17. CPK
-18. DSA
-19. UDI
-20. OCAP
-21. MRB
-22. Customer Containment
-23. Cross-Functional Collaboration
-24. Cross-Site Collaboration
-25. Sustaining Engineering
-26. Production Release
-27. Risk Assessment
-28. CPKn
-29. Correlation
-30. Limit Optimization
-31. Retest Optimization
-32. STR
-33. CQC
-34. RMA
-35. Traceability
-36. Containment
-37. Qualification Matrix
-38. Python
-39. SQL
-40. Excel VBA
-41. Exensio-Yield
-42. Dashboards
-43. GenAI
-44. Stakeholder Alignment
-45. Technical Ownership
-46. Resource Planning
-47. Supplier Collaboration
-48. Knowledge Transfer
-49. Mentoring
+ 5. Power BI
+ 6. R
+ 7. Python
+ 8. SQL
+ 9. Excel VBA
+10. O+
+11. Safe Launch
+12. Product Qualification
+13. Test Coverage
+14. Test Program
+15. Failure Analysis
+16. Automotive Quality
+17. Product Ramp
+18. Data Visualization
+19. Reporting Automation
+20. GenAI
+21. Sustaining Engineering
+22. Production Release
+23. Risk Assessment
+24. Customer Containment
+25. CPK
+26. Limit Optimization
+27. Retest Optimization
+28. RMA
+29. Traceability
+30. Exensio-Yield
+31. Cross-Functional Collaboration
+32. Cross-Site Collaboration
+33. Stakeholder Alignment
+34. Technical Ownership
+35. Resource Planning
+36. Supplier Collaboration
+37. Knowledge Transfer
+38. Mentoring
 
 ========================================================================
-FEATURED / ACCOMPLISHMENTS IDEAS
+FEATURED AND HONORS
 ========================================================================
-• Personal resume website (GitHub Pages) - add as a Featured link once published.
-• Resume (Word) and portfolio deck (PowerPoint) from the website's downloads - add as Featured media.
-• Post idea - Removing Thousands of Tests Without Quality Risk: Final-test time reduced by 43.2% to 45.86 seconds, with 5,404 tests removed and no cited quality escape.
-• Post idea - Recovering Yield Under Ramp Pressure: Approximately +4%, +4%, and +10% yield recovery across three final-test insertions.
-• Post idea - Converting a Two-Week Analysis Into Days: Reduced analysis cycle time from approximately two weeks to two or three days.
-• Post idea - Closing Safe Launch: Closed Safe Launch for two automotive radar products and eliminated the extra UDI stages.
-• Post idea - Replacing a Long Calibration Process: Reduced closed sites from three to one and saved six to eight hours per hardware change.
+• Resume website: https://jonwenjen.github.io/CV/
+• Word resume and PowerPoint slides, from the Downloads section of the website.
 • Honors & Awards - Excellent Staff of 2015 in Technology Development (Macronix International Co., Ltd.).

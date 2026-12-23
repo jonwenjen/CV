@@ -34,45 +34,21 @@ DASH = "–"  # en dash for date ranges
 # Skills to put first (best-first); everything else follows in resume.json order.
 # Each entry must exist (case-insensitive) in resume.json "skills".
 PRIORITY_SKILLS = [
-    "yield improvement",
-    "test-time reduction",
-    "wafer test",
-    "final test",
-    "test program",
-    "test coverage",
-    "product qualification",
-    "Safe Launch",
-    "product ramp",
-    "automotive quality",
-    "failure analysis",
-    "Power BI",
-    "R",
-    "O+",
-    "data visualization",
-    "reporting automation",
-    "CPK",
-    "DSA",
-    "UDI",
-    "OCAP",
-    "MRB",
-    "customer containment",
-    "cross-functional",
-    "cross-site",
+    "yield improvement", "test-time reduction", "wafer test", "final test", "Power BI", "R",
+    "Python", "SQL", "Excel VBA", "O+", "Safe Launch", "product qualification", "test coverage",
+    "test program", "failure analysis", "automotive quality", "product ramp", "data visualization",
+    "reporting automation", "GenAI",
 ]
 
-# Generic expansions that make a bare adjective read like a LinkedIn skill.
-DISPLAY_OVERRIDES = {
-    "cross-functional": "Cross-Functional Collaboration",
-    "cross-site": "Cross-Site Collaboration",
-}
+# Internal or overlapping terms that do not work as LinkedIn skills.
+SKIP_SKILLS = {"cpkn", "dsa", "udi", "str", "cqc", "ocap", "mrb", "qualification matrix",
+               "containment", "correlation", "dashboards"}
 
 SMALL_WORDS = {"and", "or", "of", "the", "a", "an", "in", "on", "for", "to", "with"}
 
 
 def title_case_skill(s: str) -> str:
     """Title-case a skill but leave acronyms / already-styled names alone."""
-    if s.lower() in DISPLAY_OVERRIDES:
-        return DISPLAY_OVERRIDES[s.lower()]
     words = []
     for i, word in enumerate(s.split(" ")):
         if any(c.isupper() for c in word) or not any(c.isalpha() for c in word):
@@ -92,7 +68,7 @@ def build_skills(data: dict) -> list:
     for p in PRIORITY_SKILLS:
         assert p.lower() in by_key, f"priority skill not in resume.json skills: {p!r}"
     ordered = [by_key[p.lower()] for p in PRIORITY_SKILLS]
-    ordered += [s for s in all_skills if s.strip()]
+    ordered += [s for s in all_skills if s.strip() and s.lower() not in SKIP_SKILLS]
     out, seen = [], set()
     for s in ordered:
         display = title_case_skill(s.strip())
@@ -101,44 +77,6 @@ def build_skills(data: dict) -> list:
             seen.add(key)
             out.append(display)
     return out[:SKILLS_MAX]
-
-
-def impact(data: dict, metric: str) -> dict:
-    for item in data["impact"]:
-        if item["metric"] == metric:
-            return item
-    raise AssertionError(f"impact metric {metric!r} not found in resume.json")
-
-
-def job_by_company(data: dict, prefix: str) -> dict:
-    for job in data["experience"]:
-        if job["company"].startswith(prefix):
-            return job
-    raise AssertionError(f"no experience entry for {prefix!r}")
-
-
-def build_headline(data: dict) -> str:
-    p = data["profile"]
-    parts = [p["headline"]]
-    if p.get("yearsExperience"):
-        parts.append(f"{p['yearsExperience']} yrs")
-    parts.append("Test-Time Reduction · Safe Launch · Qualification · Power BI / R / O+")
-    return " | ".join(parts)
-
-
-def build_about(data: dict) -> str:
-    """About = raw text only: full summary, real leadership cases, and differentiators."""
-    parts = [data["summary"]["full"]]
-    lead = data.get("leadership") or []
-    if lead:
-        parts.append("Leadership in practice (real cases):\n" + "\n".join(
-            f"{BULLET} {p['pillar']}: {p['cases'][0]['title']} {DASH} {p['cases'][0]['result']}"
-            for p in lead if p.get("cases")))
-    diffs = data.get("differentiators") or []
-    if diffs:
-        parts.append("What sets me apart:\n" + "\n".join(
-            f"{BULLET} {d['title']}: {d['approach']}" for d in diffs))
-    return "\n\n".join(parts)
 
 
 def dates(job: dict) -> str:
@@ -164,11 +102,9 @@ def build_experience(data: dict) -> list:
 
 def build_featured(data: dict) -> list:
     featured = [
-        "Personal resume website (GitHub Pages) - add as a Featured link once published.",
-        "Resume (Word) and portfolio deck (PowerPoint) from the website's downloads - add as Featured media.",
+        "Resume website: https://jonwenjen.github.io/CV/",
+        "Word resume and PowerPoint slides, from the Downloads section of the website.",
     ]
-    for story in data["stories"]:
-        featured.append(f"Post idea - {story['title']}: {story['result']}")
     for job in data["experience"]:
         for h in job["highlights"]:
             if h.startswith("Recognized as"):
@@ -185,7 +121,7 @@ def build_txt(data: dict, li: dict) -> str:
     p = data["profile"]
     lines = [
         f"{p['name']} - LinkedIn profile content",
-        "Generated from data/resume.json by tools/build_linkedin.py. Copy each section into LinkedIn.",
+        "Copy each section into LinkedIn.",
         "",
         section("PROFILE BASICS"),
     ]
@@ -214,7 +150,7 @@ def build_txt(data: dict, li: dict) -> str:
         lines.append("")
     lines += [section(f"SKILLS  ({len(li['skills'])}/{SKILLS_MAX}, best first; pin the top 3)")]
     lines += [f"{i:>2}. {s}" for i, s in enumerate(li["skills"], 1)]
-    lines += ["", section("FEATURED / ACCOMPLISHMENTS IDEAS")]
+    lines += ["", section("FEATURED AND HONORS")]
     lines += [f"{BULLET} {f}" for f in li["featured"]]
     lines.append("")
     return "\n".join(lines)
@@ -232,8 +168,8 @@ def main() -> None:
     data = json.loads(raw)
 
     li = {
-        "headline": build_headline(data),
-        "about": build_about(data),
+        "headline": data["linkedin"]["headline"],
+        "about": "\n\n".join(data["linkedin"]["about"]),
         "experience": build_experience(data),
         "skills": build_skills(data),
         "featured": build_featured(data),

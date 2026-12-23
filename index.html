@@ -3,20 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Robin Chung | Product / Test Engineer</title>
-  <meta name="description" content="Career introduction and resume: automotive semiconductor product and test engineering, yield, qualification and engineering automation.">
+  <title>Robin Chung | Automotive Semiconductor Product &amp; Test Engineer</title>
+  <meta name="description" content="Robin Chung, Product / Test Engineer in Kaohsiung, Taiwan. 15+ years in semiconductors: automotive chip testing, yield, test-time reduction and automation.">
   <meta name="theme-color" content="#0F4C5C">
+  <link rel="canonical" href="https://jonwenjen.github.io/CV/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jonwenjen.github.io/CV/">
+  <meta property="og:title" content="Robin Chung | Automotive Semiconductor Product &amp; Test Engineer">
+  <meta property="og:description" content="15+ years in semiconductors. Real cases in test-time reduction, yield, Safe Launch and automation. Resume download.">
+  <meta property="og:image" content="https://jonwenjen.github.io/CV/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Robin Chung, Product / Test Engineer, automotive semiconductors">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Robin Chung","url":"https://jonwenjen.github.io/CV/","jobTitle":"Product / Test Engineer","worksFor":{"@type":"Organization","name":"NXP Semiconductors"},"alumniOf":{"@type":"CollegeOrUniversity","name":"National Cheng Kung University"},"address":{"@type":"PostalAddress","addressLocality":"Kaohsiung","addressCountry":"TW"}}
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=1508f7907d">
+  <noscript><style>.site-nav, .nav-toggle, main > .section { display: none !important; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Back to top">
+      <a class="brand" href="#top" aria-label="Robin Chung, back to top">
         <span class="brand-mark" aria-hidden="true">RC</span>
-        <span class="brand-name" data-bind="name"></span>
+        <span class="brand-name" data-bind="name">Robin Chung</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
         <span class="nav-toggle-bar" aria-hidden="true"></span>
@@ -25,16 +39,12 @@
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <ul>
-          <li><a href="#impact">Impact</a></li>
-          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#impact">Results</a></li>
+          <li><a href="#leadership">Real cases</a></li>
           <li><a href="#edge">Strengths</a></li>
-          <li><a href="#about">About</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li><a href="#achievements">Achievements</a></li>
-          <li><a href="#versions">Resume versions</a></li>
-          <li><a href="#stories">Stories</a></li>
           <li><a href="#skills">Skills</a></li>
-          <li><a href="#linkedin">LinkedIn kit</a></li>
+          <li><a href="#achievements">All achievements</a></li>
         </ul>
         <a class="btn btn-accent nav-download" href="#downloads">Downloads</a>
       </nav>
@@ -42,94 +52,80 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
+    <!-- Hero: text inside data-bind elements is filled by tools/build_site_data.py -->
     <section class="hero" aria-labelledby="hero-name">
       <div class="container hero-inner">
-        <p class="hero-eyebrow" data-bind="industry"></p>
-        <h1 id="hero-name" data-bind="name"></h1>
-        <p class="hero-headline" data-bind="headline"></p>
-        <p class="hero-summary" data-bind="summaryShort"></p>
-        <ul class="hero-contact" id="hero-contact" aria-label="Contact details"></ul>
+        <p class="hero-eyebrow" data-bind="eyebrow">Automotive semiconductors</p>
+        <h1 id="hero-name" data-bind="name">Robin Chung</h1>
+        <p class="hero-headline" data-bind="headline">Product / Test Engineer · 15+ years in semiconductors, automotive since 2015</p>
+        <p class="hero-summary" data-bind="text">I cut chip test time and cost, recover yield (the share of chips that pass), and help new products launch safely. I also build the data tools that make this work faster.</p>
+        <p class="hero-employers" data-bind="employers">NXP Semiconductors, 2015 to now · Macronix, 2010 to 2015</p>
         <div class="hero-cta">
-          <a class="btn btn-accent btn-lg" id="cta-resume" href="downloads/Robin_Chung_Resume_Senior_PE_TE.docx" download>Download resume</a>
-          <a class="btn btn-ghost btn-lg" id="cta-deck" href="downloads/Robin_Chung_Career_Introduction.pptx" download>Career deck</a>
+          <a class="btn btn-accent btn-lg" href="downloads/Robin_Chung_Resume_Senior_PE_TE.docx" download>Download resume (Word)</a>
+          <a class="btn btn-ghost btn-lg" href="downloads/Robin_Chung_Career_Introduction.pptx" download>Career slides (PowerPoint)</a>
         </div>
+        <ul class="hero-contact" id="hero-contact" aria-label="Contact details">
+          <li><a href="mailto:jonwenjen@gmail.com" data-bind="email">jonwenjen@gmail.com</a></li>
+          <li><span data-bind="location">Kaohsiung, Taiwan</span></li>
+        </ul>
+        <noscript><p>The full page needs JavaScript. All main results are in the Word resume above.</p></noscript>
       </div>
     </section>
 
-    <!-- Impact -->
+    <!-- Results -->
     <section class="section section-band" id="impact" aria-labelledby="impact-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Measured results</p>
-          <h2 id="impact-title">Impact at a glance</h2>
+          <h2 id="impact-title">Key results</h2>
         </div>
         <div class="impact-grid" id="impact-grid"></div>
       </div>
     </section>
 
-    <!-- Leadership in practice -->
-    <section class="section" id="leadership" aria-labelledby="leadership-title">
+    <!-- Real cases -->
+    <section class="section section-alt" id="leadership" aria-labelledby="leadership-title">
+      <span class="anchor" id="stories"></span>
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Real cases</p>
-          <h2 id="leadership-title">Leadership, ownership &amp; judgement in practice</h2>
-          <p class="section-intro">Each capability shown through real cases: what I did, and what it delivered.</p>
+          <h2 id="leadership-title">Real cases</h2>
+          <p class="section-intro">Leadership, ownership, development, judgement and automation, each shown by three real cases. Choose a topic.</p>
         </div>
-        <div class="lead-tabs" role="tablist" aria-label="Capability" id="lead-tabs"></div>
-        <div class="lead-panel" id="lead-panel" role="tabpanel" aria-live="polite"></div>
+        <div class="lead-tabs" role="tablist" aria-label="Topic" id="lead-tabs"></div>
+        <div class="lead-panel" id="lead-panel" role="tabpanel" tabindex="0"></div>
       </div>
     </section>
 
-    <!-- What sets me apart -->
-    <section class="section section-alt" id="edge" aria-labelledby="edge-title">
+    <!-- Strengths -->
+    <section class="section" id="edge" aria-labelledby="edge-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Beyond typical product engineering</p>
           <h2 id="edge-title">What sets me apart</h2>
-          <p class="section-intro">Skills and analysis methods that go beyond the usual product-engineer toolkit, each backed by a delivered result.</p>
+          <p class="section-intro">Skills and methods I add to standard product engineering, each with a real example.</p>
         </div>
         <div class="grid-3" id="edge-grid"></div>
       </div>
     </section>
 
-    <!-- About -->
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container about-grid">
-        <div>
-          <div class="section-head">
-            <p class="eyebrow">Profile</p>
-            <h2 id="about-title">About</h2>
-          </div>
-          <p class="lead" data-bind="summaryFull"></p>
-          <ul class="domain-list" id="domain-list" aria-label="Core domains"></ul>
-        </div>
-        <aside class="card positioning-card" aria-labelledby="positioning-title">
-          <h3 id="positioning-title">What I bring</h3>
-          <ul class="check-list" id="positioning-list"></ul>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Competencies -->
-    <section class="section section-alt" id="competencies" aria-labelledby="competencies-title">
+    <!-- Experience and education -->
+    <section class="section section-alt" id="experience" aria-labelledby="experience-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Capabilities</p>
-          <h2 id="competencies-title">Core competencies</h2>
-        </div>
-        <div class="grid-3" id="competency-grid"></div>
-      </div>
-    </section>
-
-    <!-- Experience -->
-    <section class="section" id="experience" aria-labelledby="experience-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Career</p>
-          <h2 id="experience-title">Experience</h2>
+          <h2 id="experience-title">Experience and education</h2>
         </div>
         <ol class="timeline" id="timeline"></ol>
+        <div id="education-list" class="education-list"></div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <span class="anchor" id="about"></span><span class="anchor" id="competencies"></span>
+      <div class="container">
+        <div class="section-head">
+          <h2 id="skills-title">Skills</h2>
+        </div>
+        <div class="skills-grid" id="skills-grid"></div>
+        <div class="folds" id="skill-folds"></div>
       </div>
     </section>
 
@@ -137,109 +133,44 @@
     <section class="section section-alt" id="achievements" aria-labelledby="achievements-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Year by year</p>
-          <h2 id="achievements-title">Achievement library</h2>
+          <h2 id="achievements-title">All achievements by year</h2>
+          <p class="section-intro">The full record. Open a year, or search all years.</p>
         </div>
-        <div class="filter-bar">
-          <div class="chip-group" id="year-chips" role="group" aria-label="Filter achievements by year"></div>
-          <div class="search-field">
-            <label for="achievement-search" class="visually-hidden">Search achievements</label>
-            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <input type="search" id="achievement-search" placeholder="Search, e.g. yield, Power BI, ECID" autocomplete="off">
-          </div>
+        <div class="search-field">
+          <label for="achievement-search" class="visually-hidden">Search achievements</label>
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="search" id="achievement-search" placeholder="Search, e.g. yield, Power BI, ECID" autocomplete="off">
         </div>
         <p class="result-count" id="achievement-count" role="status" aria-live="polite"></p>
-        <div id="achievement-list" class="achievement-list"></div>
-      </div>
-    </section>
-
-    <!-- Resume versions -->
-    <section class="section" id="versions" aria-labelledby="versions-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Targeted resumes</p>
-          <h2 id="versions-title">Resume versions</h2>
-          <p class="section-intro">Three focused bullet sets for different roles. Each has a matching Word download.</p>
-        </div>
-        <div class="tabs" id="version-tabs">
-          <div class="tab-list" role="tablist" aria-label="Resume versions" id="version-tablist"></div>
-          <div id="version-panels"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Stories -->
-    <section class="section section-alt" id="stories" aria-labelledby="stories-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">STAR format</p>
-          <h2 id="stories-title">Interview stories</h2>
-        </div>
-        <div class="grid-2" id="story-grid"></div>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Toolbox</p>
-          <h2 id="skills-title">Skills</h2>
-        </div>
-        <div class="skills-grid" id="skills-grid"></div>
-      </div>
-    </section>
-
-    <!-- Education -->
-    <section class="section section-alt" id="education" aria-labelledby="education-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Background</p>
-          <h2 id="education-title">Education</h2>
-        </div>
-        <div class="grid-2" id="education-list"></div>
+        <div id="achievement-list" class="folds"></div>
       </div>
     </section>
 
     <!-- Downloads -->
     <section class="section" id="downloads" aria-labelledby="downloads-title">
+      <span class="anchor" id="versions"></span><span class="anchor" id="linkedin"></span>
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Files</p>
           <h2 id="downloads-title">Downloads</h2>
-          <p class="section-intro">Resume variants in Word format, the career-introduction deck, and LinkedIn profile text.</p>
+          <p class="section-intro">Three Word resumes for different roles. Each is two pages. Not sure which one? Take the first.</p>
         </div>
         <div class="grid-3" id="download-grid"></div>
+        <div class="grid-2 more-files" id="more-files"></div>
         <div class="print-row">
-          <button type="button" class="btn btn-primary" id="print-btn">Print / Save as PDF</button>
-          <span class="muted">Prints a clean one-column resume of this page.</span>
+          <button type="button" class="btn btn-outline" id="print-btn">Print / Save this page as PDF</button>
         </div>
-      </div>
-    </section>
-
-    <!-- LinkedIn kit -->
-    <section class="section section-alt" id="linkedin" aria-labelledby="linkedin-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Copy &amp; paste</p>
-          <h2 id="linkedin-title">LinkedIn kit</h2>
-          <p class="section-intro">Ready-to-paste profile text with character counts against LinkedIn limits.</p>
-        </div>
-        <div id="linkedin-kit" class="linkedin-kit"></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong data-bind="name"></strong> <span class="footer-sep" aria-hidden="true">&middot;</span> Last updated <span id="footer-year"></span></p>
-      <p class="footer-note">Content curated for external use; internal identifiers generalized.</p>
+      <p><strong data-bind="name">Robin Chung</strong> <span class="footer-sep" aria-hidden="true">&middot;</span> <span data-bind="location">Kaohsiung, Taiwan</span> <span class="footer-sep" aria-hidden="true">&middot;</span> <a href="mailto:jonwenjen@gmail.com" data-bind="email">jonwenjen@gmail.com</a></p>
       <p><a href="#top">Back to top</a></p>
     </div>
   </footer>
 
-  <script src="data/resume.js"></script>
-  <script src="data/linkedin.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="data/resume.js?v=4a1c244f43"></script>
+  <script src="assets/app.js?v=e49571ceda"></script>
 </body>
 </html>

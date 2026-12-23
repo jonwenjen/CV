@@ -36,30 +36,21 @@ The empty `.nojekyll` file tells GitHub Pages to serve the files as-is (no Jekyl
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The website |
+| `index.html` | The website. Hero text and asset versions are refreshed by the build |
+| `linkedin.html` | Copy page for the LinkedIn text (asks search engines not to index it) |
 | `assets/` | Site styles, scripts and images |
 | `data/resume.json` | **Source of truth** — edit this |
 | `data/resume.js` | Generated: `window.RESUME = …` so the site works from `file://` |
-| `data/linkedin.js` | Generated: `window.LINKEDIN = …` (LinkedIn content shown on the site) |
+| `data/linkedin.js` | Generated: `window.LINKEDIN = …` (text shown on `linkedin.html`) |
 | `downloads/` | Generated: Word resume, PowerPoint deck, `Robin_Chung_LinkedIn_Profile.txt` |
 | `tools/build_all.sh` | Runs every builder below |
-| `tools/build_site_data.py` | Writes `data/resume.js` |
+| `tools/build_site_data.py` | Writes `data/resume.js`, fills the hero text and updates asset versions |
 | `tools/build_linkedin.py` | Writes the LinkedIn text and `data/linkedin.js` (checks LinkedIn length limits) |
 | `tools/build_docx.py` | Writes the Word resume |
 | `tools/build_pptx.py` | Writes the PowerPoint deck |
 
 ## Confidentiality
 
-**This is a public repository.** Keep internal product codenames, factory/subcontractor names,
-test-program IDs, ticket numbers and unvalidated cost figures out of `data/resume.json` and every
-other file. The rules recorded in `resume.json` (`confidentialityRule`):
-
-- Use "automotive radar SoC" instead of internal product codes.
-- Use "global test factories" instead of specific subcontractor/factory names.
-- Use "business line and Quality" instead of internal organization names.
-- Use "test-program release" instead of internal test-program version numbers.
-- Validate product-lifetime savings, forecast savings, and ongoing/planned results internally before
-  external use.
-
+**This is a public repository.** Do not add employer-confidential information.
 `tools/build_linkedin.py` also fails the build if the LinkedIn text contains any number that does not
 already appear in `resume.json`.

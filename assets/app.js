@@ -1,5 +1,5 @@
 /* Robin Chung - career site renderer.
- * Renders everything from window.RESUME (data/resume.js) and window.LINKEDIN (data/linkedin.js).
+ * Renders window.RESUME (data/resume.js, generated from data/resume.json).
  * No dependencies, no fetch: works from file:// and GitHub Pages.
  * All data is inserted with textContent / createElement (never innerHTML with data).
  */
@@ -7,17 +7,14 @@
   "use strict";
 
   var R = window.RESUME;
-  var LI = window.LINKEDIN;
 
-  var DOWNLOADS = {
-    senior: { file: "downloads/Robin_Chung_Resume_Senior_PE_TE.docx", type: "docx" },
-    data: { file: "downloads/Robin_Chung_Resume_Data_Automation.docx", type: "docx" },
-    quality: { file: "downloads/Robin_Chung_Resume_Manufacturing_Quality.docx", type: "docx" },
-    deck: { file: "downloads/Robin_Chung_Career_Introduction.pptx", type: "pptx" },
-    linkedin: { file: "downloads/Robin_Chung_LinkedIn_Profile.txt", type: "txt" }
+  var FILES = {
+    senior: "downloads/Robin_Chung_Resume_Senior_PE_TE.docx",
+    data: "downloads/Robin_Chung_Resume_Data_Automation.docx",
+    quality: "downloads/Robin_Chung_Resume_Manufacturing_Quality.docx",
+    deck: "downloads/Robin_Chung_Career_Introduction.pptx"
   };
-
-  var LIMITS = { headline: 220, about: 2600, experience: 2000 };
+  var JOB_HIGHLIGHTS_OPEN = 4;
 
   /* ---------------- helpers ---------------- */
 
@@ -57,11 +54,6 @@
 
   var SVG_NS = "http://www.w3.org/2000/svg";
   var ICONS = {
-    pin: [["path", { d: "M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" }], ["circle", { cx: 12, cy: 9.5, r: 2.5 }]],
-    mail: [["rect", { x: 3, y: 5, width: 18, height: 14, rx: 2 }], ["path", { d: "M3.5 6.5l8.5 6.5 8.5-6.5" }]],
-    phone: [["path", { d: "M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z" }]],
-    linkedin: [["rect", { x: 3, y: 3, width: 18, height: 18, rx: 3 }], ["path", { d: "M8 10.5V16M8 7.5v.01M11.5 16v-5.5M11.5 13a2.5 2.5 0 0 1 5 0v3" }]],
-    briefcase: [["rect", { x: 3, y: 7, width: 18, height: 13, rx: 2 }], ["path", { d: "M9 7V5h6v2M3 12h18" }]],
     download: [["path", { d: "M12 4v11M7 10l5 5 5-5M5 20h14" }]],
     copy: [["rect", { x: 9, y: 9, width: 11, height: 11, rx: 2 }], ["path", { d: "M5 15V5a1 1 0 0 1 1-1h9" }]],
     cap: [["path", { d: "M2 9l10-5 10 5-10 5z" }], ["path", { d: "M6 11v5c3 2.5 9 2.5 12 0v-5" }]]
@@ -103,130 +95,66 @@
     return node;
   }
 
-  function fileName(path) { return path.split("/").pop(); }
-
-  /* ---------------- missing data guard ---------------- */
-
-  if (!R || typeof R !== "object") {
-    var main = $("#main");
-    if (main) {
-      clear(main);
-      main.appendChild(el("section", { class: "section" }, el("div", { class: "container" }, el("div", { class: "kit-note" }, [
-        el("p", { text: "Resume data could not be loaded. Make sure data/resume.js exists (generate it from data/resume.json)." })
-      ]))));
-    }
-    return;
+  function list(items, cls) {
+    return el("ul", { class: cls || "dot-list" }, (items || []).map(function (t) { return el("li", { text: t }); }));
   }
 
-  var profile = R.profile || {};
-  var summary = R.summary || {};
-
-  /* ---------------- simple bindings ---------------- */
-
-  function renderBindings() {
-    var map = {
-      name: profile.name,
-      headline: profile.headline,
-      industry: [profile.industry, profile.yearsExperience ? profile.yearsExperience + " years" : ""].filter(isNonEmpty).join(" · "),
-      summaryShort: summary.short,
-      summaryFull: summary.full
-    };
-    $all("[data-bind]").forEach(function (node) {
-      var key = node.getAttribute("data-bind");
-      var val = map[key];
-      if (isNonEmpty(val)) node.textContent = val;
-      else if (key !== "name") node.hidden = true;
-    });
-    if (isNonEmpty(profile.name)) {
-      document.title = profile.name + (isNonEmpty(profile.headline) ? " | " + profile.headline.split("|")[0].trim() : "");
-    }
+  // Collapsible block built on native <details>, so it works by keyboard and touch.
+  function fold(summary, content, attrs) {
+    var a = { class: "fold" };
+    Object.keys(attrs || {}).forEach(function (k) { a[k] = attrs[k]; });
+    return el("details", a, [el("summary", null, summary), el("div", { class: "fold-body" }, content)]);
   }
 
-  /* ---------------- hero ---------------- */
-
-  function renderHero() {
-    var list = $("#hero-contact");
-    if (!list) return;
-    clear(list);
-
-    if (isNonEmpty(profile.location)) {
-      list.appendChild(el("li", null, [icon("pin"), el("span", { text: profile.location })]));
-    }
-    if (isNonEmpty(profile.email)) {
-      list.appendChild(el("li", null, [icon("mail"), el("a", { href: "mailto:" + profile.email.trim(), text: profile.email.trim() })]));
-    }
-    if (isNonEmpty(profile.phone)) {
-      list.appendChild(el("li", null, [icon("phone"), el("a", { href: "tel:" + profile.phone.replace(/[^\d+]/g, ""), text: profile.phone.trim() })]));
-    }
-    if (isNonEmpty(profile.linkedin)) {
-      var url = profile.linkedin.trim();
-      var href = /^https?:\/\//i.test(url) ? url : "https://" + url;
-      list.appendChild(el("li", null, [icon("linkedin"), el("a", { href: href, rel: "noopener", target: "_blank", text: url.replace(/^https?:\/\/(www\.)?/i, "") })]));
-    }
-    if (isNonEmpty(profile.yearsExperience)) {
-      list.appendChild(el("li", null, [icon("briefcase"), el("span", { text: profile.yearsExperience + " years experience" })]));
-    }
-    if (!list.children.length) list.hidden = true;
-
-    var cta = $("#cta-resume");
-    if (cta) cta.setAttribute("href", DOWNLOADS.senior.file);
-    var deck = $("#cta-deck");
-    if (deck) deck.setAttribute("href", DOWNLOADS.deck.file);
-  }
-
-  /* ---------------- impact ---------------- */
+  /* ---------------- results ---------------- */
 
   function renderImpact() {
     var grid = $("#impact-grid");
-    var items = R.impact || [];
-    if (!grid) return;
-    if (!items.length) { $("#impact").hidden = true; return; }
-    items.forEach(function (it) {
-      grid.appendChild(el("article", { class: "impact-card reveal" }, [
+    R.impact.forEach(function (it) {
+      grid.appendChild(el("article", { class: "impact-card" }, [
         el("span", { class: "impact-metric", text: it.metric }),
-        el("span", { class: "impact-label", text: it.label }),
-        isNonEmpty(it.detail) ? el("p", { class: "impact-detail", text: it.detail }) : null
+        el("h3", { class: "impact-label", text: it.label }),
+        el("p", { class: "impact-detail", text: it.detail })
       ]));
     });
   }
 
-  /* ---------------- leadership in practice ---------------- */
+  /* ---------------- real cases ---------------- */
 
-  function renderLeadership() {
+  function renderCases() {
     var tabs = $("#lead-tabs"), panel = $("#lead-panel");
-    if (!tabs || !panel) return;
-    var pillars = R.leadership || [];
-    if (!pillars.length) { $("#leadership").hidden = true; return; }
+    var pillars = R.leadership;
     var buttons = [];
+    function row(label, text, cls) {
+      if (!isNonEmpty(text)) return null;
+      return el("div", { class: "case-row" + (cls ? " " + cls : "") }, [el("dt", { text: label }), el("dd", { text: text })]);
+    }
     function show(i) {
       buttons.forEach(function (b, j) {
         b.setAttribute("aria-selected", j === i ? "true" : "false");
         b.tabIndex = j === i ? 0 : -1;
         b.classList.toggle("is-active", j === i);
       });
-      panel.textContent = "";
+      clear(panel);
       panel.setAttribute("aria-labelledby", buttons[i].id);
-      var grid = el("div", { class: "grid-3" });
-      (pillars[i].cases || []).forEach(function (c) {
-        grid.appendChild(el("article", { class: "card case-card" }, [
+      panel.appendChild(el("div", { class: "grid-3" }, pillars[i].cases.map(function (c) {
+        return el("article", { class: "card case-card" }, [
           el("h3", { text: c.title }),
           el("dl", { class: "case-rows" }, [
-            el("div", { class: "case-row" }, [el("dt", { text: "What I did" }), el("dd", { text: c.action })]),
-            el("div", { class: "case-row result" }, [el("dt", { text: "Result" }), el("dd", { text: c.result })])
+            row("Problem", c.situation),
+            row("What I did", c.action),
+            row("Result", c.result, "result")
           ])
-        ]));
-      });
-      panel.appendChild(grid);
+        ]);
+      })));
+      if (isNonEmpty(pillars[i].note)) panel.appendChild(el("p", { class: "case-note", text: pillars[i].note }));
     }
     pillars.forEach(function (p, i) {
-      var b = el("button", { type: "button", role: "tab", id: "lead-tab-" + i, class: "lead-tab", text: p.pillar });
-      b.setAttribute("aria-controls", "lead-panel");
+      var b = el("button", { type: "button", role: "tab", id: "lead-tab-" + i, class: "lead-tab", "aria-controls": "lead-panel", text: p.pillar });
       b.addEventListener("click", function () { show(i); });
       b.addEventListener("keydown", function (e) {
-        var n = null;
-        if (e.key === "ArrowRight") n = (i + 1) % pillars.length;
-        if (e.key === "ArrowLeft") n = (i - 1 + pillars.length) % pillars.length;
-        if (n !== null) { e.preventDefault(); show(n); buttons[n].focus(); }
+        var n = { ArrowRight: (i + 1) % pillars.length, ArrowLeft: (i - 1 + pillars.length) % pillars.length, Home: 0, End: pillars.length - 1 }[e.key];
+        if (n !== undefined) { e.preventDefault(); show(n); buttons[n].focus(); }
       });
       buttons.push(b);
       tabs.appendChild(b);
@@ -234,498 +162,144 @@
     show(0);
   }
 
-  /* ---------------- differentiators ---------------- */
+  /* ---------------- strengths ---------------- */
 
   function renderEdge() {
     var grid = $("#edge-grid");
-    if (!grid) return;
-    var items = R.differentiators || [];
-    if (!items.length) { $("#edge").hidden = true; return; }
-    items.forEach(function (d) {
-      function row(label, text, cls) {
-        if (!isNonEmpty(text)) return null;
-        return el("div", { class: "edge-row " + cls }, [el("dt", { text: label }), el("dd", { text: text })]);
-      }
-      grid.appendChild(el("article", { class: "card edge-card reveal" }, [
+    R.differentiators.forEach(function (d) {
+      grid.appendChild(el("article", { class: "card edge-card" }, [
         el("h3", { text: d.title }),
-        el("dl", { class: "edge-compare" }, [
-          row("Approach", d.approach, "mine"),
-          row("Evidence", d.evidence, "evidence")
-        ])
+        el("p", { class: "edge-approach", text: d.approach }),
+        el("p", { class: "edge-evidence" }, [el("strong", { text: "Example: " }), d.evidence])
       ]));
     });
   }
 
-  /* ---------------- about ---------------- */
-
-  function renderAbout() {
-    var pos = $("#positioning-list");
-    (R.positioning || []).forEach(function (p) { pos.appendChild(el("li", { text: p })); });
-    if (!pos.children.length) pos.closest(".card").hidden = true;
-
-    var domains = $("#domain-list");
-    (profile.coreDomains || []).forEach(function (d) { domains.appendChild(el("li", { text: d })); });
-    if (!domains.children.length) domains.hidden = true;
-  }
-
-  /* ---------------- competencies ---------------- */
-
-  function renderCompetencies() {
-    var grid = $("#competency-grid");
-    (R.competencies || []).forEach(function (c, i) {
-      var ul = el("ul", { class: "dot-list" });
-      (c.items || []).forEach(function (it) { ul.appendChild(el("li", { text: it })); });
-      grid.appendChild(el("article", { class: "card competency-card reveal" }, [
-        el("h3", null, [el("span", { class: "competency-num", "aria-hidden": "true", text: String(i + 1) }), el("span", { text: c.group })]),
-        ul
-      ]));
-    });
-    if (!grid.children.length) $("#competencies").hidden = true;
-  }
-
-  /* ---------------- experience ---------------- */
+  /* ---------------- experience and education ---------------- */
 
   function renderExperience() {
     var tl = $("#timeline");
-    (R.experience || []).forEach(function (job) {
-      var dates = [job.start, job.end].filter(isNonEmpty).join(" – ");
-      var hl = el("ul", { class: "dot-list" });
-      (job.highlights || []).forEach(function (h) { hl.appendChild(el("li", { text: h })); });
-      var companyLine = el("p", { class: "timeline-company" }, [el("strong", { text: job.company })]);
-      if (isNonEmpty(job.location)) companyLine.appendChild(document.createTextNode(" · " + job.location));
-
-      tl.appendChild(el("li", { class: "timeline-item reveal" }, [
+    R.experience.forEach(function (job) {
+      var first = job.highlights.slice(0, JOB_HIGHLIGHTS_OPEN);
+      var rest = job.highlights.slice(JOB_HIGHLIGHTS_OPEN);
+      tl.appendChild(el("li", { class: "timeline-item" }, [
         el("span", { class: "timeline-dot", "aria-hidden": "true" }),
         el("article", { class: "card" }, [
           el("div", { class: "timeline-head" }, [
             el("h3", { text: job.role }),
-            dates ? el("span", { class: "timeline-dates", text: dates }) : null
+            el("span", { class: "timeline-dates", text: job.start + " – " + job.end })
           ]),
-          companyLine,
-          isNonEmpty(job.summary) ? el("p", { class: "timeline-summary", text: job.summary }) : null,
-          hl.children.length ? hl : null
+          el("p", { class: "timeline-company" }, [el("strong", { text: job.company }), " · " + job.location]),
+          el("p", { class: "timeline-summary", text: job.summary }),
+          list(first),
+          rest.length ? fold("Show " + rest.length + " more results", list(rest), { class: "fold fold-inline" }) : null
         ])
       ]));
     });
-  }
-
-  /* ---------------- achievements ---------------- */
-
-  var achState = { year: "all", query: "" };
-
-  function totalAchievements(list) {
-    return list.reduce(function (sum, y) {
-      return sum + (y.groups || []).reduce(function (s, g) { return s + (g.items || []).length; }, 0);
-    }, 0);
-  }
-
-  function renderAchievementChips() {
-    var wrap = $("#year-chips");
-    var data = R.achievements || [];
-    var chips = [{ year: "all", label: "All", count: totalAchievements(data) }].concat(data.map(function (y) {
-      return { year: y.year, label: y.year, count: totalAchievements([y]) };
-    }));
-    chips.forEach(function (c) {
-      var btn = el("button", {
-        type: "button",
-        class: "chip",
-        "data-year": c.year,
-        "aria-pressed": c.year === achState.year ? "true" : "false"
-      }, [c.label, el("span", { class: "chip-count", "aria-hidden": "true", text: "(" + c.count + ")" })]);
-      btn.setAttribute("aria-label", c.label + ", " + c.count + " achievements");
-      btn.addEventListener("click", function () {
-        achState.year = c.year;
-        $all(".chip", wrap).forEach(function (b) {
-          b.setAttribute("aria-pressed", b.getAttribute("data-year") === c.year ? "true" : "false");
-        });
-        renderAchievementList();
-      });
-      wrap.appendChild(btn);
-    });
-
-    var search = $("#achievement-search");
-    var timer = null;
-    search.addEventListener("input", function () {
-      clearTimeout(timer);
-      timer = setTimeout(function () {
-        achState.query = search.value.trim();
-        renderAchievementList();
-      }, 120);
-    });
-    search.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { search.value = ""; achState.query = ""; renderAchievementList(); }
-    });
-  }
-
-  function renderAchievementList() {
-    var list = clear($("#achievement-list"));
-    var data = R.achievements || [];
-    var q = achState.query.toLowerCase();
-    var total = totalAchievements(data);
-    var shown = 0;
-
-    data.forEach(function (y) {
-      if (achState.year !== "all" && y.year !== achState.year) return;
-      var groupsWrap = el("div", { class: "year-groups" });
-      var yearCount = 0;
-      (y.groups || []).forEach(function (g) {
-        var titleMatch = q && String(g.title).toLowerCase().indexOf(q) !== -1;
-        var items = (g.items || []).filter(function (it) {
-          return !q || titleMatch || String(it).toLowerCase().indexOf(q) !== -1;
-        });
-        if (!items.length) return;
-        var ul = el("ul", { class: "dot-list" });
-        items.forEach(function (it) { ul.appendChild(appendHighlighted(el("li"), it, achState.query)); });
-        groupsWrap.appendChild(el("article", { class: "card achievement-group" }, [
-          appendHighlighted(el("h4"), g.title, achState.query),
-          ul
-        ]));
-        yearCount += items.length;
-      });
-      if (!yearCount) return;
-      shown += yearCount;
-      list.appendChild(el("section", { class: "year-block", "aria-label": "Achievements " + y.year }, [
-        el("h3", { class: "year-label" }, [y.year, el("small", { text: yearCount + (yearCount === 1 ? " item" : " items") })]),
-        groupsWrap
+    var edu = $("#education-list");
+    R.education.forEach(function (e) {
+      edu.appendChild(el("article", { class: "card edu-card" }, [
+        el("span", { class: "edu-icon" }, icon("cap")),
+        el("div", null, [el("h3", { text: e.school }), el("p", { text: e.program + " · " + e.start + " – " + e.end })])
       ]));
     });
-
-    if (!shown) {
-      list.appendChild(el("div", { class: "empty-state" }, [
-        el("p", { text: "No achievements match your filters." }),
-        el("button", { type: "button", class: "btn btn-outline btn-sm", id: "achievement-reset", text: "Clear filters" })
-      ]));
-      $("#achievement-reset").addEventListener("click", resetAchievementFilters);
-    }
-
-    var label = "Showing " + shown + " of " + total + " achievements";
-    if (achState.year !== "all") label += " in " + achState.year;
-    if (achState.query) label += " matching “" + achState.query + "”";
-    $("#achievement-count").textContent = label + ".";
-  }
-
-  function resetAchievementFilters() {
-    achState.year = "all";
-    achState.query = "";
-    $("#achievement-search").value = "";
-    $all("#year-chips .chip").forEach(function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-year") === "all" ? "true" : "false");
-    });
-    renderAchievementList();
-    $("#achievement-search").focus();
-  }
-
-  /* ---------------- resume versions (tabs) ---------------- */
-
-  function renderVersions() {
-    var sets = R.bulletSets || {};
-    var keys = Object.keys(sets);
-    var tablist = $("#version-tablist");
-    var panels = $("#version-panels");
-    if (!keys.length) { $("#versions").hidden = true; return; }
-
-    var tabs = [];
-    keys.forEach(function (key, i) {
-      var set = sets[key];
-      var tabId = "tab-" + key;
-      var panelId = "panel-" + key;
-      var selected = i === 0;
-      var tab = el("button", {
-        type: "button",
-        role: "tab",
-        class: "tab",
-        id: tabId,
-        "aria-selected": selected ? "true" : "false",
-        "aria-controls": panelId,
-        tabindex: selected ? "0" : "-1",
-        "data-key": key,
-        text: set.label || key
-      });
-      tabs.push(tab);
-      tablist.appendChild(tab);
-
-      var ol = el("ol", { class: "numbered-list" });
-      (set.bullets || []).forEach(function (b) { ol.appendChild(el("li", { text: b })); });
-
-      var dl = DOWNLOADS[key];
-      var aside = el("aside", { class: "card version-aside" }, [
-        el("h3", { text: "Word version" }),
-        el("p", { text: "Full resume tailored for " + (set.label || key) + " roles." }),
-        dl ? el("a", { class: "btn btn-primary", href: dl.file, download: true, "aria-label": "Download " + (set.label || key) + " resume (Word)" }, [icon("download"), "Download .docx"]) : null
-      ]);
-
-      panels.appendChild(el("div", {
-        role: "tabpanel",
-        class: "tab-panel",
-        id: panelId,
-        "aria-labelledby": tabId,
-        tabindex: "0",
-        hidden: !selected
-      }, [ol, aside]));
-    });
-
-    function select(tab, focus) {
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.setAttribute("aria-selected", on ? "true" : "false");
-        t.setAttribute("tabindex", on ? "0" : "-1");
-        var p = document.getElementById(t.getAttribute("aria-controls"));
-        if (p) p.hidden = !on;
-      });
-      if (focus) tab.focus();
-    }
-
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener("click", function () { select(tab, false); });
-      tab.addEventListener("keydown", function (e) {
-        var next = null;
-        if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
-        else if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
-        else if (e.key === "Home") next = tabs[0];
-        else if (e.key === "End") next = tabs[tabs.length - 1];
-        if (next) { e.preventDefault(); select(next, true); }
-      });
-    });
-  }
-
-  /* ---------------- stories ---------------- */
-
-  function renderStories() {
-    var grid = $("#story-grid");
-    (R.stories || []).forEach(function (s) {
-      function row(label, text, cls) {
-        if (!isNonEmpty(text)) return null;
-        return el("div", { class: "star-row" + (cls ? " " + cls : "") }, [el("dt", { text: label }), el("dd", { text: text })]);
-      }
-      grid.appendChild(el("article", { class: "card story-card reveal" }, [
-        el("h3", { text: s.title }),
-        el("dl", { class: "star" }, [
-          row("Situation", s.situation),
-          row("Action", s.action),
-          row("Result", s.result, "result")
-        ])
-      ]));
-    });
-    if (!grid.children.length) $("#stories").hidden = true;
   }
 
   /* ---------------- skills ---------------- */
 
   function renderSkills() {
     var grid = $("#skills-grid");
-    var skills = R.skills || {};
-    Object.keys(skills).forEach(function (cat) {
-      var ul = el("ul", { class: "tag-list" });
-      (skills[cat] || []).forEach(function (s) { ul.appendChild(el("li", { class: "tag", text: s })); });
-      grid.appendChild(el("article", { class: "card skill-card reveal" }, [el("h3", { text: cat }), ul]));
-    });
-    if (!grid.children.length) $("#skills").hidden = true;
-  }
-
-  /* ---------------- education ---------------- */
-
-  function renderEducation() {
-    var wrap = $("#education-list");
-    (R.education || []).forEach(function (e) {
-      var years = [e.start, e.end].filter(isNonEmpty).join(" – ");
-      wrap.appendChild(el("article", { class: "card edu-card reveal" }, [
-        el("span", { class: "edu-icon" }, icon("cap")),
-        el("div", null, [
-          el("h3", { text: e.school }),
-          isNonEmpty(e.program) ? el("p", { text: e.program }) : null,
-          years ? el("p", { text: years }) : null
-        ])
+    Object.keys(R.skills).forEach(function (cat) {
+      grid.appendChild(el("article", { class: "card skill-card" }, [
+        el("h3", { text: cat }),
+        el("ul", { class: "tag-list" }, R.skills[cat].map(function (s) { return el("li", { class: "tag", text: s }); }))
       ]));
     });
-    if (!wrap.children.length) $("#education").hidden = true;
+    var folds = $("#skill-folds");
+    folds.appendChild(fold("Terms explained: test and quality words in plain English",
+      el("dl", { class: "glossary" }, R.glossary.map(function (g) {
+        return el("div", null, [el("dt", { text: g[0] }), el("dd", { text: g[1] })]);
+      })), { id: "glossary" }));
+    folds.appendChild(fold("Full profile and detailed competencies", [
+      el("p", { text: R.summary.full }),
+      list(R.positioning)
+    ].concat(R.competencies.map(function (c) {
+      return el("div", { class: "fold-group" }, [el("h3", { text: c.group }), list(c.items)]);
+    }))));
+  }
+
+  /* ---------------- achievements ---------------- */
+
+  function renderAchievements(query) {
+    var wrap = clear($("#achievement-list"));
+    var q = query.toLowerCase();
+    var total = 0, shown = 0;
+    R.achievements.forEach(function (y) {
+      var count = 0;
+      var body = [];
+      y.groups.forEach(function (g) {
+        total += g.items.length;
+        var all = !q || g.title.toLowerCase().indexOf(q) !== -1;
+        var items = g.items.filter(function (t) { return all || t.toLowerCase().indexOf(q) !== -1; });
+        if (!items.length) return;
+        count += items.length;
+        body.push(el("div", { class: "fold-group" }, [
+          y.groups.length > 1 ? appendHighlighted(el("h4"), g.title, query) : null,
+          el("ul", { class: "dot-list" }, items.map(function (t) { return appendHighlighted(el("li"), t, query); }))
+        ]));
+      });
+      if (!count) return;
+      shown += count;
+      wrap.appendChild(fold([
+        el("h3", { class: "fold-year", text: y.year }),
+        el("span", { class: "fold-title", text: y.headline }),
+        el("span", { class: "fold-count", text: count + (count === 1 ? " item" : " items") })
+      ], body, { open: !!q }));
+    });
+    if (!shown) wrap.appendChild(el("p", { class: "empty-state", text: "Nothing found. Try a shorter word, for example yield." }));
+    $("#achievement-count").textContent = q ? "Found " + shown + " of " + total + " achievements." : total + " achievements in total.";
+  }
+
+  function setupAchievements() {
+    var search = $("#achievement-search");
+    var timer = null;
+    function run() { renderAchievements(search.value.trim()); }
+    search.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 120); });
+    search.addEventListener("keydown", function (e) { if (e.key === "Escape") { search.value = ""; run(); } });
+    run();
   }
 
   /* ---------------- downloads ---------------- */
 
-  function renderDownloads() {
-    var grid = $("#download-grid");
-    var sets = R.bulletSets || {};
-    var cards = [];
-    ["senior", "data", "quality"].forEach(function (key) {
-      var label = sets[key] && sets[key].label ? sets[key].label : key;
-      cards.push({
-        key: key,
-        title: "Resume — " + label,
-        desc: "Word resume emphasizing the " + label + " profile.",
-        action: "Download .docx"
-      });
-    });
-    cards.push({ key: "deck", title: "Career introduction deck", desc: "PowerPoint overview: profile, impact, capabilities and career timeline.", action: "Download .pptx" });
-    cards.push({ key: "linkedin", title: "LinkedIn profile text", desc: "Plain-text headline, About, experience and skills for LinkedIn.", action: "Download .txt" });
-
-    cards.forEach(function (c) {
-      var d = DOWNLOADS[c.key];
-      grid.appendChild(el("article", { class: "card download-card reveal" }, [
-        el("div", { class: "download-top" }, [
-          el("span", { class: "file-badge " + d.type, "aria-hidden": "true", text: d.type.toUpperCase() }),
-          el("div", null, [el("h3", { text: c.title }), el("p", { class: "file-name", title: fileName(d.file), text: fileName(d.file) })])
-        ]),
-        el("p", { class: "desc", text: c.desc }),
-        el("a", { class: "btn btn-outline btn-sm", href: d.file, download: true, "aria-label": c.action + ": " + c.title }, [icon("download"), c.action])
-      ]));
-    });
-
-    $("#print-btn").addEventListener("click", function () { window.print(); });
-  }
-
-  /* ---------------- LinkedIn kit ---------------- */
-
-  function copyText(text) {
-    // Returns a Promise resolving to true (copied) or false (needs manual copy). Never rejects.
-    function fallback() {
-      var ok = false;
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.top = "0";
-      ta.style.left = "-9999px";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      try {
-        ta.select();
-        ta.setSelectionRange(0, text.length);
-        ok = !!(document.execCommand && document.execCommand("copy"));
-      } catch (e) {
-        ok = false;
-      }
-      document.body.removeChild(ta);
-      return ok;
-    }
-    try {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext !== false) {
-        return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallback(); });
-      }
-    } catch (e) { /* fall through */ }
-    return Promise.resolve(fallback());
-  }
-
-  function selectNodeText(node) {
-    try {
-      var range = document.createRange();
-      range.selectNodeContents(node);
-      var sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-    } catch (e) { /* ignore */ }
-  }
-
-  function kitItem(opts) {
-    // opts: {id, title, sub, text, limit, limitLabel}
-    var text = String(opts.text || "");
-    var pre = el("pre", { class: "kit-text", id: opts.id + "-text", tabindex: "0", "aria-label": opts.title + " text" }, text);
-    var counter = null;
-    if (opts.limit) {
-      var len = Array.from ? Array.from(text).length : text.length;
-      var pct = Math.min(100, Math.round((len / opts.limit) * 100));
-      var over = len > opts.limit;
-      var meterFill = el("span");
-      meterFill.style.width = pct + "%";
-      counter = el("span", {
-        class: "char-count" + (over ? " over" : ""),
-        title: "LinkedIn limit: " + opts.limit + " characters"
-      }, [
-        len.toLocaleString("en-US") + " / " + opts.limit.toLocaleString("en-US") + " characters" + (over ? " (over limit)" : ""),
-        el("span", { class: "char-meter", "aria-hidden": "true" }, meterFill)
-      ]);
-    } else if (opts.countLabel) {
-      counter = el("span", { class: "char-count", text: opts.countLabel });
-    }
-
-    var status = el("span", { class: "visually-hidden", role: "status", "aria-live": "polite" });
-    var btn = el("button", {
-      type: "button",
-      class: "btn btn-outline btn-sm copy-btn",
-      "aria-label": "Copy " + opts.title,
-      "data-state": "idle"
-    }, [icon("copy"), el("span", { class: "copy-label", text: "Copy" })]);
-    var resetTimer = null;
-    btn.addEventListener("click", function () {
-      copyText(text).then(function (ok) {
-        var label = btn.querySelector(".copy-label");
-        if (ok) {
-          btn.setAttribute("data-state", "copied");
-          label.textContent = "Copied";
-          status.textContent = opts.title + " copied to clipboard.";
-        } else {
-          btn.setAttribute("data-state", "manual");
-          label.textContent = "Press Ctrl+C";
-          status.textContent = "Clipboard unavailable. Text selected; press Control+C or Command+C to copy.";
-          selectNodeText(pre);
-        }
-        clearTimeout(resetTimer);
-        resetTimer = setTimeout(function () {
-          btn.setAttribute("data-state", "idle");
-          label.textContent = "Copy";
-        }, 2500);
-      });
-    });
-
-    var titleNode = el("h3", { id: opts.id + "-title" }, [opts.title, opts.sub ? el("span", { class: "kit-sub", text: opts.sub }) : null]);
-    return el("article", { class: "card kit-item", "aria-labelledby": opts.id + "-title" }, [
-      el("div", { class: "kit-head" }, [titleNode, el("div", { class: "kit-actions" }, [counter, btn, status])]),
-      pre
+  function fileCard(type, title, desc, actions, extra) {
+    return el("article", { class: "card download-card" }, [
+      el("div", { class: "download-top" }, [
+        el("span", { class: "file-badge " + type, "aria-hidden": "true", text: type.toUpperCase() }),
+        el("h3", { text: title })
+      ]),
+      el("p", { class: "desc", text: desc }),
+      el("div", { class: "download-actions" }, actions),
+      extra || null
     ]);
   }
 
-  function renderLinkedIn() {
-    var kit = $("#linkedin-kit");
-    var valid = LI && typeof LI === "object" && (isNonEmpty(LI.headline) || isNonEmpty(LI.about));
-    if (!valid) {
-      kit.appendChild(el("div", { class: "kit-note", role: "note" }, [
-        el("p", null, [el("strong", { text: "LinkedIn copy is not available yet. " }), "The file data/linkedin.js has not been generated. Run the build tools to create it, then reload this page."])
-      ]));
-      return;
-    }
-
-    if (isNonEmpty(LI.headline)) {
-      kit.appendChild(kitItem({ id: "li-headline", title: "Headline", text: LI.headline, limit: LIMITS.headline }));
-    }
-    if (isNonEmpty(LI.about)) {
-      kit.appendChild(kitItem({ id: "li-about", title: "About", text: LI.about, limit: LIMITS.about }));
-    }
-    var exp = Array.isArray(LI.experience) ? LI.experience : [];
-    if (exp.length) {
-      kit.appendChild(el("h3", { class: "kit-subhead", text: "Experience descriptions" }));
-      exp.forEach(function (x, i) {
-        var sub = [x.company, x.dates, x.location].filter(isNonEmpty).join(" · ");
-        kit.appendChild(kitItem({ id: "li-exp-" + i, title: x.title || ("Position " + (i + 1)), sub: sub, text: x.description || "", limit: LIMITS.experience }));
-      });
-    }
-    var skills = Array.isArray(LI.skills) ? LI.skills.filter(isNonEmpty) : [];
-    if (skills.length) {
-      kit.appendChild(kitItem({ id: "li-skills", title: "Skills", text: skills.join(", "), countLabel: skills.length + " skills" }));
-    }
-    var featured = Array.isArray(LI.featured) ? LI.featured.filter(isNonEmpty) : [];
-    if (featured.length) {
-      kit.appendChild(kitItem({ id: "li-featured", title: "Featured", text: featured.map(function (f) { return "• " + f; }).join("\n"), countLabel: featured.length + " items" }));
-    }
-  }
-
-  /* ---------------- footer ---------------- */
-
-  function renderFooter() {
-    var year = null;
-    if (isNonEmpty(R.lastUpdated)) {
-      var m = R.lastUpdated.match(/\d{4}/);
-      if (m) year = m[0];
-    }
-    if (!year) {
-      (R.achievements || []).forEach(function (a) {
-        var m2 = String(a.year).match(/\d{4}$/);
-        if (m2 && (!year || +m2[0] > +year)) year = m2[0];
-      });
-    }
-    if (!year) {
-      var d = new Date(document.lastModified);
-      year = String(isNaN(d.getTime()) ? new Date().getFullYear() : d.getFullYear());
-    }
-    $("#footer-year").textContent = year;
+  function renderDownloads() {
+    var grid = $("#download-grid");
+    Object.keys(R.resumes).forEach(function (key, i) {
+      var r = R.resumes[key];
+      grid.appendChild(fileCard("docx", r.label, r.focus, [
+        el("a", { class: "btn " + (i ? "btn-outline" : "btn-primary"), href: FILES[key], download: true, "aria-label": "Download Word: " + r.label }, [icon("download"), "Download Word"])
+      ], fold("Preview 5 key results", list(r.results), { class: "fold fold-inline" })));
+    });
+    var more = $("#more-files");
+    more.appendChild(fileCard("pptx", "Career introduction slides", "Eight slides for a 10-minute introduction, plus two backup cases and speaker notes.", [
+      el("a", { class: "btn btn-outline", href: FILES.deck, download: true, "aria-label": "Download PowerPoint: career introduction slides" }, [icon("download"), "Download PowerPoint"])
+    ]));
+    more.appendChild(fileCard("txt", "LinkedIn text", "Headline, About, experience and skills, ready to copy.", [
+      el("a", { class: "btn btn-outline", href: "linkedin.html" }, [icon("copy"), "Open and copy"]),
+      el("a", { class: "btn btn-outline", href: "downloads/Robin_Chung_LinkedIn_Profile.txt", download: true, "aria-label": "Download text: LinkedIn text" }, [icon("download"), "Download text"])
+    ]));
+    $("#print-btn").addEventListener("click", function () { window.print(); });
   }
 
   /* ---------------- nav ---------------- */
@@ -742,6 +316,9 @@
     $all("a", nav).forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("is-open")) { setOpen(false); toggle.focus(); }
+    });
+    nav.addEventListener("focusout", function (e) {
+      if (e.relatedTarget && !nav.contains(e.relatedTarget) && !toggle.contains(e.relatedTarget)) setOpen(false);
     });
     document.addEventListener("click", function (e) {
       if (nav.classList.contains("is-open") && !nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
@@ -773,22 +350,22 @@
     updateActive();
   }
 
-  /* ---------------- reveal on scroll ---------------- */
+  /* ---------------- links into collapsed blocks, and printing ---------------- */
 
-  function setupReveal() {
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !("IntersectionObserver" in window)) return;
-    document.documentElement.classList.add("js-reveal");
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
-      });
-    }, { rootMargin: "0px 0px -40px 0px", threshold: 0.05 });
-    $all(".reveal").forEach(function (n) { io.observe(n); });
-    // Make sure printing always shows everything.
+  function setupFolds() {
+    function openTarget() {
+      var id = location.hash.slice(1);
+      var t = id && document.getElementById(id);
+      if (t && t.tagName === "DETAILS") t.open = true;
+    }
+    window.addEventListener("hashchange", openTarget);
+    openTarget();
+    var opened = [];
     window.addEventListener("beforeprint", function () {
-      $all(".reveal").forEach(function (n) { n.classList.add("is-visible"); });
+      opened = $all("#experience details:not([open])");
+      opened.forEach(function (d) { d.open = true; });
     });
+    window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); });
   }
 
   /* ---------------- init ---------------- */
@@ -797,8 +374,12 @@
     try { fn(); } catch (e) { if (window.console) console.warn("Render step failed:", fn.name, e); }
   }
 
-  renderBindings();
-  [renderHero, renderImpact, renderLeadership, renderEdge, renderAbout, renderCompetencies, renderExperience, renderAchievementChips,
-    renderAchievementList, renderVersions, renderStories, renderSkills, renderEducation, renderDownloads,
-    renderLinkedIn, renderFooter, setupNav, setupReveal].forEach(safe);
+  if (!R) {
+    $all("main > .section").forEach(function (s) { s.hidden = true; });
+    $("#hero-contact").insertAdjacentElement("afterend", el("p", { text: "Part of this page could not load. Please reload it, or use the Word resume above." }));
+    safe(setupNav);
+    return;
+  }
+  [renderImpact, renderCases, renderEdge, renderExperience, renderSkills, setupAchievements,
+    renderDownloads, setupNav, setupFolds].forEach(safe);
 })();
