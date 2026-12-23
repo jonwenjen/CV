@@ -102,15 +102,15 @@ window.RESUME = {
       "theme": "AI and automation"
     },
     {
-      "metric": "~4 hours → 5 min",
-      "label": "Routine weekly yield review",
-      "detail": "I built weekly monitoring with O+, a rule-based data monitoring tool. It also found one final-test issue two to four weeks earlier (2022).",
+      "metric": "Days → 1 hour",
+      "label": "Finding detailed product information, with an AI agent",
+      "detail": "A search that took several days now takes one hour or less. I built and deployed the agent, set up access control and ran internal training (2026).",
       "theme": "AI and automation"
     },
     {
       "metric": "~624 hours a year",
       "label": "Estimated engineering time saved",
-      "detail": "I automated wafer-test, final-test and integrated-yield monitoring with O+ rules and Power BI (2024).",
+      "detail": "I automated wafer-test, final-test and integrated-yield monitoring with rules in O+, a data monitoring tool, and Power BI (2024).",
       "theme": "AI and automation"
     }
   ],
@@ -280,11 +280,12 @@ window.RESUME = {
           "result": "Analysis time went from about two weeks to two or three days. It identified five high-probability dies for further investigation."
         },
         {
-          "title": "Product knowledge agent with access control",
-          "year": "NXP",
+          "title": "Product knowledge agent: days of searching to under an hour",
+          "year": "2026",
           "tag": "AI",
-          "action": "Built a knowledge base for one automotive radar product, with support from another internal team. It uses RAG (the AI searches the documents first, then answers from them) and covers IP, the test program, the data sheet and other product documents. Then created an AI agent on top of it with the company's internal AI tool.",
-          "result": "A product knowledge agent for one radar product. Access is controlled by each person's account."
+          "situation": "Finding detailed product information took several days.",
+          "action": "Requested the server, uploaded the product documents, wrote the system prompt, and set up user groups and access control. Then deployed the agent and ran internal training, with support from another internal team. It uses RAG (the AI searches the documents first, then answers) and covers IP, the test program, the data sheet and other documents for one radar product.",
+          "result": "The agent is live and finds information deep in the documents. Search time went from several days to within one hour. Access depends on each person's account."
         },
         {
           "title": "Weekly yield monitoring: four hours to five minutes",
@@ -641,8 +642,8 @@ window.RESUME = {
           "text": "Co-developed a fail-log analyzer using the company's internal AI tool, for about 9,000 files (more than 1 GB). Analysis went from about two weeks to two or three days and pointed to five high-probability dies."
         },
         {
-          "year": "NXP",
-          "text": "Built a RAG knowledge base for one radar product and an AI agent that answers from it, with support from another internal team. Access is controlled by user account."
+          "year": "2026",
+          "text": "Built and deployed an AI agent that answers from the documents of one radar product (RAG), with access by user account. Finding detailed information went from several days to within one hour."
         },
         {
           "year": "2026",
@@ -728,6 +729,13 @@ window.RESUME = {
       "role": "Co-developed the analyzer, using the company's internal AI tool"
     },
     {
+      "what": "Finding detailed product information",
+      "before": "Several days",
+      "after": "Within 1 hour",
+      "year": "2026",
+      "role": "Built and deployed the AI knowledge agent; trained internal users"
+    },
+    {
       "what": "Release review at three temperatures",
       "before": "About 2.5 days",
       "after": "Under 6 hours",
@@ -787,8 +795,8 @@ window.RESUME = {
     {
       "tool": "Product knowledge agent (built with the company's internal AI tool)",
       "output": "Answers from IP, test-program, data-sheet and other product documents (RAG)",
-      "effect": "One agent for product knowledge, with access by user account",
-      "year": "NXP"
+      "effect": "Several days of searching to within one hour",
+      "year": "2026"
     },
     {
       "tool": "Qualification Readpoint Tool",
@@ -895,7 +903,7 @@ window.RESUME = {
         "Moved assembly and test from internal factories to an external one: the 1st automotive product to ASE-KH.",
         "Owned UDI analysis, reporting and technical closure for two automotive radar Safe Launches, removing the extra UDI test stage and reducing test cost and cycle time.",
         "Used the company's internal AI tool to co-develop a fail-log analyzer for about 9,000 files (more than 1 GB), cutting analysis from about two weeks to two or three days.",
-        "Built a product knowledge agent for one radar product, using RAG over its product documents and access control by user account.",
+        "Built and deployed an AI knowledge agent for one radar product (RAG, access control by user account) and ran internal training, cutting searches for detailed information from several days to within one hour.",
         "Co-worked with test engineers on test-time reduction, for example Right Oriented Analysis (ROA): USD 330K.",
         "Built weekly O+ monitoring for yield, bins and PCM shifts, cutting routine review from about four hours to five minutes.",
         "Transferred an automotive product from the Netherlands to Taiwan.",
@@ -958,6 +966,7 @@ window.RESUME = {
           "title": "Engineering Tools & Automation",
           "items": [
             "Used the company's internal AI tool to co-develop a fail-log analyzer for more than 1 GB / approximately 9,000 files, reducing analysis cycle time from about two weeks to two or three days and identifying five high-probability dies for further investigation.",
+            "Built and deployed a product knowledge agent for one automotive radar product, with support from another internal team: requested the server, uploaded product documents, wrote the system prompt, set up user groups and access control, and ran internal training. Finding detailed information went from several days to within one hour.",
             "Developed a Qualification Readpoint Tool correlating T0 and stress readpoints with Delta Sigma, CPKn, DSA class, drift, wafer-map, dashboard, and multi-format reporting.",
             "Built a weekly WT+FT yield-report generator from raw Excel/CSV data with charts and PowerPoint export, then rapidly incorporated trend and Pareto requirements.",
             "Led risk-based CPK and delta review across several product versions, identifying 2,121 changed or new parameters and defining data-quantity gates and fallback controls."
