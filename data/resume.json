@@ -306,7 +306,7 @@
         },
         {
           "year": "2026",
-          "text": "Built and deployed an AI agent that answers from the documents of one radar product (RAG), with access by user account. Finding detailed information went from several days to within one hour."
+          "text": "Built and deployed an AI agent that answers from the documents of one radar product (RAG). Every answer must give its source, and anything inferred must be labeled. Finding detailed information went from several days to within one hour."
         },
         {
           "year": "2026",
@@ -511,7 +511,7 @@
           "year": "2026",
           "tag": "AI",
           "situation": "Finding detailed product information took several days.",
-          "action": "Requested the server, uploaded the product documents, wrote the system prompt, and set up user groups and access control. Then deployed the agent and ran internal training, with support from another internal team. It uses RAG (the AI searches the documents first, then answers) and covers IP, the test program, the data sheet and other documents for one radar product.",
+          "action": "Built the agent on documents for one radar product, such as IP, the test program and the data sheet (RAG: the AI searches the documents first, then answers). Requested the server, wrote the system prompt, set up user groups and access control, deployed it and ran internal training, with support from another internal team. The system prompt requires a source for every answer and a label on anything inferred, so users can check the source.",
           "result": "The agent is live and finds information deep in the documents. Search time went from several days to within one hour. Access depends on each person's account."
         },
         {
@@ -795,7 +795,7 @@
     },
     {
       "tool": "Product knowledge agent (built with the company's internal AI tool)",
-      "output": "Answers from IP, test-program, data-sheet and other product documents (RAG)",
+      "output": "Answers with sources from IP, test-program, data-sheet and other product documents (RAG); inferred answers are labeled",
       "effect": "Several days of searching to within one hour",
       "year": "2026"
     },
@@ -998,7 +998,7 @@
           "title": "Engineering Tools & Automation",
           "items": [
             "Used the company's internal AI tool to co-develop a fail-log analyzer for more than 1 GB / approximately 9,000 files, reducing analysis cycle time from about two weeks to two or three days and identifying five high-probability dies for further investigation.",
-            "Built and deployed a product knowledge agent for one automotive radar product, with support from another internal team: requested the server, uploaded product documents, wrote the system prompt, set up user groups and access control, and ran internal training. Finding detailed information went from several days to within one hour.",
+            "Built and deployed a product knowledge agent for one automotive radar product, with support from another internal team: requested the server, uploaded product documents, wrote the system prompt, set up user groups and access control, and ran internal training. The system prompt requires a source for every answer and a label on inferred content, so users can verify it. Finding detailed information went from several days to within one hour.",
             "Developed a Qualification Readpoint Tool correlating T0 and stress readpoints with Delta Sigma, CPKn, DSA class, drift, wafer-map, dashboard, and multi-format reporting.",
             "Built a weekly WT+FT yield-report generator from raw Excel/CSV data with charts and PowerPoint export, then rapidly incorporated trend and Pareto requirements.",
             "Led risk-based CPK and delta review across several product versions, identifying 2,121 changed or new parameters and defining data-quantity gates and fallback controls."
@@ -1259,11 +1259,11 @@
       "title": "I built an AI agent for product knowledge",
       "theme": "AI",
       "problem": "Finding detailed product information took several days.",
-      "action": "Uploaded documents, wrote the system prompt, set up groups and access control, then deployed it and trained users.",
-      "result": "The agent is live. People can find information deep in the documents within one hour.",
+      "action": "Set up documents, system prompt and access control. Every answer must give its source, and inferences are labeled.",
+      "result": "The agent is live. Information deep in the documents is found within one hour.",
       "metric": "1 hour",
       "metricLabel": "or less, for a search that took several days",
-      "notes": "This is my second AI case. Finding detailed product information took several days. I built a knowledge agent for one automotive radar product, with support from another internal team. It uses RAG, which means the AI searches the documents first and then answers from them. I requested the server, uploaded the product documents, wrote the system prompt, and set up the user groups and access control. Then I deployed it and ran internal training. It is live now. People can find detailed information within one hour, and access depends on their account."
+      "notes": "This is my second AI case. Finding detailed product information took several days. I built a knowledge agent for one automotive radar product, with support from another internal team. It uses RAG, which means the AI searches the documents first and then answers from them. I requested the server, uploaded the product documents, wrote the system prompt, and set up the user groups and access control. AI can be wrong, so the system prompt has two rules. Every answer must give its source, and anything inferred must be labeled. Users then check the source. After that I deployed it and ran internal training. It is live now. People can find detailed information within one hour, and access depends on their account."
     },
     {
       "layout": "skill",
@@ -1510,7 +1510,7 @@
         ],
         [
           "AI: product knowledge agent",
-          "Finding detailed product information took several days. Built and deployed a RAG-based agent for one radar product: server request, document upload, system prompt, user groups, access control and internal training, with support from another internal team. Searches now take one hour or less. (2026)"
+          "Finding detailed product information took several days. Built and deployed a RAG-based agent for one radar product: server request, document upload, system prompt, user groups, access control and internal training, with support from another internal team. Every answer must give its source, and inferences are labeled, so users can verify them. Searches now take one hour or less. (2026)"
         ]
       ],
       "distinctive": [
@@ -1567,7 +1567,7 @@
       "cases": [
         [
           "AI: product knowledge agent",
-          "Finding detailed product information took several days. Built and deployed a RAG-based agent for one radar product: server request, document upload, system prompt, user groups, access control and internal training, with support from another internal team. Searches now take one hour or less. (2026)"
+          "Finding detailed product information took several days. Built and deployed a RAG-based agent for one radar product: server request, document upload, system prompt, user groups, access control and internal training, with support from another internal team. Every answer must give its source, and inferences are labeled, so users can verify them. Searches now take one hour or less. (2026)"
         ],
         [
           "Automation: a faster probe path",
@@ -1655,7 +1655,7 @@
         ],
         [
           "AI: product knowledge agent",
-          "Finding detailed product information took several days. Built and deployed a RAG-based agent for one radar product: server request, document upload, system prompt, user groups, access control and internal training, with support from another internal team. Searches now take one hour or less. (2026)"
+          "Finding detailed product information took several days. Built and deployed a RAG-based agent for one radar product: server request, document upload, system prompt, user groups, access control and internal training, with support from another internal team. Every answer must give its source, and inferences are labeled, so users can verify them. Searches now take one hour or less. (2026)"
         ]
       ],
       "distinctive": [
@@ -1764,7 +1764,7 @@
       "• Leadership: I led the analysis that removed 5,404 tests and cut test time at one final-test step by 43.2%, while maintaining quality coverage. I aligned Quality and the test owners on the evidence.",
       "• Ownership: For one product, each hardware change needed about eight hours of calibration. I designed and validated a shorter method, and production accepted it. It saves six to eight hours per change.",
       "• Judgement: One failure type caused about 50% yield loss. I compared PCM and wafer-test data, grouped it by mask version, and traced it to a new mask before high-volume exposure.",
-      "• AI: I used the company's internal AI tool to co-develop an analyzer for about 9,000 fail-log files. Analysis time went from about two weeks to two or three days. I also built and deployed an AI knowledge agent for one radar product, with access control and internal training. Finding detailed information went from several days to within one hour.",
+      "• AI: I used the company's internal AI tool to co-develop an analyzer for about 9,000 fail-log files. Analysis time went from about two weeks to two or three days. I also built and deployed an AI knowledge agent for one radar product, with access control and internal training. Every answer must give its source, and inferences are labeled. Finding detailed information went from several days to within one hour.",
       "PRODUCT TRANSFER AND ROA",
       "• Moved assembly and test from an internal to an external factory: the 1st automotive product to ASE-KH.\n• Transferred an automotive product from the Netherlands to Taiwan.\n• Worked with test engineers on test-time reduction, including Right Oriented Analysis (ROA): USD 330K. In 2021 I also shared my ROA experience with the RFP and IT teams.",
       "QUALITY AND YIELD",

@@ -284,7 +284,7 @@ window.RESUME = {
           "year": "2026",
           "tag": "AI",
           "situation": "Finding detailed product information took several days.",
-          "action": "Requested the server, uploaded the product documents, wrote the system prompt, and set up user groups and access control. Then deployed the agent and ran internal training, with support from another internal team. It uses RAG (the AI searches the documents first, then answers) and covers IP, the test program, the data sheet and other documents for one radar product.",
+          "action": "Built the agent on documents for one radar product, such as IP, the test program and the data sheet (RAG: the AI searches the documents first, then answers). Requested the server, wrote the system prompt, set up user groups and access control, deployed it and ran internal training, with support from another internal team. The system prompt requires a source for every answer and a label on anything inferred, so users can check the source.",
           "result": "The agent is live and finds information deep in the documents. Search time went from several days to within one hour. Access depends on each person's account."
         },
         {
@@ -643,7 +643,7 @@ window.RESUME = {
         },
         {
           "year": "2026",
-          "text": "Built and deployed an AI agent that answers from the documents of one radar product (RAG), with access by user account. Finding detailed information went from several days to within one hour."
+          "text": "Built and deployed an AI agent that answers from the documents of one radar product (RAG). Every answer must give its source, and anything inferred must be labeled. Finding detailed information went from several days to within one hour."
         },
         {
           "year": "2026",
@@ -794,7 +794,7 @@ window.RESUME = {
     },
     {
       "tool": "Product knowledge agent (built with the company's internal AI tool)",
-      "output": "Answers from IP, test-program, data-sheet and other product documents (RAG)",
+      "output": "Answers with sources from IP, test-program, data-sheet and other product documents (RAG); inferred answers are labeled",
       "effect": "Several days of searching to within one hour",
       "year": "2026"
     },
@@ -966,7 +966,7 @@ window.RESUME = {
           "title": "Engineering Tools & Automation",
           "items": [
             "Used the company's internal AI tool to co-develop a fail-log analyzer for more than 1 GB / approximately 9,000 files, reducing analysis cycle time from about two weeks to two or three days and identifying five high-probability dies for further investigation.",
-            "Built and deployed a product knowledge agent for one automotive radar product, with support from another internal team: requested the server, uploaded product documents, wrote the system prompt, set up user groups and access control, and ran internal training. Finding detailed information went from several days to within one hour.",
+            "Built and deployed a product knowledge agent for one automotive radar product, with support from another internal team: requested the server, uploaded product documents, wrote the system prompt, set up user groups and access control, and ran internal training. The system prompt requires a source for every answer and a label on inferred content, so users can verify it. Finding detailed information went from several days to within one hour.",
             "Developed a Qualification Readpoint Tool correlating T0 and stress readpoints with Delta Sigma, CPKn, DSA class, drift, wafer-map, dashboard, and multi-format reporting.",
             "Built a weekly WT+FT yield-report generator from raw Excel/CSV data with charts and PowerPoint export, then rapidly incorporated trend and Pareto requirements.",
             "Led risk-based CPK and delta review across several product versions, identifying 2,121 changed or new parameters and defining data-quantity gates and fallback controls."
