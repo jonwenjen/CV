@@ -6,7 +6,7 @@ window.RESUME = {
     "location": "Kaohsiung, Taiwan",
     "email": "jonwenjen@gmail.com",
     "phone": "",
-    "linkedin": "",
+    "linkedin": "https://www.linkedin.com/in/robin-chung-1a7065149",
     "industry": "Automotive semiconductors",
     "yearsExperience": "15+",
     "coreDomains": [
@@ -245,7 +245,7 @@ window.RESUME = {
         "Improved 75 nm Flash yield by 10% by identifying three key process factors.",
         "Improved yield of a new tape-out product by 40% through WAT key-factor analysis.",
         "Reduced WAT retest time by 80% with a new retest function.",
-        "Recovered NT$6M compensation from a mask supplier for a dummy-pattern issue that caused low yield.",
+        "Recovered NT$6M compensation from a mask supplier after a missing dummy pattern caused low yield and required a new tape-out.",
         "Automated WAT recipe coding with Excel macros, reducing setup time and human coding errors.",
         "Developed analysis tools based on SQL, Excel, and R.",
         "Recognized as Excellent Staff of 2015 in Technology Development."

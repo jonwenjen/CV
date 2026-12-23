@@ -8,6 +8,7 @@ Name: Robin Chung
 Location: Kaohsiung, Taiwan
 Industry: Automotive semiconductors
 Email: jonwenjen@gmail.com
+LinkedIn: https://www.linkedin.com/in/robin-chung-1a7065149
 
 ========================================================================
 HEADLINE  (134/220 chars)
@@ -58,13 +59,13 @@ Title:    Principal Process Integration Engineer
 Company:  Macronix International Co., Ltd.
 Location: Taiwan
 Dates:    Oct 2010 – Aug 2015
-Description (767/2000 chars):
+Description (794/2000 chars):
 Process integration across yield-enhancement, wafer-acceptance-test (WAT), yield-improvement and technology-development teams, driving process/device development and optimization for scaling, performance, and manufacturability.
 
 • Improved 75 nm Flash yield by 10% by identifying three key process factors.
 • Improved yield of a new tape-out product by 40% through WAT key-factor analysis.
 • Reduced WAT retest time by 80% with a new retest function.
-• Recovered NT$6M compensation from a mask supplier for a dummy-pattern issue that caused low yield.
+• Recovered NT$6M compensation from a mask supplier after a missing dummy pattern caused low yield and required a new tape-out.
 • Automated WAT recipe coding with Excel macros, reducing setup time and human coding errors.
 • Developed analysis tools based on SQL, Excel, and R.
 • Recognized as Excellent Staff of 2015 in Technology Development.

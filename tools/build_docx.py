@@ -16,6 +16,7 @@ from docx import Document
 from docx.enum.section import WD_ORIENT
 from docx.enum.text import WD_TAB_ALIGNMENT
 from docx.oxml import OxmlElement
+from docx.opc.constants import RELATIONSHIP_TYPE
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor, Mm
 
@@ -208,6 +209,16 @@ def date_range(start, end):
     return f"{start} – {end}" if start and end else (start or end or "")
 
 
+def add_link(p, text, url):
+    """Add a clickable link that keeps the look of the contact line."""
+    link = OxmlElement("w:hyperlink")
+    link.set(qn("r:id"), p.part.relate_to(url, RELATIONSHIP_TYPE.HYPERLINK, is_external=True))
+    run = p.add_run(text)
+    set_run_font(run, size=BODY_PT, color=MUTED)
+    link.append(run._r)
+    p._p.append(link)
+
+
 def build_header(doc, profile):
     p = doc.add_paragraph(style="Title")
     p.add_run(profile["name"])
@@ -218,12 +229,12 @@ def build_header(doc, profile):
         set_run_font(p.add_run(profile["headline"]), size=11.5, bold=True,
                      color=RGBColor(0x26, 0x26, 0x26))
 
-    contact = [profile.get(k, "").strip() for k in ("location", "email", "phone", "linkedin")]
-    contact = [c for c in contact if c]
-    if contact:
-        p = doc.add_paragraph()
-        para_spacing(p, before=0, after=2)
-        set_run_font(p.add_run("  ·  ".join(contact)), size=BODY_PT, color=MUTED)
+    p = doc.add_paragraph()
+    para_spacing(p, before=0, after=2)
+    set_run_font(p.add_run(profile["location"] + "  ·  "), size=BODY_PT, color=MUTED)
+    add_link(p, profile["email"], "mailto:" + profile["email"])
+    set_run_font(p.add_run("  ·  "), size=BODY_PT, color=MUTED)
+    add_link(p, profile["linkedin"].removeprefix("https://www."), profile["linkedin"])
 
 
 def build_role_header(doc, exp):

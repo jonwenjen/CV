@@ -514,7 +514,7 @@ def points_slide(deck, sd):
         add_text(slide, MARGIN_X + 0.9, y, CONTENT_W - 0.9, 0.9, [Para(text, 24, TEXT)],
                  anchor=MSO_ANCHOR.MIDDLE)
     prof = deck.data["profile"]
-    contact = "   \u2022   ".join(v for v in (prof["email"], prof["linkedin"], prof["location"]) if v)
+    contact = "   \u2022   ".join(v for v in (prof["email"], prof["linkedin"].removeprefix("https://www."), prof["location"]) if v)
     add_rect(slide, MARGIN_X, 5.85, CONTENT_W, 0.8, TEAL)
     add_text(slide, MARGIN_X, 5.85, CONTENT_W, 0.8,
              [Para(contact, 20, WHITE, bold=True, align=PP_ALIGN.CENTER)], anchor=MSO_ANCHOR.MIDDLE)
