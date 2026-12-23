@@ -282,12 +282,13 @@ def build_education(doc, data):
             set_run_font(p.add_run("\t" + dates), size=BODY_PT, color=MUTED)
 
 
-def build_leadership(doc, data):
-    add_heading(doc, "Leadership & Ownership").paragraph_format.page_break_before = True
+def add_labelled_bullets(doc, heading, items):
+    """Bullets with a bold lead-in: [[label, text], ...]."""
+    add_heading(doc, heading)
     paras = []
-    for title, text in data["resumeLeadership"]:
+    for label, text in items:
         p = doc.add_paragraph(style="List Bullet")
-        set_run_font(p.add_run(title + ": "), size=BODY_PT, bold=True)
+        set_run_font(p.add_run(label + ": "), size=BODY_PT, bold=True)
         set_run_font(p.add_run(text), size=BODY_PT)
         paras.append(p)
     keep_tail_together(paras)
@@ -307,12 +308,14 @@ def build_variant(data, variant, out_path):
     add_heading(doc, "Key Results")
     keep_tail_together([add_bullet(doc, b) for b in v["results"]])
 
+    add_labelled_bullets(doc, "Special Experience", v["distinctive"])
+
     add_heading(doc, "Professional Experience")
     for idx, exp in enumerate(data["experience"]):
         build_role_header(doc, exp)
         keep_tail_together([add_bullet(doc, b) for b in (v["nxp"] if idx == 0 else exp["highlights"])])
 
-    build_leadership(doc, data)
+    add_labelled_bullets(doc, "Selected Cases", v["cases"])
 
     add_heading(doc, "Skills")
     for group in v["skills"]:

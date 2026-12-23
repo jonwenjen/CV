@@ -11,28 +11,42 @@ Email: jonwenjen@gmail.com
 LinkedIn: https://www.linkedin.com/in/robin-chung-1a7065149
 
 ========================================================================
-HEADLINE  (134/220 chars)
+HEADLINE  (169/220 chars)
 ========================================================================
-Product Engineer / Test Engineer, Automotive Semiconductors | Test-Time Reduction, Yield, Safe Launch, Qualification | Power BI, R, O+
+Product Engineer / Test Engineer, Automotive Semiconductors | Test-Time Reduction, ROA, Yield, Safe Launch, New Test Factory Release | Power BI, R, O+, AI-assisted tools
 
 ========================================================================
-ABOUT  (1410/2600 chars)
+ABOUT  (2112/2600 chars)
 ========================================================================
-I am a product and test engineer for automotive chips. My focus is lower test cost, higher yield, faster qualification and safer launches. In 2026 I led the analysis that cut test time at one final-test step by 43.2% and removed 5,404 tests while maintaining quality coverage.
+I am a product and test engineer for automotive chips. I reduce test cost, recover yield, and move products into production with clear evidence. I have worked in semiconductors since 2010: first over 4 years in process integration at Macronix, then at NXP since 2015.
 
-I have worked in semiconductors since 2010: first over 4 years in process integration at Macronix, then product and test engineering at NXP since 2015.
+SELECTED CASES
 
-SELECTED RESULTS
-• Yield: Defined test-limit fixes that recovered about 4%, 4% and 10% yield at three final-test steps.
-• Root cause: Ruled out process and test causes of a large yield loss and traced it to a new mask, before high-volume exposure.
-• Safe Launch: Owned the analysis and closure for two automotive radar products, which removed an extra test stage.
-• Faster analysis: Used the company's internal AI tool to co-develop an analyzer for about 9,000 fail-log files. Analysis time went from about two weeks to two or three days.
-• Monitoring: Built weekly yield monitoring that cut routine review from about four hours to five minutes.
+• Leadership: I led the analysis that removed 5,404 tests and cut test time at one final-test step by 43.2%, while maintaining quality coverage. I aligned Quality and the test owners on the evidence.
+
+• Ownership: For one product, each hardware change needed about eight hours of calibration. I designed and validated a shorter method, and production accepted it. It saves six to eight hours per change.
+
+• Judgement: One failure type caused about 50% yield loss. I ruled out process and test causes and traced it to a new mask, before high-volume exposure.
+
+• AI: I used the company's internal AI tool to co-develop an analyzer for about 9,000 fail-log files. Analysis time went from about two weeks to two or three days.
+
+PRODUCT TRANSFER AND ROA
+
+• Moved assembly and test from an internal to an external factory: the 1st automotive product to ASE-KH.
+• Transferred an automotive product from the Netherlands to Taiwan.
+• Worked with test engineers on test-time reduction, including Right Oriented Analysis (ROA): USD 330K. In 2021 I also shared my ROA experience with the RFP and IT teams.
+
+QUALITY AND YIELD
+
+• Owned the analysis and closure of Safe Launch (extra checks at the start of mass production) for two automotive radar products.
+• Implemented wafer-map containment for one quality issue: cited risk dies went from 27 per wafer to 16, then to zero after mask improvements.
+• At Macronix, recovered NT$6M from a mask supplier after a missing pattern caused low yield.
 
 HOW I WORK
+
 • Before a test is removed, I use data to show that other tests cover it.
 • I build reusable tools with Power BI, R, O+, Excel VBA and GenAI-assisted workflows.
-• I work with Quality, business line, design, Operations, test factories and suppliers across Taiwan, the Netherlands and Germany.
+• I work with Quality, business line, design, Operations, suppliers and test factories, and with sites in Taiwan, the Netherlands and Germany.
 
 Contact: jonwenjen@gmail.com
 
@@ -44,15 +58,15 @@ Title:    Product / Test Engineer
 Company:  NXP Semiconductors
 Location: Kaohsiung, Taiwan
 Dates:    Aug 2015 – Present
-Description (1143/2000 chars):
+Description (1072/2000 chars):
 Product and test engineering for automotive semiconductor products (car DSP, ADAS and radar SoCs): ramp-up, yield improvement, test-time and cost reduction, Safe Launch, qualification, customer-return handling, and engineering automation.
 
 • Led coverage analysis that cut test time at one final-test step by 43.2% to 45.86 seconds and removed 5,404 tests while maintaining quality coverage.
 • Defined limit hotfixes and supported their release, recovering yield by about +4%, +4% and +10% at three final-test steps.
+• Moved assembly and test from internal factories to an external one: the 1st automotive product to ASE-KH.
 • Owned UDI analysis, reporting and technical closure for two automotive radar Safe Launches, removing the extra UDI test stage and reducing test cost and cycle time.
 • Used the company's internal AI tool to co-develop a fail-log analyzer for about 9,000 files (more than 1 GB), cutting analysis from about two weeks to two or three days.
-• Built weekly O+ monitoring for yield, bins and PCM shifts, cutting routine review from about four hours to five minutes.
-• Transferred an automotive product from the Netherlands to Taiwan, and moved assembly and test houses from internal to external (1st automotive product to ASE-KH).
+• Co-worked with test engineers on test-time reduction, for example Right Oriented Analysis (ROA): USD 330K.
 
 --- Position 2 ---
 Title:    Principal Process Integration Engineer
@@ -62,13 +76,13 @@ Dates:    Oct 2010 – Aug 2015
 Description (794/2000 chars):
 Process integration across yield-enhancement, wafer-acceptance-test (WAT), yield-improvement and technology-development teams, driving process/device development and optimization for scaling, performance, and manufacturability.
 
+• Recognized as Excellent Staff of 2015 in Technology Development.
 • Improved 75 nm Flash yield by 10% by identifying three key process factors.
 • Improved yield of a new tape-out product by 40% through WAT key-factor analysis.
 • Reduced WAT retest time by 80% with a new retest function.
 • Recovered NT$6M compensation from a mask supplier after a missing dummy pattern caused low yield and required a new tape-out.
 • Automated WAT recipe coding with Excel macros, reducing setup time and human coding errors.
 • Developed analysis tools based on SQL, Excel, and R.
-• Recognized as Excellent Staff of 2015 in Technology Development.
 
 ========================================================================
 EDUCATION

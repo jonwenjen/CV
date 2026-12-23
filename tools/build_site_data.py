@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data" / "resume.json"
 OUT = ROOT / "data" / "resume.js"
-SITE_KEYS = ("profile", "hero", "summary", "positioning", "impact", "leadership", "differentiators",
+SITE_KEYS = ("profile", "hero", "summary", "positioning", "impact", "leadership", "differentiators", "beforeAfter", "tools",
              "experience", "achievements", "competencies", "skills", "education", "glossary")
 
 

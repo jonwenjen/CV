@@ -14,7 +14,11 @@
     quality: "downloads/Robin_Chung_Resume_Manufacturing_Quality.docx",
     deck: "downloads/Robin_Chung_Career_Introduction.pptx"
   };
-  var JOB_HIGHLIGHTS_OPEN = 4;
+  var JOB_HIGHLIGHTS_OPEN = 7;
+  // Phones start with less open; everything stays one tap away.
+  var NARROW = window.matchMedia("(max-width: 719px)").matches;
+  var CASES_OPEN = NARROW ? 1 : window.matchMedia("(max-width: 960px)").matches ? 2 : 3;
+  var EVIDENCE_OPEN = NARROW ? 1 : 2;
 
   /* ---------------- helpers ---------------- */
 
@@ -28,7 +32,7 @@
       Object.keys(attrs).forEach(function (k) {
         var v = attrs[k];
         if (v === null || v === undefined || v === false) return;
-        if (k === "text") node.textContent = String(v);
+        if (k === "text") node.textContent = String(v).replace(/ASE-KH/g, "ASE-\u2060KH"); // keep the name on one line
         else if (k === "class") node.className = v;
         else if (k === "hidden") node.hidden = !!v;
         else node.setAttribute(k, v === true ? "" : String(v));
@@ -109,11 +113,16 @@
   /* ---------------- results ---------------- */
 
   function renderImpact() {
-    var grid = $("#impact-grid");
+    var wrap = $("#impact-grid"), grid, theme;
     R.impact.forEach(function (it) {
+      if (it.theme !== theme) {
+        theme = it.theme;
+        grid = el("div", { class: "impact-grid" });
+        wrap.appendChild(el("section", { class: "impact-theme" }, [el("h3", { text: theme }), grid]));
+      }
       grid.appendChild(el("article", { class: "impact-card" }, [
         el("span", { class: "impact-metric", text: it.metric }),
-        el("h3", { class: "impact-label", text: it.label }),
+        el("h4", { class: "impact-label", text: it.label }),
         el("p", { class: "impact-detail", text: it.detail })
       ]));
     });
@@ -121,58 +130,84 @@
 
   /* ---------------- real cases ---------------- */
 
-  function renderCases() {
-    var tabs = $("#lead-tabs"), panel = $("#lead-panel");
-    var pillars = R.leadership;
-    var buttons = [];
+  function caseCard(c) {
     function row(label, text, cls) {
       if (!isNonEmpty(text)) return null;
       return el("div", { class: "case-row" + (cls ? " " + cls : "") }, [el("dt", { text: label }), el("dd", { text: text })]);
     }
-    function show(i) {
-      buttons.forEach(function (b, j) {
-        b.setAttribute("aria-selected", j === i ? "true" : "false");
-        b.tabIndex = j === i ? 0 : -1;
-        b.classList.toggle("is-active", j === i);
-      });
-      clear(panel);
-      panel.setAttribute("aria-labelledby", buttons[i].id);
-      panel.appendChild(el("div", { class: "grid-3" }, pillars[i].cases.map(function (c) {
-        return el("article", { class: "card case-card" }, [
-          el("h3", { text: c.title }),
-          el("dl", { class: "case-rows" }, [
-            row("Problem", c.situation),
-            row("What I did", c.action),
-            row("Result", c.result, "result")
-          ])
-        ]);
-      })));
-      if (isNonEmpty(pillars[i].note)) panel.appendChild(el("p", { class: "case-note", text: pillars[i].note }));
-    }
-    pillars.forEach(function (p, i) {
-      var b = el("button", { type: "button", role: "tab", id: "lead-tab-" + i, class: "lead-tab", "aria-controls": "lead-panel", text: p.pillar });
-      b.addEventListener("click", function () { show(i); });
-      b.addEventListener("keydown", function (e) {
-        var n = { ArrowRight: (i + 1) % pillars.length, ArrowLeft: (i - 1 + pillars.length) % pillars.length, Home: 0, End: pillars.length - 1 }[e.key];
-        if (n !== undefined) { e.preventDefault(); show(n); buttons[n].focus(); }
-      });
-      buttons.push(b);
-      tabs.appendChild(b);
+    return el("article", { class: "card case-card" }, [
+      el("p", { class: "case-meta" }, [
+        c.tag ? el("span", { class: "case-tag" + (c.tag === "AI" ? " is-ai" : ""), text: c.tag }) : null,
+        el("span", { text: c.year })
+      ]),
+      el("h4", { text: c.title }),
+      el("dl", { class: "case-rows" }, [
+        row("Problem", c.situation),
+        row("What I did", c.action),
+        row("Result", c.result, "result")
+      ])
+    ]);
+  }
+
+  // Every topic is on the page: the first cases in full, the others behind one fold.
+  function renderCases() {
+    var links = $("#case-topics"), wrap = $("#case-list"), total = 0;
+    R.leadership.forEach(function (p, i) {
+      var id = "cases-" + (i + 1);
+      var rest = p.cases.slice(CASES_OPEN);
+      total += p.cases.length;
+      links.appendChild(el("li", null, el("a", { href: "#" + id }, [p.pillar, el("span", { class: "topic-count", text: String(p.cases.length) })])));
+      wrap.appendChild(el("section", { class: "case-topic", id: id, "aria-labelledby": id + "-title" }, [
+        el("h3", { id: id + "-title", text: p.pillar }),
+        el("p", { class: "topic-intro", text: p.intro }),
+        el("div", { class: "grid-3" }, p.cases.slice(0, CASES_OPEN).map(caseCard)),
+        rest.length ? fold("Show " + rest.length + " more " + p.pillar + " cases", el("div", { class: "grid-3" }, rest.map(caseCard)), { class: "fold fold-inline" }) : null
+      ]));
     });
-    show(0);
+    $("#case-intro").textContent = total + " cases in " + R.leadership.length + " topics, each with what I did and the year.";
   }
 
   /* ---------------- strengths ---------------- */
 
   function renderEdge() {
-    var grid = $("#edge-grid");
+    function evidence(items) {
+      return el("ul", { class: "edge-evidence" }, items.map(function (x) {
+        return el("li", null, [el("span", { class: "edge-year", text: x.year }), el("span", { text: x.text })]);
+      }));
+    }
     R.differentiators.forEach(function (d) {
-      grid.appendChild(el("article", { class: "card edge-card" }, [
+      var open = d.feature ? d.evidence.length : EVIDENCE_OPEN;
+      var rest = d.evidence.slice(open);
+      $(d.feature ? "#edge-feature" : "#edge-grid").appendChild(el("article", { class: "card edge-card" + (d.feature ? " is-feature" : "") }, [
+        d.feature ? el("p", { class: "edge-metric" }, [el("strong", { text: d.metric }), " " + d.metricLabel]) : null,
         el("h3", { text: d.title }),
         el("p", { class: "edge-approach", text: d.approach }),
-        el("p", { class: "edge-evidence" }, [el("strong", { text: "Example: " }), d.evidence])
+        evidence(d.evidence.slice(0, open)),
+        rest.length ? fold(rest.length === 1 ? "1 more example" : rest.length + " more examples", evidence(rest), { class: "fold fold-inline" }) : null
       ]));
     });
+  }
+
+  /* ---------------- evidence tables ---------------- */
+
+  // Real table on wide screens; CSS turns each row into a small block on phones (labels from data-label).
+  function table(labelledby, heads, rows) {
+    return el("table", { class: "data-table", role: "table", "aria-labelledby": labelledby }, [
+      el("thead", { role: "rowgroup" }, el("tr", { role: "row" }, heads.map(function (h) { return el("th", { scope: "col", role: "columnheader", text: h }); }))),
+      el("tbody", { role: "rowgroup" }, rows.map(function (r) {
+        return el("tr", { role: "row" }, r.map(function (c, i) {
+          return i ? el("td", { role: "cell", "data-label": heads[i], text: c }) : el("th", { scope: "row", role: "rowheader", text: c });
+        }));
+      }))
+    ]);
+  }
+
+  function renderEvidence() {
+    $("#before-after").appendChild(table("evidence-title", ["Case", "Before", "After", "My part", "Year"],
+      R.beforeAfter.map(function (r) { return [r.what, r.before, r.after, r.role, r.year]; })));
+    var tools = table("tools-title", ["Tool", "What it gives", "Effect", "Year"],
+      R.tools.map(function (t) { return [t.tool, t.output, t.effect, t.year]; }));
+    $("#tools-table").appendChild(NARROW ? fold("Show all " + R.tools.length + " tools", tools) : tools);
   }
 
   /* ---------------- experience and education ---------------- */
@@ -192,7 +227,7 @@
           el("p", { class: "timeline-company" }, [el("strong", { text: job.company }), " · " + job.location]),
           el("p", { class: "timeline-summary", text: job.summary }),
           list(first),
-          rest.length ? fold("Show " + rest.length + " more results", list(rest), { class: "fold fold-inline" }) : null
+          rest.length ? fold("Show " + rest.length + (rest.length === 1 ? " more result" : " more results"), list(rest), { class: "fold fold-inline" }) : null
         ])
       ]));
     });
@@ -289,10 +324,10 @@
       var r = R.resumes[key];
       grid.appendChild(fileCard("docx", r.label, r.focus, [
         el("a", { class: "btn " + (i ? "btn-outline" : "btn-primary"), href: FILES[key], download: true, "aria-label": "Download Word: " + r.label }, [icon("download"), "Download Word"])
-      ], fold("Preview 5 key results", list(r.results), { class: "fold fold-inline" })));
+      ], fold("Preview " + r.results.length + " key results", list(r.results), { class: "fold fold-inline" })));
     });
     var more = $("#more-files");
-    more.appendChild(fileCard("pptx", "Career introduction slides", "Eight slides for a 10-minute introduction, plus two backup cases and speaker notes.", [
+    more.appendChild(fileCard("pptx", "Career introduction slides", "Twelve slides with real cases and data, plus four backup slides and speaker notes.", [
       el("a", { class: "btn btn-outline", href: FILES.deck, download: true, "aria-label": "Download PowerPoint: career introduction slides" }, [icon("download"), "Download PowerPoint"])
     ]));
     more.appendChild(fileCard("txt", "LinkedIn text", "Headline, About, experience and skills, ready to copy.", [
@@ -380,6 +415,6 @@
     safe(setupNav);
     return;
   }
-  [renderImpact, renderCases, renderEdge, renderExperience, renderSkills, setupAchievements,
+  [renderImpact, renderEdge, renderCases, renderEvidence, renderExperience, renderSkills, setupAchievements,
     renderDownloads, setupNav, setupFolds].forEach(safe);
 })();

@@ -20,7 +20,7 @@
   {"@context":"https://schema.org","@type":"Person","name":"Robin Chung","url":"https://jonwenjen.github.io/CV/","sameAs":["https://www.linkedin.com/in/robin-chung-1a7065149"],"jobTitle":"Product / Test Engineer","worksFor":{"@type":"Organization","name":"NXP Semiconductors"},"alumniOf":{"@type":"CollegeOrUniversity","name":"National Cheng Kung University"},"address":{"@type":"PostalAddress","addressLocality":"Kaohsiung","addressCountry":"TW"}}
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=1508f7907d">
+  <link rel="stylesheet" href="assets/style.css?v=826c77d378">
   <noscript><style>.site-nav, .nav-toggle, main > .section { display: none !important; }</style></noscript>
 </head>
 <body>
@@ -40,11 +40,12 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <ul>
           <li><a href="#impact">Results</a></li>
+          <li><a href="#edge">Special skills</a></li>
           <li><a href="#leadership">Real cases</a></li>
-          <li><a href="#edge">Strengths</a></li>
+          <li><a href="#evidence">Data</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#skills">Skills</a></li>
-          <li><a href="#achievements">All achievements</a></li>
+          <li><a href="#achievements">Full record</a></li>
         </ul>
         <a class="btn btn-accent nav-download" href="#downloads">Downloads</a>
       </nav>
@@ -58,7 +59,7 @@
         <p class="hero-eyebrow" data-bind="eyebrow">Automotive semiconductors</p>
         <h1 id="hero-name" data-bind="name">Robin Chung</h1>
         <p class="hero-headline" data-bind="headline">Product / Test Engineer · 15+ years in semiconductors, automotive since 2015</p>
-        <p class="hero-summary" data-bind="text">I cut chip test time and cost, recover yield (the share of chips that pass), and help new products launch safely. I also build the data tools that make this work faster.</p>
+        <p class="hero-summary" data-bind="text">I cut chip test time and cost, recover yield (the share of chips that pass), and help new products launch safely. I lead test-coverage analysis, align quality and test teams, and build data tools, one of them co-developed using the company's internal AI tool.</p>
         <p class="hero-employers" data-bind="employers">NXP Semiconductors, 2015 to now · Macronix, 2010 to 2015</p>
         <div class="hero-cta">
           <a class="btn btn-accent btn-lg" href="downloads/Robin_Chung_Resume_Senior_PE_TE.docx" download>Download resume (Word)</a>
@@ -79,36 +80,50 @@
         <div class="section-head">
           <h2 id="impact-title">Key results</h2>
         </div>
-        <div class="impact-grid" id="impact-grid"></div>
+        <div class="impact-themes" id="impact-grid"></div>
       </div>
     </section>
 
-    <!-- Real cases -->
-    <section class="section section-alt" id="leadership" aria-labelledby="leadership-title">
-      <span class="anchor" id="stories"></span>
-      <div class="container">
-        <div class="section-head">
-          <h2 id="leadership-title">Real cases</h2>
-          <p class="section-intro">Leadership, ownership, development, judgement and automation, each shown by three real cases. Choose a topic.</p>
-        </div>
-        <div class="lead-tabs" role="tablist" aria-label="Topic" id="lead-tabs"></div>
-        <div class="lead-panel" id="lead-panel" role="tabpanel" tabindex="0"></div>
-      </div>
-    </section>
-
-    <!-- Strengths -->
-    <section class="section" id="edge" aria-labelledby="edge-title">
+    <!-- Special skills -->
+    <section class="section section-alt" id="edge" aria-labelledby="edge-title">
       <div class="container">
         <div class="section-head">
           <h2 id="edge-title">What sets me apart</h2>
-          <p class="section-intro">Skills and methods I add to standard product engineering, each with a real example.</p>
+          <p class="section-intro">Special experience and methods, each with real evidence.</p>
         </div>
+        <div class="grid-2" id="edge-feature"></div>
         <div class="grid-3" id="edge-grid"></div>
       </div>
     </section>
 
+    <!-- Real cases -->
+    <section class="section" id="leadership" aria-labelledby="leadership-title">
+      <span class="anchor" id="stories"></span>
+      <div class="container">
+        <div class="section-head">
+          <h2 id="leadership-title">Real cases</h2>
+          <p class="section-intro" id="case-intro">Each case shows what I did and the year.</p>
+        </div>
+        <ul class="topic-links" id="case-topics" aria-label="Case topics"></ul>
+        <div id="case-list"></div>
+      </div>
+    </section>
+
+    <!-- Evidence tables -->
+    <section class="section section-alt" id="evidence" aria-labelledby="evidence-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="evidence-title">The numbers, before and after</h2>
+          <p class="section-intro">Each row is a separate case. My part is shown in every row.</p>
+        </div>
+        <div id="before-after"></div>
+        <h3 class="table-title" id="tools-title">Tools I built or co-built</h3>
+        <div id="tools-table"></div>
+      </div>
+    </section>
+
     <!-- Experience and education -->
-    <section class="section section-alt" id="experience" aria-labelledby="experience-title">
+    <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="container">
         <div class="section-head">
           <h2 id="experience-title">Experience and education</h2>
@@ -119,7 +134,7 @@
     </section>
 
     <!-- Skills -->
-    <section class="section" id="skills" aria-labelledby="skills-title">
+    <section class="section section-alt" id="skills" aria-labelledby="skills-title">
       <span class="anchor" id="about"></span><span class="anchor" id="competencies"></span>
       <div class="container">
         <div class="section-head">
@@ -131,7 +146,7 @@
     </section>
 
     <!-- Achievements -->
-    <section class="section section-alt" id="achievements" aria-labelledby="achievements-title">
+    <section class="section" id="achievements" aria-labelledby="achievements-title">
       <div class="container">
         <div class="section-head">
           <h2 id="achievements-title">All achievements by year</h2>
@@ -148,7 +163,7 @@
     </section>
 
     <!-- Downloads -->
-    <section class="section" id="downloads" aria-labelledby="downloads-title">
+    <section class="section section-alt" id="downloads" aria-labelledby="downloads-title">
       <span class="anchor" id="versions"></span><span class="anchor" id="linkedin"></span>
       <div class="container">
         <div class="section-head">
@@ -171,7 +186,7 @@
     </div>
   </footer>
 
-  <script src="data/resume.js?v=5c0ea2c802"></script>
-  <script src="assets/app.js?v=e49571ceda"></script>
+  <script src="data/resume.js?v=f9cdf23cbd"></script>
+  <script src="assets/app.js?v=2b179038b7"></script>
 </body>
 </html>
