@@ -44,7 +44,7 @@ window.RESUME = {
     {
       "metric": "43.2%",
       "label": "Less test time at one final-test step",
-      "detail": "Final test checks each chip after it is packaged. I led the analysis of which tests were needed: 5,404 were removed and test time is now 45.86 seconds, while maintaining quality coverage (2026).",
+      "detail": "Final test checks each chip after it is packaged. I led the analysis of which tests were needed: 5,404 were removed and test time is about 45 seconds shorter, while maintaining quality coverage (2026).",
       "theme": "Test time and cost"
     },
     {
@@ -124,7 +124,7 @@ window.RESUME = {
           "year": "2026",
           "situation": "Final-test cost and time were higher than they should be, but automotive quality rules required solid proof of coverage.",
           "action": "Led the analysis of rejected parts, showed which other tests cover the same failures, documented the reasons, and aligned Quality and test owners.",
-          "result": "5,404 tests removed. Test time at one final-test step fell by 43.2% to 45.86 seconds, while maintaining quality coverage."
+          "result": "5,404 tests removed. Test time at one final-test step fell by 43.2% (about 45 seconds), while maintaining quality coverage."
         },
         {
           "title": "Improving test efficiency with the test factory",
@@ -505,7 +505,7 @@ window.RESUME = {
         },
         {
           "year": "2026",
-          "text": "Led the coverage analysis that removed 5,404 tests at one final-test step. Test time fell 43.2% to 45.86 seconds, while maintaining quality coverage."
+          "text": "Led the coverage analysis that removed 5,404 tests at one final-test step. Test time fell 43.2% (about 45 seconds), while maintaining quality coverage."
         },
         {
           "year": "2026",
@@ -898,7 +898,7 @@ window.RESUME = {
       "end": "Present",
       "summary": "Product and test engineering for automotive semiconductor products (car DSP, ADAS and radar SoCs): ramp-up, yield improvement, test-time and cost reduction, Safe Launch, qualification, customer-return handling, and engineering automation.",
       "highlights": [
-        "Led coverage analysis that cut test time at one final-test step by 43.2% to 45.86 seconds and removed 5,404 tests while maintaining quality coverage.",
+        "Led coverage analysis that cut test time at one final-test step by 43.2% (about 45 seconds) and removed 5,404 tests while maintaining quality coverage.",
         "Defined limit hotfixes and supported their release, recovering yield by about +4%, +4% and +10% at three final-test steps.",
         "Moved assembly and test from internal factories to an external one: the 1st automotive product to ASE-KH.",
         "Owned UDI analysis, reporting and technical closure for two automotive radar Safe Launches, removing the extra UDI test stage and reducing test cost and cycle time.",
@@ -936,7 +936,7 @@ window.RESUME = {
         {
           "title": "Test-Time Reduction & Cost Optimization",
           "items": [
-            "Led parameter- and record-level coverage analysis for automotive radar SoC final-test reduction, cutting test time at one final-test step by 43.2% to 45.86 seconds and removing 5,404 tests while maintaining quality coverage.",
+            "Led parameter- and record-level coverage analysis for automotive radar SoC final-test reduction, cutting test time at one final-test step by 43.2% (about 45 seconds) and removing 5,404 tests while maintaining quality coverage.",
             "Delivered 16.4 seconds of hot-insertion test-time reduction and identified at least 15 seconds of additional cold-insertion opportunity by proving redundancy instead of transferring long tests to wafer test.",
             "Contributed the Kaohsiung product/test engineering scope to a cross-site program that eliminated final-test hot and cold insertions and helped reduce cost (team result).",
             "Established a repeatable coverage-proof method combining reject analysis, alternative-test coverage mapping, correlation evidence, and documented release justification."
@@ -1203,7 +1203,7 @@ window.RESUME = {
   "education": [
     {
       "school": "National Cheng Kung University",
-      "program": "Institute of Electronics",
+      "program": "Master of Science (M.S.), Institute of Microelectronics Engineering",
       "start": "2008",
       "end": "2010"
     }
@@ -1291,7 +1291,7 @@ window.RESUME = {
       "label": "Senior Product/Test Engineer",
       "focus": "Test time, yield and Safe Launch.",
       "results": [
-        "Led coverage analysis that cut one final-test step by 43.2% to 45.86 seconds and removed 5,404 tests, while maintaining quality coverage. (2026)",
+        "Led coverage analysis that cut one final-test step by 43.2% (about 45 seconds) and removed 5,404 tests, while maintaining quality coverage. (2026)",
         "Defined limit hotfixes and supported their release, improving yield by about +4%, +4% and +10% at three final-test steps. (2026)",
         "Owned Safe Launch analysis and closure for two automotive radar products, enabling removal of the extra UDI (universal device interface) test stage. (2026)",
         "Found an incorrect UDI limit and supported the corrected test program, improving UDI yield from 94.58% to 98.36%. (2026)",

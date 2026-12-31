@@ -235,7 +235,7 @@ def _drop_style(shape):
 
 
 def nbsp_units(text):
-    """Keep numbers together with short units/arrows (e.g. '45.86 s', '2 -> 0')."""
+    """Keep numbers together with short units/arrows (e.g. '45 s', '2 -> 0')."""
     text = re.sub(r"(?<=\d) (?=(s|K|GB|%)\b)", "\u00a0", text)
     return re.sub(r"(?<=\d) \u2192 (?=\d)", "\u00a0\u2192\u00a0", text)
 

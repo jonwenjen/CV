@@ -58,10 +58,10 @@ Title:    Product / Test Engineer
 Company:  NXP Semiconductors
 Location: Kaohsiung, Taiwan
 Dates:    Aug 2015 – Present
-Description (1282/2000 chars):
+Description (1284/2000 chars):
 Product and test engineering for automotive semiconductor products (car DSP, ADAS and radar SoCs): ramp-up, yield improvement, test-time and cost reduction, Safe Launch, qualification, customer-return handling, and engineering automation.
 
-• Led coverage analysis that cut test time at one final-test step by 43.2% to 45.86 seconds and removed 5,404 tests while maintaining quality coverage.
+• Led coverage analysis that cut test time at one final-test step by 43.2% (about 45 seconds) and removed 5,404 tests while maintaining quality coverage.
 • Defined limit hotfixes and supported their release, recovering yield by about +4%, +4% and +10% at three final-test steps.
 • Moved assembly and test from internal factories to an external one: the 1st automotive product to ASE-KH.
 • Owned UDI analysis, reporting and technical closure for two automotive radar Safe Launches, removing the extra UDI test stage and reducing test cost and cycle time.
@@ -88,7 +88,7 @@ Process integration across yield-enhancement, wafer-acceptance-test (WAT), yield
 ========================================================================
 EDUCATION
 ========================================================================
-National Cheng Kung University - Institute of Electronics (2008 – 2010)
+National Cheng Kung University - Master of Science (M.S.), Institute of Microelectronics Engineering (2008 – 2010)
 
 ========================================================================
 SKILLS  (40/50, best first; pin the top 3)
